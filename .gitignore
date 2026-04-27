@@ -1,0 +1,30 @@
+# Roblox / Rojo build artifacts
+*.rbxl
+*.rbxlx
+*.rbxm
+*.rbxmx
+build/
+out/
+
+# Aftman / Foreman tooling
+.aftman/
+.foreman/
+
+# Wally packages
+Packages/
+ServerPackages/
+DevPackages/
+wally-package-index/
+
+# OS junk
+.DS_Store
+Thumbs.db
+
+# Editor
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Logs
+*.log
