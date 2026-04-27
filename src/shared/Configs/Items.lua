@@ -1,0 +1,186 @@
+--!strict
+--[[
+	Items — Inventory item registry.
+
+	Type	→ Determines stack behaviour and how it's used:
+		"consumable"  - one-shot effect, removed on use
+		"equipment"   - persistent stat mods while equipped
+		"weapon"      - drives M1 hitbox/animation overrides
+		"material"    - inert resource, used for crafting/quests
+		"fruit"       - applies an Animes.lua entry on use
+]]
+
+local Items = {
+	smallPotion = {
+		displayName = "Small Potion",
+		type = "consumable",
+		rarity = "Common",
+		stackSize = 99,
+		price = 80,
+		effect = { kind = "heal", amount = 50 },
+		icon = "rbxassetid://6034278791",
+		description = "Restores 50 health.",
+	},
+	mediumPotion = {
+		displayName = "Medium Potion",
+		type = "consumable",
+		rarity = "Uncommon",
+		stackSize = 99,
+		price = 240,
+		effect = { kind = "heal", amount = 180 },
+		icon = "rbxassetid://6034278791",
+		description = "Restores 180 health.",
+	},
+	largePotion = {
+		displayName = "Large Potion",
+		type = "consumable",
+		rarity = "Rare",
+		stackSize = 99,
+		price = 700,
+		effect = { kind = "heal", amount = 600 },
+		icon = "rbxassetid://6034278791",
+		description = "Restores 600 health.",
+	},
+	energyElixir = {
+		displayName = "Energy Elixir",
+		type = "consumable",
+		rarity = "Rare",
+		stackSize = 50,
+		price = 500,
+		effect = { kind = "energy", amount = 100 },
+		icon = "rbxassetid://6034281903",
+		description = "Restores 100 energy instantly.",
+	},
+
+	tatteredCloth = {
+		displayName = "Tattered Cloth",
+		type = "material",
+		rarity = "Common",
+		stackSize = 999,
+		price = 5,
+		icon = "rbxassetid://6031716322",
+		description = "Crafting material.",
+	},
+	marineCoat = {
+		displayName = "Marine Coat",
+		type = "equipment",
+		rarity = "Uncommon",
+		slot = "torso",
+		stackSize = 1,
+		price = 1500,
+		stats = { defense = 15 },
+		icon = "rbxassetid://6031716322",
+		description = "+15 defense. Worn by marine officers.",
+	},
+	katana = {
+		displayName = "Worn Katana",
+		type = "weapon",
+		rarity = "Rare",
+		slot = "main",
+		stackSize = 1,
+		price = 5000,
+		stats = { damage = 22, range = 9 },
+		m1AnimOverride = "rbxassetid://7099253015",
+		icon = "rbxassetid://6031716322",
+		description = "A balanced sword, +22 damage, +1 range.",
+	},
+	hollowMaskShard = {
+		displayName = "Hollow Mask Shard",
+		type = "material",
+		rarity = "Rare",
+		stackSize = 999,
+		price = 250,
+		icon = "rbxassetid://6031716322",
+		description = "Used to craft hollow-tier gear.",
+	},
+	spiritShard = {
+		displayName = "Spirit Shard",
+		type = "material",
+		rarity = "Rare",
+		stackSize = 999,
+		price = 180,
+		icon = "rbxassetid://6031716322",
+		description = "Crystallised spiritual pressure.",
+	},
+	cursedRelic = {
+		displayName = "Cursed Relic",
+		type = "material",
+		rarity = "Epic",
+		stackSize = 99,
+		price = 4000,
+		icon = "rbxassetid://6031716322",
+		description = "Pulses with cursed energy.",
+	},
+	magmaCore = {
+		displayName = "Magma Core",
+		type = "material",
+		rarity = "Legendary",
+		stackSize = 99,
+		price = 30000,
+		icon = "rbxassetid://6031716322",
+		description = "Quest item — proof of defeating Akainu.",
+	},
+	infinityShard = {
+		displayName = "Infinity Shard",
+		type = "material",
+		rarity = "Mythic",
+		stackSize = 99,
+		price = 120000,
+		icon = "rbxassetid://6031716322",
+		description = "Quest item — proof of defeating the Six-Eyes Sorcerer.",
+	},
+
+	-- Fruit consumables: applies anime power on use.
+	fruitMera = {
+		displayName = "Mera Mera no Mi",
+		type = "fruit",
+		rarity = "Legendary",
+		stackSize = 1,
+		price = 0,
+		appliesAnime = "meraMeraNoMi",
+		icon = "rbxassetid://3582017797",
+		description = "Logia: master flame.",
+	},
+	fruitCursed = {
+		displayName = "Cursed Eye",
+		type = "fruit",
+		rarity = "Mythic",
+		stackSize = 1,
+		price = 0,
+		appliesAnime = "cursedEnergy",
+		icon = "rbxassetid://3582017797",
+		description = "Awakens cursed-energy techniques.",
+	},
+	fruitSharingan = {
+		displayName = "Sharingan Eye",
+		type = "fruit",
+		rarity = "Legendary",
+		stackSize = 1,
+		price = 0,
+		appliesAnime = "sharingan",
+		icon = "rbxassetid://3582017797",
+		description = "Inherits the dōjutsu.",
+	},
+	fruitSoulReaper = {
+		displayName = "Reiatsu Pearl",
+		type = "fruit",
+		rarity = "Legendary",
+		stackSize = 1,
+		price = 0,
+		appliesAnime = "soulReaper",
+		icon = "rbxassetid://3582017797",
+		description = "Awakens shinigami powers.",
+	},
+	fruitKi = {
+		displayName = "Saiyan Heart",
+		type = "fruit",
+		rarity = "Epic",
+		stackSize = 1,
+		price = 0,
+		appliesAnime = "kiEnergy",
+		icon = "rbxassetid://3582017797",
+		description = "Unlocks ki manipulation and flight.",
+	},
+}
+
+return Items
