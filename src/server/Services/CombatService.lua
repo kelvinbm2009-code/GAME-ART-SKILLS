@@ -374,7 +374,10 @@ local function handleBlockState(player: Player, payload: any)
 	local blocking = type(payload) == "table" and payload.blocking == true
 	local now = os.clock()
 	if blocking then
-		if now < state.stunnedUntil or isDashing(state) or state.stamina <= 0 then
+		-- Mirror handleM1 / FruitService:Activate gating: block must also be denied
+		-- during skill recovery so a cheating client cannot escape the vulnerability
+		-- window by sending BlockState directly.
+		if now < state.stunnedUntil or isDashing(state) or state.stamina <= 0 or now < state.recoveryUntil then
 			return
 		end
 		state.blockStartedAt = now
@@ -391,7 +394,10 @@ local function handleDash(player: Player, payload: any)
 	end
 	local state = getState(char)
 	local now = os.clock()
-	if now < state.stunnedUntil then
+	-- Mirror handleM1 / FruitService:Activate gating: dash must also be denied
+	-- during skill recovery so a cheating client cannot use dash i-frames to skip
+	-- the vulnerability window.
+	if now < state.stunnedUntil or now < state.recoveryUntil then
 		return
 	end
 	if state.blocking then
@@ -510,6 +516,10 @@ function CombatService:SpawnProjectile(opts: {
 	pierce: boolean?,
 	visualPreset: string?,
 	color: Color3?,
+	-- Called once per humanoid that the projectile damages (pierce can call
+	-- multiple times). Used by callers that want to grant rewards (mastery,
+	-- quest progress, etc.) only on actual hits, not on cast.
+	onHit: ((victim: Humanoid) -> ())?,
 })
 	local caster = opts.caster
 	local casterChar = caster and caster.Character
@@ -592,6 +602,9 @@ function CombatService:SpawnProjectile(opts: {
 			if hum and hum.Health > 0 and not hitTargets[hum] then
 				hitTargets[hum] = true
 				applyDamage(caster, hum, opts.damage, opts.origin, opts.knockback or 30)
+				if opts.onHit then
+					task.spawn(opts.onHit, hum)
+				end
 				if not pierce then
 					destroy()
 					return
@@ -613,6 +626,9 @@ function CombatService:SpawnProjectile(opts: {
 			if hum and hum.Health > 0 and not hitTargets[hum] then
 				hitTargets[hum] = true
 				applyDamage(caster, hum, opts.damage, opts.origin, opts.knockback or 30)
+				if opts.onHit then
+					task.spawn(opts.onHit, hum)
+				end
 				if not pierce then
 					destroy()
 					return

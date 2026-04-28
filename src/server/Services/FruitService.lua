@@ -170,8 +170,11 @@ function FruitService:Activate(player: Player, skillKey: string)
 		end
 
 		-- Projectile path: spawn a server-driven bolt and let it deal damage on impact.
+		-- Mastery is granted via onHit so it tracks actual hits, not casts (so
+		-- players can't farm mastery by firing into empty space).
 		if skill.flags and skill.flags.projectile then
 			local proj = skill.projectile or {}
+			local masteryKey = profile.currentAnime :: string
 			services.CombatService:SpawnProjectile({
 				caster = player,
 				origin = freshRoot.CFrame * CFrame.new(0, 0, -2),
@@ -184,17 +187,17 @@ function FruitService:Activate(player: Player, skillKey: string)
 				pierce = proj.pierce == true,
 				visualPreset = skill.vfxPreset,
 				color = proj.color,
+				onHit = function(_victim)
+					if services.DataService then
+						services.DataService:Update(player, function(p)
+							p.masteries[masteryKey] = math.min(
+								Constants.Progression.MASTERY_MAX,
+								(p.masteries[masteryKey] or 0) + Constants.Progression.MASTERY_PER_HIT
+							)
+						end)
+					end
+				end,
 			})
-
-			if services.DataService then
-				services.DataService:Update(player, function(p)
-					local key = profile.currentAnime :: string
-					p.masteries[key] = math.min(
-						Constants.Progression.MASTERY_MAX,
-						(p.masteries[key] or 0) + Constants.Progression.MASTERY_PER_HIT
-					)
-				end)
-			end
 			return
 		end
 
