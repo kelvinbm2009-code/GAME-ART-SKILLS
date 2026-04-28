@@ -75,7 +75,8 @@ src/
 │   │   ├── Mobs.lua        Mob templates with stats and loot tables
 │   │   ├── Items.lua       Items, weapons, consumables
 │   │   ├── Quests.lua      Quest definitions
-│   │   └── Islands.lua     Island metadata for the WorldService
+│   │   ├── Islands.lua     Island metadata for the WorldService
+│   │   └── Battlegrounds.lua  PvP battleground metadata (size, spawns, theme)
 │   └── VFX/
 │       └── Presets.lua     Element-based ParticleEmitter/Beam/Trail presets
 ├── server/                 → ServerScriptService.Server (Script with init.server.lua)
@@ -89,6 +90,7 @@ src/
 │       ├── QuestService.lua   Quest progression and rewards
 │       ├── EconomyService.lua Beli (currency) and shop transactions
 │       ├── WorldService.lua   Island management, spawn points
+│       ├── BattlegroundService.lua  Procedural PvP arena builder (Konoha map, etc.)
 │       └── AntiExploit.lua    Speed/teleport detection, rate-limit hooks
 ├── client/                 → StarterPlayerScripts.Client (LocalScript with init.client.lua)
 │   ├── init.client.lua     Client bootstrap
@@ -138,6 +140,7 @@ All UI is built procedurally in code (no `.rbxm` blobs to maintain). Tweens use 
 
 - **Add an anime**: append to `src/shared/Configs/Animes.lua`. Define skills, point them at VFX presets in `src/shared/VFX/Presets.lua`.
 - **Add an island**: add an entry in `src/shared/Configs/Islands.lua` and a model in `Workspace.Islands`. `WorldService` will register spawn points and mob spawners.
+- **Add a PvP battleground**: append a definition to `src/shared/Configs/Battlegrounds.lua`. `BattlegroundService` will build it procedurally under `Workspace.Battlegrounds.<id>`. The first prototype map, **Konoha Training Grounds**, is a compact 4–8 player Naruto-styled arena with a central sand pit, four corner huts, scattered trees and rocks, and two low rooftops for vertical play.
 - **Add a mob**: append to `src/shared/Configs/Mobs.lua`.
 - **Custom VFX**: drop a function returning a configured ParticleEmitter/Trail/Beam in `Presets.lua` and reference its key from a skill.
 - **Custom animations**: replace placeholder asset IDs in `Animes.lua` skills with your own animation IDs (uploaded through Studio's Animation Editor / Moon Animator).
