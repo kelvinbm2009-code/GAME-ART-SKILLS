@@ -107,6 +107,7 @@ Constants.Keybinds = {
 	settings = Enum.KeyCode.Escape,
 	chat = Enum.KeyCode.Slash,
 	swapFruit = Enum.KeyCode.N,
+	menu = Enum.KeyCode.M,
 }
 
 -- ───── Elements (drives VFX preset selection) ─────────────────────────────────
