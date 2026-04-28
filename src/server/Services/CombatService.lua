@@ -412,15 +412,18 @@ local function handleDash(player: Player, payload: any)
 	if now < state.stunnedUntil or now < state.recoveryUntil then
 		return
 	end
-	if state.blocking then
-		state.blocking = false;
-		(char :: any):SetAttribute("Blocking", false)
-	end
 	if now - state.lastDashAt < Constants.Combat.DASH_COOLDOWN then
 		return
 	end
 	if not spendStamina(char, Constants.Combat.DASH_COST) then
 		return
+	end
+	-- All gates passed: now drop blocking. Doing this earlier would let a
+	-- failed dash request (cooldown / stamina / clock skew) silently strip
+	-- the player's block.
+	if state.blocking then
+		state.blocking = false;
+		(char :: any):SetAttribute("Blocking", false)
 	end
 
 	-- Direction: prefer client-supplied (sanitised) else movement direction else look.
