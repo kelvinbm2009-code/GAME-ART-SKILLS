@@ -116,7 +116,7 @@ function FruitService:Activate(player: Player, skillKey: string)
 		return
 	end
 
-	-- Gate on stun, blocking, and prior skill recovery (read from server state).
+	-- Gate on stun, blocking, dashing, and prior skill recovery (read from server state).
 	local now = workspace:GetServerTimeNow()
 	local state = services.CombatService:GetState(char)
 	if now < state.stunnedUntil then
@@ -127,6 +127,9 @@ function FruitService:Activate(player: Player, skillKey: string)
 		return
 	end
 	if now < state.recoveryUntil then
+		return
+	end
+	if now < state.dashingUntil then
 		return
 	end
 

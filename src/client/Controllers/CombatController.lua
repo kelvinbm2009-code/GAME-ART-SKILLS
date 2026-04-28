@@ -246,6 +246,28 @@ function CombatController:Init(deps: any)
 		end
 	end)
 
+	-- When the server forcibly drops our block (guard break, stun, respawn, …),
+	-- mirror that into the local prediction state so isHoldingBlock doesn't
+	-- get stuck and gate M1/skills until the player physically taps the
+	-- block key again.
+	local function watchBlockingAttribute(char: Model)
+		(char :: any):GetAttributeChangedSignal("Blocking"):Connect(function()
+			if not (char :: any):GetAttribute("Blocking") and isHoldingBlock then
+				isHoldingBlock = false
+				if controllers.AnimationController then
+					controllers.AnimationController:PlayAction("block_end")
+				end
+			end
+		end)
+	end
+	if localPlayer.Character then
+		watchBlockingAttribute(localPlayer.Character)
+	end
+	localPlayer.CharacterAdded:Connect(function(char)
+		isHoldingBlock = false
+		watchBlockingAttribute(char)
+	end)
+
 	-- Profile sync.
 	Net:OnEvent("ProfileLoaded", function(p)
 		profile = p
