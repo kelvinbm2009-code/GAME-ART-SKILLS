@@ -116,18 +116,17 @@ function FruitService:Activate(player: Player, skillKey: string)
 		return
 	end
 
-	-- Gate on stun, blocking, and prior skill recovery.
+	-- Gate on stun, blocking, and prior skill recovery (read from server state).
 	local now = os.clock()
-	local stunnedUntil = (char :: any):GetAttribute("StunnedUntil") or 0
-	if now < stunnedUntil then
+	local state = services.CombatService:GetState(char)
+	if now < state.stunnedUntil then
 		return
 	end
-	if (char :: any):GetAttribute("Blocking") then
+	if state.blocking then
 		Net:FireClient("NotifyClient", player, { kind = "warn", text = "Cannot cast while blocking" })
 		return
 	end
-	local recoveryUntil = (char :: any):GetAttribute("RecoveryUntil") or 0
-	if now < recoveryUntil then
+	if now < state.recoveryUntil then
 		return
 	end
 
@@ -140,7 +139,7 @@ function FruitService:Activate(player: Player, skillKey: string)
 	-- Lock the caster into recovery for startup + recovery so they can't queue another skill.
 	local lockDuration = (skill.startupTime or 0) + (skill.recoveryTime or 0)
 	if lockDuration > 0 then
-		(char :: any):SetAttribute("RecoveryUntil", now + lockDuration)
+		services.CombatService:SetRecoveryUntil(char, now + lockDuration)
 	end
 
 	-- Tell every client to play the skill VFX/SFX/animation.

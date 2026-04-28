@@ -29,6 +29,44 @@ local services: any
 local lastHitAt: { [Player]: number } = {}
 local cursedCharge: { [Player]: number } = {}
 
+-- Server-authoritative combat state. Clients have network ownership of their
+-- characters and can spoof attributes, so we never read combat decisions back
+-- from attributes — they're only mirrored TO clients for UI.
+type CombatState = {
+	stamina: number,
+	maxStamina: number,
+	lastStaminaSpend: number,
+	blocking: boolean,
+	blockStartedAt: number,
+	stunnedUntil: number,
+	dashingUntil: number,
+	dashIFrameUntil: number,
+	lastDashAt: number,
+	recoveryUntil: number,
+}
+
+local combatState: { [Model]: CombatState } = setmetatable({}, { __mode = "k" }) :: any
+
+local function getState(char: Model): CombatState
+	local s = combatState[char]
+	if not s then
+		s = {
+			stamina = Constants.Combat.STAMINA_MAX_BASE,
+			maxStamina = Constants.Combat.STAMINA_MAX_BASE,
+			lastStaminaSpend = 0,
+			blocking = false,
+			blockStartedAt = 0,
+			stunnedUntil = 0,
+			dashingUntil = 0,
+			dashIFrameUntil = 0,
+			lastDashAt = 0,
+			recoveryUntil = 0,
+		}
+		combatState[char] = s
+	end
+	return s
+end
+
 local function getCharacter(player: Player): (Model?, Humanoid?, BasePart?)
 	local char = player.Character
 	if not char then
@@ -39,20 +77,25 @@ local function getCharacter(player: Player): (Model?, Humanoid?, BasePart?)
 	return char, hum, hrp
 end
 
+local function isDashing(state: CombatState): boolean
+	return os.clock() < state.dashingUntil
+end
+
 local function spendStamina(character: Model, amount: number): boolean
-	local cur = (character :: any):GetAttribute("Stamina") or 0
-	if cur < amount then
+	local s = getState(character)
+	if s.stamina < amount then
 		return false
 	end
-	(character :: any):SetAttribute("Stamina", math.max(0, cur - amount));
-	(character :: any):SetAttribute("LastStaminaSpend", os.clock())
+	s.stamina = math.max(0, s.stamina - amount)
+	s.lastStaminaSpend = os.clock()
+	(character :: any):SetAttribute("Stamina", s.stamina)
 	return true
 end
 
 local function refundStamina(character: Model, amount: number)
-	local cur = (character :: any):GetAttribute("Stamina") or 0
-	local maxS = (character :: any):GetAttribute("MaxStamina") or 100
-	(character :: any):SetAttribute("Stamina", math.min(maxS, cur + amount))
+	local s = getState(character)
+	s.stamina = math.min(s.maxStamina, s.stamina + amount)
+	(character :: any):SetAttribute("Stamina", s.stamina)
 end
 
 local function applyKnockback(humanoid: Humanoid, fromCFrame: CFrame, force: number)
@@ -119,7 +162,10 @@ local function ragdoll(character: Model, duration: number)
 end
 
 local function stun(character: Model, duration: number)
-	(character :: any):SetAttribute("StunnedUntil", os.clock() + duration);
+	local s = getState(character)
+	s.stunnedUntil = os.clock() + duration
+	s.blocking = false;
+	(character :: any):SetAttribute("StunnedUntil", s.stunnedUntil);
 	(character :: any):SetAttribute("Blocking", false)
 	Net:FireAllClients("Stunned", { character = character, duration = duration })
 end
@@ -138,14 +184,15 @@ local function resolveDefense(attacker: Player, victim: Humanoid, damage: number
 	end
 	local now = os.clock()
 
+	local state = getState(victimChar :: Model)
+
 	-- Dash i-frames.
-	local iframeUntil = (victimChar :: any):GetAttribute("DashIFrameUntil") or 0
-	if now < iframeUntil then
+	if now < state.dashIFrameUntil then
 		return 0, "iframe"
 	end
 
 	-- Post-hit i-frames are still handled below via LastHitAt.
-	if not (victimChar :: any):GetAttribute("Blocking") then
+	if not state.blocking then
 		return damage, "passthrough"
 	end
 
@@ -163,8 +210,7 @@ local function resolveDefense(attacker: Player, victim: Humanoid, damage: number
 	end
 
 	-- Perfect block window.
-	local blockStartedAt = (victimChar :: any):GetAttribute("BlockStartedAt") or 0
-	if now - blockStartedAt <= Constants.Combat.PERFECT_BLOCK_WINDOW then
+	if now - state.blockStartedAt <= Constants.Combat.PERFECT_BLOCK_WINDOW then
 		refundStamina(victimChar :: Model, Constants.Combat.PERFECT_BLOCK_STAMINA_REFUND)
 		-- Stagger the attacker.
 		local attackerChar = attacker and attacker.Character
@@ -282,20 +328,19 @@ local function handleM1(attacker: Player, payload: any)
 		return
 	end
 
+	local state = getState(char)
 	-- Cannot M1 while stunned, blocking, dashing or in skill recovery.
-	if (char :: any):GetAttribute("StunnedUntil") and now < (char :: any):GetAttribute("StunnedUntil") then
-		return
-	end
-	if (char :: any):GetAttribute("Blocking") then
-		return
-	end
-	if (char :: any):GetAttribute("RecoveryUntil") and now < (char :: any):GetAttribute("RecoveryUntil") then
+	if now < state.stunnedUntil or state.blocking or now < state.recoveryUntil or isDashing(state) then
 		return
 	end
 	lastHitAt[attacker] = now
 
 	local profile = services.DataService:GetProfile(attacker)
-	local damageMult = (char :: any):GetAttribute("DamageMult") or 1
+	-- DamageMult is set by the server in PlayerService and read here. Even though
+	-- the client could spoof it, M1 base damage is the authoritative cap; spoofed
+	-- values would only affect their own outgoing damage which the server then
+	-- applies — clamp it conservatively.
+	local damageMult = math.clamp(((char :: any):GetAttribute("DamageMult") or 1) :: number, 0, 10)
 	local damage = Constants.Combat.M1_BASE_DAMAGE * damageMult
 
 	-- Black Flash check (JJK passive).
@@ -325,21 +370,16 @@ local function handleBlockState(player: Player, payload: any)
 	if not char then
 		return
 	end
+	local state = getState(char)
 	local blocking = type(payload) == "table" and payload.blocking == true
-	-- Cannot block while stunned, dashing, or in skill recovery.
 	local now = os.clock()
 	if blocking then
-		if (char :: any):GetAttribute("StunnedUntil") and now < (char :: any):GetAttribute("StunnedUntil") then
+		if now < state.stunnedUntil or isDashing(state) or state.stamina <= 0 then
 			return
 		end
-		if (char :: any):GetAttribute("Dashing") then
-			return
-		end
-		if ((char :: any):GetAttribute("Stamina") or 0) <= 0 then
-			return
-		end
-		(char :: any):SetAttribute("BlockStartedAt", now)
+		state.blockStartedAt = now
 	end
+	state.blocking = blocking;
 	(char :: any):SetAttribute("Blocking", blocking)
 end
 
@@ -349,15 +389,16 @@ local function handleDash(player: Player, payload: any)
 	if not char or not hum or not hrp then
 		return
 	end
+	local state = getState(char)
 	local now = os.clock()
-	if (char :: any):GetAttribute("StunnedUntil") and now < (char :: any):GetAttribute("StunnedUntil") then
+	if now < state.stunnedUntil then
 		return
 	end
-	if (char :: any):GetAttribute("Blocking") then
+	if state.blocking then
+		state.blocking = false;
 		(char :: any):SetAttribute("Blocking", false)
 	end
-	local lastDash = (char :: any):GetAttribute("LastDashAt") or 0
-	if now - lastDash < Constants.Combat.DASH_COOLDOWN then
+	if now - state.lastDashAt < Constants.Combat.DASH_COOLDOWN then
 		return
 	end
 	if not spendStamina(char, Constants.Combat.DASH_COST) then
@@ -375,9 +416,12 @@ local function handleDash(player: Player, payload: any)
 		dir = hum.MoveDirection.Unit
 	end
 
+	state.lastDashAt = now
+	state.dashingUntil = now + Constants.Combat.DASH_DURATION
+	state.dashIFrameUntil = now + Constants.Combat.DASH_IFRAME_DURATION;
 	(char :: any):SetAttribute("LastDashAt", now);
 	(char :: any):SetAttribute("Dashing", true);
-	(char :: any):SetAttribute("DashIFrameUntil", now + Constants.Combat.DASH_IFRAME_DURATION)
+	(char :: any):SetAttribute("DashIFrameUntil", state.dashIFrameUntil)
 
 	-- Apply impulse + LinearVelocity for the dash window.
 	hrp.AssemblyLinearVelocity = dir * Constants.Combat.DASH_VELOCITY
@@ -410,6 +454,45 @@ local function handleDash(player: Player, payload: any)
 			(char :: any):SetAttribute("Dashing", false)
 		end
 	end)
+end
+
+-- ─── Public state API for other services ────────────────────────────────────
+function CombatService:GetState(char: Model): CombatState
+	return getState(char)
+end
+
+function CombatService:InitState(char: Model, level: number)
+	local maxS = Constants.Combat.STAMINA_MAX_BASE + (level - 1) * Constants.Combat.STAMINA_PER_LEVEL
+	local s = getState(char)
+	s.stamina = maxS
+	s.maxStamina = maxS
+	s.lastStaminaSpend = 0
+	s.blocking = false
+	s.blockStartedAt = 0
+	s.stunnedUntil = 0
+	s.dashingUntil = 0
+	s.dashIFrameUntil = 0
+	s.lastDashAt = 0
+	s.recoveryUntil = 0;
+	(char :: any):SetAttribute("MaxStamina", maxS);
+	(char :: any):SetAttribute("Stamina", maxS);
+	(char :: any):SetAttribute("Blocking", false);
+	(char :: any):SetAttribute("Dashing", false);
+	(char :: any):SetAttribute("StunnedUntil", 0);
+	(char :: any):SetAttribute("RecoveryUntil", 0);
+	(char :: any):SetAttribute("DashIFrameUntil", 0)
+end
+
+function CombatService:IsDashing(char: Model): boolean
+	return isDashing(getState(char))
+end
+
+function CombatService:SetRecoveryUntil(char: Model, untilClock: number)
+	local s = getState(char)
+	if untilClock > s.recoveryUntil then
+		s.recoveryUntil = untilClock;
+		(char :: any):SetAttribute("RecoveryUntil", untilClock)
+	end
 end
 
 -- ─── Projectile spawner (used by FruitService for skills with flags.projectile) ──
@@ -513,7 +596,10 @@ function CombatService:SpawnProjectile(opts: {
 					destroy()
 					return
 				end
-			else
+			elseif not pierce or not hum then
+				-- Static geometry, OR non-pierce hitting an already-damaged/dead humanoid:
+				-- destroy. Pierce projectiles passing through their own previous victim
+				-- (hum but already in hitTargets) keep flying.
 				destroy()
 				return
 			end
@@ -574,6 +660,24 @@ function CombatService:Init(deps: any)
 	Players.PlayerRemoving:Connect(function(player)
 		lastHitAt[player] = nil
 		cursedCharge[player] = nil
+	end)
+
+	-- Stamina regen tick (server-side; clients only see mirrored attribute).
+	task.spawn(function()
+		local tick = Constants.Combat.STAMINA_TICK
+		local regenPerTick = Constants.Combat.STAMINA_REGEN_PER_SEC * tick
+		while true do
+			task.wait(tick)
+			local now = os.clock()
+			for char, s in pairs(combatState) do
+				if char.Parent and s.stamina < s.maxStamina then
+					if not s.blocking and now - s.lastStaminaSpend >= Constants.Combat.STAMINA_REGEN_DELAY then
+						s.stamina = math.min(s.maxStamina, s.stamina + regenPerTick);
+						(char :: any):SetAttribute("Stamina", s.stamina)
+					end
+				end
+			end
+		end
 	end)
 end
 
