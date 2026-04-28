@@ -96,14 +96,33 @@ local function button(props: { [string]: any }): TextButton
 	-- Snapshot rest-state colors lazily on first hover, so callers that
 	-- override BackgroundColor3 / TextColor3 after creation (primary buttons,
 	-- warning buttons, etc.) get their custom palette restored on MouseLeave
-	-- instead of the default bgSoft/text combo.
+	-- instead of the default bgSoft/text combo. When the rest colors already
+	-- match the default hover target (THEME.accent), tween to a brighter
+	-- highlight so the button still has visible hover feedback.
 	local restBg, restText
+	local function approxEq(a: Color3, c: Color3): boolean
+		return math.abs(a.R - c.R) < 0.02 and math.abs(a.G - c.G) < 0.02 and math.abs(a.B - c.B) < 0.02
+	end
 	b.MouseEnter:Connect(function()
 		if restBg == nil then
 			restBg = b.BackgroundColor3
 			restText = b.TextColor3
 		end
-		TweenService:Create(b, TweenInfo.new(Constants.UI.TWEEN_FAST), { BackgroundColor3 = THEME.accent, TextColor3 = THEME.bg }):Play()
+		local hoverBg = THEME.accent
+		local hoverText = THEME.bg
+		if approxEq(restBg, THEME.accent) then
+			-- Brighten by ~25% (clamped) so primary buttons still show feedback.
+			hoverBg = Color3.new(
+				math.min(1, restBg.R + 0.18),
+				math.min(1, restBg.G + 0.18),
+				math.min(1, restBg.B + 0.18)
+			)
+			hoverText = restText
+		end
+		TweenService:Create(b, TweenInfo.new(Constants.UI.TWEEN_FAST), {
+			BackgroundColor3 = hoverBg,
+			TextColor3 = hoverText,
+		}):Play()
 	end)
 	b.MouseLeave:Connect(function()
 		TweenService:Create(b, TweenInfo.new(Constants.UI.TWEEN_FAST), {
