@@ -93,11 +93,23 @@ local function button(props: { [string]: any }): TextButton
 	corner(b, 8)
 	stroke(b)
 
+	-- Snapshot rest-state colors lazily on first hover, so callers that
+	-- override BackgroundColor3 / TextColor3 after creation (primary buttons,
+	-- warning buttons, etc.) get their custom palette restored on MouseLeave
+	-- instead of the default bgSoft/text combo.
+	local restBg, restText
 	b.MouseEnter:Connect(function()
+		if restBg == nil then
+			restBg = b.BackgroundColor3
+			restText = b.TextColor3
+		end
 		TweenService:Create(b, TweenInfo.new(Constants.UI.TWEEN_FAST), { BackgroundColor3 = THEME.accent, TextColor3 = THEME.bg }):Play()
 	end)
 	b.MouseLeave:Connect(function()
-		TweenService:Create(b, TweenInfo.new(Constants.UI.TWEEN_FAST), { BackgroundColor3 = THEME.bgSoft, TextColor3 = THEME.text }):Play()
+		TweenService:Create(b, TweenInfo.new(Constants.UI.TWEEN_FAST), {
+			BackgroundColor3 = restBg or THEME.bgSoft,
+			TextColor3 = restText or THEME.text,
+		}):Play()
 	end)
 	return b
 end
