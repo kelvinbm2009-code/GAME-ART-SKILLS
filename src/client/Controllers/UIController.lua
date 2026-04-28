@@ -917,13 +917,6 @@ local function buildMainMenu(): Frame
 		end
 	end)
 
-	-- Pulse animation on the PRIMARY button.
-	task.spawn(function()
-		while root.Parent do
-			task.wait(0.05)
-		end
-	end)
-
 	-- Entry tween: the body slides up from below, title fades in.
 	root:GetPropertyChangedSignal("Visible"):Connect(function()
 		if not root.Visible then
@@ -957,8 +950,9 @@ local function refreshMainMenu()
 	menuRefs.beliV.Text = Util.formatNumber(profile.beli or 0)
 	menuRefs.styleK.Text = "STYLE"
 	local style = profile.currentAnime
-	if style and Animes[style] then
-		menuRefs.styleV.Text = Animes[style].displayName or style
+	local animeDef = style and Animes.getById(style)
+	if animeDef then
+		menuRefs.styleV.Text = animeDef.name or style
 	else
 		menuRefs.styleV.Text = "—"
 	end
