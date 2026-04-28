@@ -78,7 +78,7 @@ local function getCharacter(player: Player): (Model?, Humanoid?, BasePart?)
 end
 
 local function isDashing(state: CombatState): boolean
-	return os.clock() < state.dashingUntil
+	return workspace:GetServerTimeNow() < state.dashingUntil
 end
 
 local function spendStamina(character: Model, amount: number): boolean
@@ -87,7 +87,7 @@ local function spendStamina(character: Model, amount: number): boolean
 		return false
 	end
 	s.stamina = math.max(0, s.stamina - amount)
-	s.lastStaminaSpend = os.clock()
+	s.lastStaminaSpend = workspace:GetServerTimeNow()
 	(character :: any):SetAttribute("Stamina", s.stamina)
 	return true
 end
@@ -115,7 +115,11 @@ end
 local function applyKnockbackOnRoot(rootPart: BasePart, fromCFrame: CFrame, force: number)
 	local dir = (rootPart.Position - fromCFrame.Position)
 	if dir.Magnitude < 0.01 then
-		dir = -fromCFrame.LookVector
+		-- When defender and attacker overlap, push the attacker the same way
+		-- the defender is facing (toward whatever the defender was facing at
+		-- the time of the parry) — matches applyKnockback's positive-LookVector
+		-- fallback above.
+		dir = fromCFrame.LookVector
 	else
 		dir = dir.Unit
 	end
@@ -163,7 +167,7 @@ end
 
 local function stun(character: Model, duration: number)
 	local s = getState(character)
-	s.stunnedUntil = os.clock() + duration
+	s.stunnedUntil = workspace:GetServerTimeNow() + duration
 	s.blocking = false;
 	(character :: any):SetAttribute("StunnedUntil", s.stunnedUntil);
 	(character :: any):SetAttribute("Blocking", false)
@@ -182,7 +186,7 @@ local function resolveDefense(attacker: Player, victim: Humanoid, damage: number
 	if not (victimChar and victimChar:IsA("Model")) then
 		return damage, "passthrough"
 	end
-	local now = os.clock()
+	local now = workspace:GetServerTimeNow()
 
 	local state = getState(victimChar :: Model)
 
@@ -229,6 +233,14 @@ local function resolveDefense(attacker: Player, victim: Humanoid, damage: number
 
 	-- Drain stamina; if depleted we guard-break.
 	if not spendStamina(victimChar :: Model, Constants.Combat.BLOCK_STAMINA_DRAIN_PER_HIT) then
+		-- spendStamina returns false without consuming anything when the
+		-- requested amount exceeds the remaining stamina. We still want a
+		-- guard break to be punishing, so zero the bar out here and reset
+		-- the regen-delay clock so the victim doesn't regen during the stun.
+		local vs = getState(victimChar :: Model)
+		vs.stamina = 0
+		vs.lastStaminaSpend = workspace:GetServerTimeNow();
+		(victimChar :: any):SetAttribute("Stamina", 0)
 		stun(victimChar :: Model, Constants.Combat.GUARD_BREAK_STUN)
 		Net:FireAllClients("BlockFeedback", {
 			kind = "guardBreak",
@@ -250,7 +262,7 @@ local function applyDamage(attackerPlayer: Player, target: Humanoid, amount: num
 	if not target.Parent or target.Health <= 0 then
 		return false
 	end
-	local now = os.clock()
+	local now = workspace:GetServerTimeNow()
 	local lastHit = (target :: any):GetAttribute("LastHitAt") or 0
 	if now - lastHit < Constants.Combat.I_FRAME_AFTER_HIT then
 		return false
@@ -318,7 +330,7 @@ local function handleM1(attacker: Player, payload: any)
 	if type(payload) ~= "table" or type(payload.hits) ~= "table" then
 		return
 	end
-	local now = os.clock()
+	local now = workspace:GetServerTimeNow()
 	if now - (lastHitAt[attacker] or 0) < Constants.Combat.M1_COOLDOWN then
 		return
 	end
@@ -372,7 +384,7 @@ local function handleBlockState(player: Player, payload: any)
 	end
 	local state = getState(char)
 	local blocking = type(payload) == "table" and payload.blocking == true
-	local now = os.clock()
+	local now = workspace:GetServerTimeNow()
 	if blocking then
 		-- Mirror handleM1 / FruitService:Activate gating: block must also be denied
 		-- during skill recovery so a cheating client cannot escape the vulnerability
@@ -393,7 +405,7 @@ local function handleDash(player: Player, payload: any)
 		return
 	end
 	local state = getState(char)
-	local now = os.clock()
+	local now = workspace:GetServerTimeNow()
 	-- Mirror handleM1 / FruitService:Activate gating: dash must also be denied
 	-- during skill recovery so a cheating client cannot use dash i-frames to skip
 	-- the vulnerability window.
@@ -553,7 +565,7 @@ function CombatService:SpawnProjectile(opts: {
 	proj:SetAttribute("VFXPreset", opts.visualPreset or "")
 
 	local dir = (opts.direction.Magnitude > 0.001 and opts.direction.Unit) or opts.origin.LookVector
-	local startTime = os.clock()
+	local startTime = workspace:GetServerTimeNow()
 	local hitTargets: { [Humanoid]: boolean } = {}
 
 	local rayParams = RaycastParams.new()
@@ -586,7 +598,7 @@ function CombatService:SpawnProjectile(opts: {
 			end
 			return
 		end
-		if os.clock() - startTime >= lifetime then
+		if workspace:GetServerTimeNow() - startTime >= lifetime then
 			destroy()
 			return
 		end
@@ -684,7 +696,7 @@ function CombatService:Init(deps: any)
 		local regenPerTick = Constants.Combat.STAMINA_REGEN_PER_SEC * tick
 		while true do
 			task.wait(tick)
-			local now = os.clock()
+			local now = workspace:GetServerTimeNow()
 			for char, s in pairs(combatState) do
 				if char.Parent and s.stamina < s.maxStamina then
 					if not s.blocking and now - s.lastStaminaSpend >= Constants.Combat.STAMINA_REGEN_DELAY then

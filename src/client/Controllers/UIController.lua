@@ -361,7 +361,7 @@ local function refreshHud()
 		end
 
 		if hudRefs.stateBadge then
-			local now = os.clock()
+			local now = workspace:GetServerTimeNow()
 			local stunnedUntil = (char :: any):GetAttribute("StunnedUntil") or 0
 			local recoveryUntil = (char :: any):GetAttribute("RecoveryUntil") or 0
 			local blocking = (char :: any):GetAttribute("Blocking") or false

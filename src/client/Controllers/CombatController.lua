@@ -44,7 +44,7 @@ local function getCharacterParts()
 end
 
 local function isLockedOut(char: Model): boolean
-	local now = os.clock()
+	local now = workspace:GetServerTimeNow()
 	local stunnedUntil = (char :: any):GetAttribute("StunnedUntil") or 0
 	if now < stunnedUntil then
 		return true
@@ -84,7 +84,7 @@ local function performM1()
 	if isHoldingBlock or isLockedOut(char) or (char :: any):GetAttribute("Dashing") then
 		return
 	end
-	local now = os.clock()
+	local now = workspace:GetServerTimeNow()
 	if now - lastM1At < Constants.Combat.M1_COOLDOWN then
 		return
 	end
@@ -126,7 +126,7 @@ local function activateSkill(slot: string)
 	if isLockedOut(char) then
 		return
 	end
-	local now = os.clock()
+	local now = workspace:GetServerTimeNow()
 	if now - lastSkillAt < Constants.Combat.GLOBAL_SKILL_LOCK then
 		return
 	end
@@ -183,7 +183,7 @@ local function performDash()
 	if (char :: any):GetAttribute("Dashing") then
 		return
 	end
-	local now = os.clock()
+	local now = workspace:GetServerTimeNow()
 	if now - lastDashAt < Constants.Combat.DASH_COOLDOWN then
 		return
 	end
