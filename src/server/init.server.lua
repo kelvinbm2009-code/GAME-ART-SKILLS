@@ -35,6 +35,7 @@ local FruitService = loadService("FruitService")
 local MobService = loadService("MobService")
 local QuestService = loadService("QuestService")
 local WorldService = loadService("WorldService")
+local BattlegroundService = loadService("BattlegroundService")
 local AntiExploit = loadService("AntiExploit")
 
 local services = {
@@ -46,6 +47,7 @@ local services = {
 	MobService = MobService,
 	QuestService = QuestService,
 	WorldService = WorldService,
+	BattlegroundService = BattlegroundService,
 	AntiExploit = AntiExploit,
 }
 
