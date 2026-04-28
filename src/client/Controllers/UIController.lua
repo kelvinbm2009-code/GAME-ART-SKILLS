@@ -182,14 +182,33 @@ local function buildHud(): Frame
 	hudRefs.hpFill = hpFill
 
 	local enBg, enFill = progressBar(panel, Color3.fromRGB(120, 200, 255))
-	enBg.Position = UDim2.fromOffset(120, 78)
-	enBg.Size = UDim2.new(0, 180, 0, 10)
+	enBg.Position = UDim2.fromOffset(120, 76)
+	enBg.Size = UDim2.new(0, 180, 0, 8)
 	hudRefs.enFill = enFill
 
+	local stBg, stFill = progressBar(panel, Color3.fromRGB(220, 200, 110))
+	stBg.Position = UDim2.fromOffset(120, 88)
+	stBg.Size = UDim2.new(0, 180, 0, 6)
+	hudRefs.stFill = stFill
+
 	local xpBg, xpFill = progressBar(panel, Color3.fromRGB(180, 120, 255))
-	xpBg.Position = UDim2.fromOffset(120, 94)
-	xpBg.Size = UDim2.new(0, 180, 0, 6)
+	xpBg.Position = UDim2.fromOffset(120, 98)
+	xpBg.Size = UDim2.new(0, 180, 0, 5)
 	hudRefs.xpFill = xpFill
+
+	-- Block / state indicator (shows above the bars when active).
+	local stateBadge = label({
+		Position = UDim2.fromOffset(120, 6),
+		Size = UDim2.new(0, 180, 0, 14),
+		Text = "",
+		Font = Enum.Font.GothamBold,
+		TextSize = 12,
+		TextColor3 = THEME.accent,
+		TextXAlignment = Enum.TextXAlignment.Right,
+		Visible = false,
+		Parent = panel,
+	})
+	hudRefs.stateBadge = stateBadge
 
 	-- Top-right: beli + fruit indicator
 	local beliPanel = frame({
@@ -334,6 +353,39 @@ local function refreshHud()
 		local energy = (char :: any):GetAttribute("Energy") or 0
 		local maxE = (char :: any):GetAttribute("MaxEnergy") or 100
 		TweenService:Create(hudRefs.enFill, TweenInfo.new(0.2), { Size = UDim2.new(energy / math.max(maxE, 1), 0, 1, 0) }):Play()
+
+		if hudRefs.stFill then
+			local stamina = (char :: any):GetAttribute("Stamina") or 0
+			local maxS = (char :: any):GetAttribute("MaxStamina") or 100
+			TweenService:Create(hudRefs.stFill, TweenInfo.new(0.15), { Size = UDim2.new(stamina / math.max(maxS, 1), 0, 1, 0) }):Play()
+		end
+
+		if hudRefs.stateBadge then
+			local now = os.clock()
+			local stunnedUntil = (char :: any):GetAttribute("StunnedUntil") or 0
+			local recoveryUntil = (char :: any):GetAttribute("RecoveryUntil") or 0
+			local blocking = (char :: any):GetAttribute("Blocking") or false
+			local dashing = (char :: any):GetAttribute("Dashing") or false
+			if now < stunnedUntil then
+				hudRefs.stateBadge.Text = "STUNNED"
+				hudRefs.stateBadge.TextColor3 = Color3.fromRGB(255, 110, 110)
+				hudRefs.stateBadge.Visible = true
+			elseif blocking then
+				hudRefs.stateBadge.Text = "BLOCK"
+				hudRefs.stateBadge.TextColor3 = Color3.fromRGB(180, 220, 255)
+				hudRefs.stateBadge.Visible = true
+			elseif dashing then
+				hudRefs.stateBadge.Text = "DASH"
+				hudRefs.stateBadge.TextColor3 = Color3.fromRGB(220, 240, 180)
+				hudRefs.stateBadge.Visible = true
+			elseif now < recoveryUntil then
+				hudRefs.stateBadge.Text = "RECOVERY"
+				hudRefs.stateBadge.TextColor3 = Color3.fromRGB(220, 200, 140)
+				hudRefs.stateBadge.Visible = true
+			else
+				hudRefs.stateBadge.Visible = false
+			end
+		end
 	end
 	hudRefs.lvl.Text = `Lv {profile.level or 1}`
 	hudRefs.beli.Text = Util.formatNumber(profile.beli or 0)

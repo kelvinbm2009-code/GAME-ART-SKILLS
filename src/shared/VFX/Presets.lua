@@ -596,6 +596,155 @@ function Presets.EnteiBlast(parent: BasePart)
 	quickFade(attach, 4)
 end
 
+-- ─── COMBAT FEEDBACK (BLOCK / PARRY / DASH / STUN) ──────────────────────────
+function Presets.BlockGuard(parent: BasePart)
+	local attach = ensureAttachment(parent)
+	makeEmitter(attach, {
+		Texture = TEX.flash,
+		Color = ColorSequence.new(Color3.fromRGB(180, 220, 255)),
+		LightEmission = 1,
+		Size = NumberSequence.new({
+			NumberSequenceKeypoint.new(0, 1.6),
+			NumberSequenceKeypoint.new(1, 0),
+		}),
+		Transparency = NumberSequence.new({
+			NumberSequenceKeypoint.new(0, 0.1),
+			NumberSequenceKeypoint.new(1, 1),
+		}),
+		Lifetime = NumberRange.new(0.18, 0.28),
+		Rate = 0,
+		Speed = NumberRange.new(0, 0),
+	}):Emit(8)
+	makeLight(parent, Color3.fromRGB(140, 200, 255), 14, 4)
+	quickFade(attach, 0.4)
+end
+
+function Presets.ParryFlash(parent: BasePart)
+	local attach = ensureAttachment(parent)
+	makeEmitter(attach, {
+		Texture = TEX.flash,
+		Color = ColorSequence.new(Color3.fromRGB(255, 255, 240)),
+		LightEmission = 1,
+		Size = NumberSequence.new({
+			NumberSequenceKeypoint.new(0, 4),
+			NumberSequenceKeypoint.new(1, 0),
+		}),
+		Transparency = NumberSequence.new({
+			NumberSequenceKeypoint.new(0, 0),
+			NumberSequenceKeypoint.new(1, 1),
+		}),
+		Lifetime = NumberRange.new(0.25, 0.35),
+		Rate = 0,
+		Speed = NumberRange.new(0, 0),
+	}):Emit(1)
+	makeEmitter(attach, {
+		Texture = TEX.spark,
+		Color = ColorSequence.new(Color3.fromRGB(255, 245, 180)),
+		LightEmission = 1,
+		Size = NumberSequence.new(0.5),
+		Transparency = NumberSequence.new(0.1),
+		Lifetime = NumberRange.new(0.2, 0.4),
+		Rate = 0,
+		Speed = NumberRange.new(20, 40),
+		SpreadAngle = Vector2.new(180, 180),
+	}):Emit(36)
+	makeLight(parent, Color3.fromRGB(255, 240, 180), 24, 8)
+	quickFade(attach, 0.6)
+end
+
+function Presets.GuardBreak(parent: BasePart)
+	local attach = ensureAttachment(parent)
+	makeEmitter(attach, {
+		Texture = TEX.spark,
+		Color = ColorSequence.new(Color3.fromRGB(255, 80, 80)),
+		LightEmission = 1,
+		Size = NumberSequence.new(0.6),
+		Transparency = NumberSequence.new({
+			NumberSequenceKeypoint.new(0, 0),
+			NumberSequenceKeypoint.new(1, 1),
+		}),
+		Lifetime = NumberRange.new(0.3, 0.5),
+		Rate = 0,
+		Speed = NumberRange.new(15, 30),
+		SpreadAngle = Vector2.new(180, 180),
+	}):Emit(40)
+	makeEmitter(attach, {
+		Texture = TEX.smoke,
+		Color = ColorSequence.new(Color3.fromRGB(120, 30, 30)),
+		LightEmission = 0.2,
+		Size = NumberSequence.new({
+			NumberSequenceKeypoint.new(0, 3),
+			NumberSequenceKeypoint.new(1, 6),
+		}),
+		Transparency = NumberSequence.new({
+			NumberSequenceKeypoint.new(0, 0.4),
+			NumberSequenceKeypoint.new(1, 1),
+		}),
+		Lifetime = NumberRange.new(0.6, 0.9),
+		Rate = 0,
+		Speed = NumberRange.new(0, 4),
+	}):Emit(10)
+	makeLight(parent, Color3.fromRGB(255, 100, 100), 16, 5)
+	quickFade(attach, 0.9)
+end
+
+function Presets.DashTrail(parent: BasePart)
+	local attach = ensureAttachment(parent)
+	makeEmitter(attach, {
+		Texture = TEX.soft,
+		Color = ColorSequence.new(Color3.fromRGB(220, 240, 255)),
+		LightEmission = 0.8,
+		Size = NumberSequence.new({
+			NumberSequenceKeypoint.new(0, 1.4),
+			NumberSequenceKeypoint.new(1, 0),
+		}),
+		Transparency = NumberSequence.new({
+			NumberSequenceKeypoint.new(0, 0.2),
+			NumberSequenceKeypoint.new(1, 1),
+		}),
+		Lifetime = NumberRange.new(0.18, 0.28),
+		Rate = 220,
+		Speed = NumberRange.new(0, 4),
+	})
+	makeEmitter(attach, {
+		Texture = TEX.spark,
+		Color = ColorSequence.new(Color3.fromRGB(200, 230, 255)),
+		LightEmission = 1,
+		Size = NumberSequence.new(0.3),
+		Transparency = NumberSequence.new(0.1),
+		Lifetime = NumberRange.new(0.15, 0.25),
+		Rate = 80,
+		Speed = NumberRange.new(2, 8),
+		SpreadAngle = Vector2.new(60, 60),
+	})
+	quickFade(attach, 0.4)
+end
+
+function Presets.StunRing(parent: BasePart)
+	local attach = ensureAttachment(parent)
+	-- Spinning yellow swirl above target.
+	attach.Position = Vector3.new(0, 3.5, 0)
+	makeEmitter(attach, {
+		Texture = TEX.swirl,
+		Color = ColorSequence.new(Color3.fromRGB(255, 230, 120)),
+		LightEmission = 0.8,
+		Size = NumberSequence.new({
+			NumberSequenceKeypoint.new(0, 1.4),
+			NumberSequenceKeypoint.new(1, 0.4),
+		}),
+		Transparency = NumberSequence.new({
+			NumberSequenceKeypoint.new(0, 0.2),
+			NumberSequenceKeypoint.new(1, 1),
+		}),
+		Lifetime = NumberRange.new(0.7, 1.0),
+		Rate = 30,
+		Rotation = NumberRange.new(0, 360),
+		RotSpeed = NumberRange.new(-360, 360),
+		Speed = NumberRange.new(0, 0),
+	})
+	quickFade(attach, 1.6)
+end
+
 -- ─── DEFAULT FALLBACK ──────────────────────────────────────────────────────
 function Presets.Default(parent: BasePart)
 	local attach = ensureAttachment(parent)

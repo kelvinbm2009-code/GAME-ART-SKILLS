@@ -116,12 +116,32 @@ function FruitService:Activate(player: Player, skillKey: string)
 		return
 	end
 
+	-- Gate on stun, blocking, and prior skill recovery.
+	local now = os.clock()
+	local stunnedUntil = (char :: any):GetAttribute("StunnedUntil") or 0
+	if now < stunnedUntil then
+		return
+	end
+	if (char :: any):GetAttribute("Blocking") then
+		Net:FireClient("NotifyClient", player, { kind = "warn", text = "Cannot cast while blocking" })
+		return
+	end
+	local recoveryUntil = (char :: any):GetAttribute("RecoveryUntil") or 0
+	if now < recoveryUntil then
+		return
+	end
+
 	if not consumeEnergy(char, skill.energyCost) then
 		Net:FireClient("NotifyClient", player, { kind = "warn", text = "Not enough energy" })
 		return
 	end
 
 	setCooldown(player, skillKey, skill.cooldown)
+	-- Lock the caster into recovery for startup + recovery so they can't queue another skill.
+	local lockDuration = (skill.startupTime or 0) + (skill.recoveryTime or 0)
+	if lockDuration > 0 then
+		(char :: any):SetAttribute("RecoveryUntil", now + lockDuration)
+	end
 
 	-- Tell every client to play the skill VFX/SFX/animation.
 	Net:FireAllClients("SkillFired", {
@@ -147,6 +167,35 @@ function FruitService:Activate(player: Player, skillKey: string)
 		local damageMult = (char :: any):GetAttribute("DamageMult") or 1
 		local damage = (skill.damage or 0) * damageMult
 		if damage <= 0 then
+			return
+		end
+
+		-- Projectile path: spawn a server-driven bolt and let it deal damage on impact.
+		if skill.flags and skill.flags.projectile then
+			local proj = skill.projectile or {}
+			services.CombatService:SpawnProjectile({
+				caster = player,
+				origin = freshRoot.CFrame * CFrame.new(0, 0, -2),
+				direction = freshRoot.CFrame.LookVector,
+				speed = proj.speed,
+				lifetime = proj.lifetime or math.max(1.5, (skill.range or 60) / Constants.Combat.PROJECTILE_SPEED),
+				radius = proj.radius or (typeof(skill.hitboxSize) == "number" and (skill.hitboxSize :: number) * 0.5 or nil),
+				damage = damage,
+				knockback = proj.knockback or 35,
+				pierce = proj.pierce == true,
+				visualPreset = skill.vfxPreset,
+				color = proj.color,
+			})
+
+			if services.DataService then
+				services.DataService:Update(player, function(p)
+					local key = profile.currentAnime :: string
+					p.masteries[key] = math.min(
+						Constants.Progression.MASTERY_MAX,
+						(p.masteries[key] or 0) + Constants.Progression.MASTERY_PER_HIT
+					)
+				end)
+			end
 			return
 		end
 

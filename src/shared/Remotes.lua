@@ -19,6 +19,11 @@ local EVENTS = {
 	"SkillFired", -- server → all clients: VFX/SFX broadcast
 	"DamageDealt", -- server → owner client: floating numbers
 	"Ragdolled", -- server → all clients: ragdoll character
+	"BlockState", -- client → server: { blocking = bool }
+	"BlockFeedback", -- server → involved clients: { kind = "blocked"|"parry"|"guardBreak", position }
+	"DashRequest", -- client → server: { dir = Vector3 }
+	"DashPerformed", -- server → all clients: { caster, origin, dir, duration }
+	"Stunned", -- server → all clients: { character, duration }
 
 	-- State
 	"ProfileLoaded", -- server → owner: full profile snapshot

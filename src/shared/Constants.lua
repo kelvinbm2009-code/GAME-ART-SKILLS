@@ -18,8 +18,12 @@ Constants.Combat = {
 	M1_KNOCKBACK = 18,
 
 	BLOCK_DAMAGE_REDUCTION = 0.6,
-	BLOCK_STAMINA_DRAIN = 12,
+	BLOCK_STAMINA_DRAIN_PER_HIT = 18,
+	BLOCK_WALKSPEED_MULT = 0.55,
 	PERFECT_BLOCK_WINDOW = 0.18,
+	PERFECT_BLOCK_KNOCKBACK = 35,
+	PERFECT_BLOCK_STAMINA_REFUND = 30,
+	GUARD_BREAK_STUN = 1.6,
 
 	CRIT_CHANCE = 0.08,
 	CRIT_MULTIPLIER = 1.85,
@@ -27,6 +31,30 @@ Constants.Combat = {
 	I_FRAME_AFTER_HIT = 0.25,
 	RAGDOLL_THRESHOLD = 75,
 	RAGDOLL_DURATION = 1.3,
+
+	-- Stamina (used by block + dash).
+	STAMINA_MAX_BASE = 100,
+	STAMINA_PER_LEVEL = 2,
+	STAMINA_REGEN_PER_SEC = 14,
+	STAMINA_REGEN_DELAY = 0.6, -- pause regen this long after spending
+	STAMINA_TICK = 0.1,
+
+	-- Dash / movement.
+	DASH_COST = 25,
+	DASH_VELOCITY = 95,
+	DASH_DURATION = 0.22,
+	DASH_COOLDOWN = 0.7,
+	DASH_IFRAME_DURATION = 0.22,
+	DASH_VERTICAL_BOOST = 6,
+
+	-- Skill gating.
+	GLOBAL_SKILL_LOCK = 0.08, -- minimum gap between skill activations
+
+	-- Projectile defaults (per-skill values can override via skill.projectile = {...}).
+	PROJECTILE_SPEED = 130,
+	PROJECTILE_LIFETIME = 2.5,
+	PROJECTILE_RADIUS = 1.4,
+	PROJECTILE_TICK = 0.05,
 }
 
 -- ───── Stats / Progression ────────────────────────────────────────────────────

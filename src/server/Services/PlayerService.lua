@@ -31,6 +31,19 @@ local function applyStatsToCharacter(_player: Player, character: Model, profile:
 	character:SetAttribute("Energy", character:GetAttribute("MaxEnergy"))
 	character:SetAttribute("DamageMult", 1 + (lvl - 1) * Constants.Progression.DAMAGE_PER_LEVEL * 0.01)
 	character:SetAttribute("CurrentAnime", profile.currentAnime or "")
+
+	-- Combat state attributes (consumed by CombatService / FruitService / clients).
+	local maxStamina = Constants.Combat.STAMINA_MAX_BASE + (lvl - 1) * Constants.Combat.STAMINA_PER_LEVEL
+	character:SetAttribute("MaxStamina", maxStamina)
+	character:SetAttribute("Stamina", maxStamina)
+	character:SetAttribute("LastStaminaSpend", 0)
+	character:SetAttribute("Blocking", false)
+	character:SetAttribute("BlockStartedAt", 0)
+	character:SetAttribute("Dashing", false)
+	character:SetAttribute("DashIFrameUntil", 0)
+	character:SetAttribute("StunnedUntil", 0)
+	character:SetAttribute("RecoveryUntil", 0)
+	character:SetAttribute("LastDashAt", 0)
 end
 
 local function setupLeaderstats(player: Player, profile: any)
@@ -70,6 +83,30 @@ function PlayerService:Init(deps: any)
 				applyStatsToCharacter(player, character, profile)
 			end
 		end)
+	end)
+
+	-- Stamina regen tick — paused briefly after spends and entirely while blocking.
+	task.spawn(function()
+		local tick = Constants.Combat.STAMINA_TICK
+		local regenPerTick = Constants.Combat.STAMINA_REGEN_PER_SEC * tick
+		while true do
+			task.wait(tick)
+			local now = os.clock()
+			for _, plr in ipairs(Players:GetPlayers()) do
+				local char = plr.Character
+				if char then
+					local cur = (char :: any):GetAttribute("Stamina") or 0
+					local maxS = (char :: any):GetAttribute("MaxStamina") or 100
+					if cur < maxS then
+						local lastSpend = (char :: any):GetAttribute("LastStaminaSpend") or 0
+						local blocking = (char :: any):GetAttribute("Blocking") or false
+						if not blocking and now - lastSpend >= Constants.Combat.STAMINA_REGEN_DELAY then
+							(char :: any):SetAttribute("Stamina", math.min(maxS, cur + regenPerTick))
+						end
+					end
+				end
+			end
+		end
 	end)
 end
 
