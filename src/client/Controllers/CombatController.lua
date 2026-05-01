@@ -140,12 +140,15 @@ function CombatController:Init(deps: any)
 		profile = p
 	end)
 
-	-- Watch for ult key separately ("ult" bind).
+	-- The skill1–skill5 binds are already dispatched by the `^skill` matcher
+	-- above. The skill6 keybind is special-cased to the "ult" slot, which
+	-- the matcher cannot handle since slot names don't follow the same
+	-- naming convention. (Previously this handler also re-dispatched
+	-- skill5, which made any skill bound to skill5 — e.g. ryuChargeStance —
+	-- fire twice per keypress.)
 	controllers.InputController.Pressed:Connect(function(action)
-		if action == "skill5" then
-			activateSkill("skill5")
-		elseif action == "skill6" then
-			activateSkill("ult") -- map skill6 keybind to ultimate slot
+		if action == "skill6" then
+			activateSkill("ult")
 		end
 	end)
 
