@@ -133,6 +133,7 @@ function FruitService:Activate(player: Player, skillKey: string)
 		vfxPreset = skill.vfxPreset,
 		sfxId = skill.sfxId,
 		animationId = skill.animationId,
+		cameraShake = skill.cameraShake,
 	})
 
 	-- Apply damage after the windup.

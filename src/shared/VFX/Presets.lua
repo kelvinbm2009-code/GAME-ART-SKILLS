@@ -11,6 +11,10 @@
 	the "AAA-feeling" with layered emitters, light flicker, and timed fades.
 ]]
 
+local Debris = game:GetService("Debris")
+local TweenService = game:GetService("TweenService")
+local Workspace = game:GetService("Workspace")
+
 -- Placeholder texture IDs — Roblox public library.
 local TEX = {
 	smoke = "rbxassetid://244514357",
@@ -594,6 +598,375 @@ function Presets.EnteiBlast(parent: BasePart)
 	})
 	makeLight(parent, Color3.fromRGB(255, 100, 30), 50, 12)
 	quickFade(attach, 4)
+end
+
+-- ─── ONE PIECE — GURA GURA NO MI (Quake) ───────────────────────────────────
+--[[
+	"Quake" tier presets used by the Gura Gura no Mi power-set.
+
+	Concept: the user shatters the air itself. Each effect is layered from:
+		• cascading shockwave rings (3–5 expanding cylinders, staggered)
+		• air-crack shards (thin neon parts radiating in a perpendicular plane,
+		  mimicking shattered glass)
+		• heat-haze distortion (low-emission swirl particles)
+		• converging speed lines (white/blue parts that streak inward into the
+		  impact point and vanish)
+		• a central white flash (light + particle)
+		• outward white/blue energy sparks
+
+	The presets below compose those primitives in different shapes (close-range
+	rift, projectile bubble, ground fault, uppercut, ultimate dome).
+]]
+
+local QUAKE_COLOR_CORE = Color3.fromRGB(235, 245, 255)
+local QUAKE_COLOR_EDGE = Color3.fromRGB(120, 180, 255)
+local QUAKE_COLOR_RIM = Color3.fromRGB(60, 120, 220)
+
+local function makeCosmeticPart(): Part
+	local p = Instance.new("Part")
+	p.Anchored = true
+	p.CanCollide = false
+	p.CanQuery = false
+	p.CanTouch = false
+	p.CastShadow = false
+	p.Massless = true
+	p.TopSurface = Enum.SurfaceType.Smooth
+	p.BottomSurface = Enum.SurfaceType.Smooth
+	return p
+end
+
+-- One expanding ring of cracked-air. `delay` lets callers stagger several rings
+-- to produce the cascading shockwave feel.
+local function spawnShockwaveRing(
+	cf: CFrame,
+	color: Color3,
+	maxRadius: number,
+	thickness: number,
+	duration: number,
+	startDelay: number
+)
+	task.delay(startDelay, function()
+		local ring = makeCosmeticPart()
+		ring.Shape = Enum.PartType.Cylinder
+		ring.Material = Enum.Material.Neon
+		ring.Color = color
+		ring.Transparency = 0.1
+		ring.Size = Vector3.new(thickness, 0.5, 0.5)
+		-- Cylinder's long axis is X — rotate so it lies flat as a ring.
+		ring.CFrame = cf * CFrame.Angles(0, 0, math.rad(90))
+		ring.Parent = Workspace
+
+		local goal = {
+			Size = Vector3.new(thickness, maxRadius * 2, maxRadius * 2),
+			Transparency = 1,
+		}
+		local info = TweenInfo.new(duration, Enum.EasingStyle.Quint, Enum.EasingDirection.Out)
+		TweenService:Create(ring, info, goal):Play()
+		Debris:AddItem(ring, duration + 0.2)
+	end)
+end
+
+-- A radial spray of thin shards in the plane perpendicular to `cf.LookVector`
+-- — reads as the air "shattering like glass" around an impact point.
+local function spawnAirCracks(cf: CFrame, count: number, length: number, duration: number)
+	for i = 1, count do
+		local angle = (i / count) * math.pi * 2 + (math.random() - 0.5) * 0.4
+		local right = cf.RightVector * math.cos(angle) + cf.UpVector * math.sin(angle)
+		local shardCF = CFrame.lookAt(cf.Position + right * 0.5, cf.Position + right * 1.5)
+		local shard = makeCosmeticPart()
+		shard.Material = Enum.Material.Neon
+		shard.Color = QUAKE_COLOR_CORE
+		shard.Transparency = 0.05
+		shard.Size = Vector3.new(0.18, 0.18, 0.4)
+		shard.CFrame = shardCF
+		shard.Parent = Workspace
+
+		local extend = length * (0.7 + math.random() * 0.6)
+		local goalCF = shardCF + right * (extend * 0.5)
+		local info = TweenInfo.new(duration * 0.4, Enum.EasingStyle.Quart, Enum.EasingDirection.Out)
+		TweenService:Create(shard, info, {
+			Size = Vector3.new(0.12, 0.12, extend),
+			CFrame = goalCF,
+		}):Play()
+
+		task.delay(duration * 0.4, function()
+			if shard.Parent then
+				local fade = TweenInfo.new(duration * 0.6, Enum.EasingStyle.Linear)
+				TweenService:Create(shard, fade, { Transparency = 1 }):Play()
+			end
+		end)
+		Debris:AddItem(shard, duration + 0.2)
+	end
+end
+
+-- Thin streaks that converge toward the impact point — gives the iconic
+-- "everything snaps inward right before the boom" anime hit.
+local function spawnSpeedLines(cf: CFrame, count: number, distance: number, duration: number)
+	for i = 1, count do
+		local angle = (i / count) * math.pi * 2
+		local outward = cf.RightVector * math.cos(angle) + cf.UpVector * math.sin(angle)
+		local startPos = cf.Position + outward * distance
+		local streak = makeCosmeticPart()
+		streak.Material = Enum.Material.Neon
+		streak.Color = QUAKE_COLOR_EDGE
+		streak.Transparency = 0.2
+		streak.Size = Vector3.new(0.1, 0.1, distance * 0.6)
+		streak.CFrame = CFrame.lookAt(startPos, cf.Position)
+		streak.Parent = Workspace
+
+		local info = TweenInfo.new(duration, Enum.EasingStyle.Sine, Enum.EasingDirection.In)
+		TweenService:Create(streak, info, {
+			CFrame = CFrame.lookAt(cf.Position, cf.Position + outward),
+			Transparency = 1,
+			Size = Vector3.new(0.05, 0.05, 0.3),
+		}):Play()
+		Debris:AddItem(streak, duration + 0.1)
+	end
+end
+
+local function spawnHeatHaze(parent: Instance, color: Color3, lifetime: number)
+	local attach = ensureAttachment(parent :: BasePart, "QuakeHaze")
+	makeEmitter(attach, {
+		Texture = TEX.swirl,
+		Color = ColorSequence.new(color),
+		LightEmission = 0.2,
+		LightInfluence = 0,
+		Size = NumberSequence.new({
+			NumberSequenceKeypoint.new(0, 2),
+			NumberSequenceKeypoint.new(1, 8),
+		}),
+		Transparency = NumberSequence.new({
+			NumberSequenceKeypoint.new(0, 0.6),
+			NumberSequenceKeypoint.new(0.4, 0.85),
+			NumberSequenceKeypoint.new(1, 1),
+		}),
+		Lifetime = NumberRange.new(0.6, 1.0),
+		Rate = 90,
+		RotSpeed = NumberRange.new(-180, 180),
+		Speed = NumberRange.new(2, 6),
+		SpreadAngle = Vector2.new(180, 180),
+	})
+	quickFade(attach, lifetime)
+end
+
+local function spawnImpactBurst(parent: Instance)
+	local attach = ensureAttachment(parent :: BasePart, "QuakeBurst")
+	makeEmitter(attach, {
+		Texture = TEX.flash,
+		Color = ColorSequence.new(QUAKE_COLOR_CORE),
+		LightEmission = 1,
+		LightInfluence = 0,
+		Size = NumberSequence.new({
+			NumberSequenceKeypoint.new(0, 14),
+			NumberSequenceKeypoint.new(1, 0),
+		}),
+		Transparency = NumberSequence.new(0.05),
+		Lifetime = NumberRange.new(0.18, 0.28),
+		Rate = 0,
+		Speed = NumberRange.new(0, 0),
+	});
+	(attach :: any):EmitParticle(1)
+	makeEmitter(attach, {
+		Texture = TEX.spark,
+		Color = ColorSequence.new({
+			ColorSequenceKeypoint.new(0, QUAKE_COLOR_CORE),
+			ColorSequenceKeypoint.new(1, QUAKE_COLOR_RIM),
+		}),
+		LightEmission = 1,
+		Size = NumberSequence.new({
+			NumberSequenceKeypoint.new(0, 0.7),
+			NumberSequenceKeypoint.new(1, 0),
+		}),
+		Transparency = NumberSequence.new(0.05),
+		Lifetime = NumberRange.new(0.35, 0.6),
+		Rate = 0,
+		Speed = NumberRange.new(40, 70),
+		SpreadAngle = Vector2.new(180, 180),
+	});
+	(attach :: any):EmitParticle(40)
+	quickFade(attach, 1.0)
+end
+
+-- Primary palm-strike rift in front of caster (Q skill).
+function Presets.QuakeRift(parent: BasePart, opts: { offset: number? }?)
+	local offset = (opts and opts.offset) or 5
+	local hrp = parent.CFrame
+	local centerCF = hrp * CFrame.new(0, 0, -offset)
+
+	-- Five staggered shockwave rings facing the caster's forward direction.
+	for i = 0, 4 do
+		spawnShockwaveRing(
+			centerCF * CFrame.Angles(0, math.rad(90), 0),
+			(i % 2 == 0) and QUAKE_COLOR_CORE or QUAKE_COLOR_EDGE,
+			14 + i * 4,
+			0.6,
+			0.55 + i * 0.08,
+			i * 0.07
+		)
+	end
+
+	spawnAirCracks(centerCF, 14, 10, 0.7)
+	spawnSpeedLines(centerCF, 12, 12, 0.18)
+
+	-- Use a tiny anchor part to host particle emitters at the world impact point.
+	local anchor = makeCosmeticPart()
+	anchor.Transparency = 1
+	anchor.Size = Vector3.new(0.2, 0.2, 0.2)
+	anchor.CFrame = centerCF
+	anchor.Parent = Workspace
+	spawnImpactBurst(anchor)
+	spawnHeatHaze(anchor, QUAKE_COLOR_EDGE, 1.2)
+	makeLight(anchor, QUAKE_COLOR_CORE, 28, 8)
+	Debris:AddItem(anchor, 1.6)
+end
+
+-- Compact "quake bubble" — designed to attach to a thrown projectile or to
+-- play at a target location. Smaller scale than QuakeRift.
+function Presets.QuakeBubble(parent: BasePart)
+	local cf = parent.CFrame
+
+	for i = 0, 2 do
+		spawnShockwaveRing(cf, QUAKE_COLOR_CORE, 6 + i * 2, 0.35, 0.4, i * 0.06)
+	end
+	spawnAirCracks(cf, 8, 4, 0.5)
+	spawnHeatHaze(parent, QUAKE_COLOR_EDGE, 0.8)
+
+	local attach = ensureAttachment(parent, "QuakeBubble")
+	makeEmitter(attach, {
+		Texture = TEX.swirl,
+		Color = ColorSequence.new({
+			ColorSequenceKeypoint.new(0, QUAKE_COLOR_CORE),
+			ColorSequenceKeypoint.new(1, QUAKE_COLOR_RIM),
+		}),
+		LightEmission = 1,
+		Size = NumberSequence.new({
+			NumberSequenceKeypoint.new(0, 3),
+			NumberSequenceKeypoint.new(1, 0),
+		}),
+		Transparency = NumberSequence.new(0.05),
+		Lifetime = NumberRange.new(0.4, 0.7),
+		Rate = 220,
+		RotSpeed = NumberRange.new(-360, 360),
+		Speed = NumberRange.new(0, 2),
+	})
+	makeLight(parent, QUAKE_COLOR_CORE, 14, 5)
+	quickFade(attach, 1.0)
+end
+
+-- Ground rupture forward of the caster — line of sequential rings + cracks
+-- crawling away from them.
+function Presets.QuakeFault(parent: BasePart, opts: { length: number?, segments: number? }?)
+	local length = (opts and opts.length) or 30
+	local segments = (opts and opts.segments) or 5
+	local hrp = parent.CFrame
+
+	for i = 1, segments do
+		local t = i / segments
+		local segCF = hrp * CFrame.new(0, -2, -length * t)
+		local startDelay = (i - 1) * 0.06
+		spawnShockwaveRing(segCF, QUAKE_COLOR_CORE, 6 + t * 6, 0.5, 0.55, startDelay)
+		task.delay(startDelay, function()
+			spawnAirCracks(segCF, 6, 5, 0.5)
+		end)
+	end
+
+	local attach = ensureAttachment(parent, "QuakeFaultDust")
+	makeEmitter(attach, {
+		Texture = TEX.smoke,
+		Color = ColorSequence.new(Color3.fromRGB(180, 200, 230)),
+		LightEmission = 0.1,
+		Size = NumberSequence.new({
+			NumberSequenceKeypoint.new(0, 3),
+			NumberSequenceKeypoint.new(1, 7),
+		}),
+		Transparency = NumberSequence.new({
+			NumberSequenceKeypoint.new(0, 0.3),
+			NumberSequenceKeypoint.new(1, 1),
+		}),
+		Lifetime = NumberRange.new(0.8, 1.4),
+		Rate = 60,
+		Speed = NumberRange.new(8, 16),
+		SpreadAngle = Vector2.new(45, 45),
+		EmissionDirection = Enum.NormalId.Front,
+	})
+	makeLight(parent, QUAKE_COLOR_EDGE, 18, 4)
+	quickFade(attach, 1.6)
+end
+
+-- Upward quake uppercut — vertical column of converging speed lines and
+-- ascending shockwaves.
+function Presets.QuakeUppercut(parent: BasePart)
+	local cf = parent.CFrame
+	for i = 0, 3 do
+		local layer = cf * CFrame.new(0, i * 4, -2) * CFrame.Angles(math.rad(90), 0, 0)
+		spawnShockwaveRing(layer, QUAKE_COLOR_CORE, 8, 0.4, 0.5, i * 0.06)
+	end
+	spawnAirCracks(cf * CFrame.new(0, 4, -2), 10, 6, 0.6)
+	spawnSpeedLines(cf * CFrame.new(0, 4, -2), 10, 10, 0.2)
+
+	local attach = ensureAttachment(parent, "QuakeUppercut")
+	makeEmitter(attach, {
+		Texture = TEX.spark,
+		Color = ColorSequence.new(QUAKE_COLOR_CORE),
+		LightEmission = 1,
+		Size = NumberSequence.new({
+			NumberSequenceKeypoint.new(0, 0.6),
+			NumberSequenceKeypoint.new(1, 0),
+		}),
+		Transparency = NumberSequence.new(0.05),
+		Lifetime = NumberRange.new(0.4, 0.7),
+		Rate = 200,
+		Speed = NumberRange.new(40, 70),
+		SpreadAngle = Vector2.new(8, 8),
+		EmissionDirection = Enum.NormalId.Top,
+	})
+	makeLight(parent, QUAKE_COLOR_EDGE, 22, 6)
+	quickFade(attach, 1.2)
+end
+
+-- Ultimate: massive radial earthquake. Heavy on cascading rings and persistent
+-- heat-haze. Designed to be paired with a strong CameraShake from the server.
+function Presets.QuakeDaishinkan(parent: BasePart)
+	local cf = parent.CFrame
+
+	-- Central burst.
+	spawnImpactBurst(parent)
+
+	-- Eight cascading rings.
+	for i = 0, 7 do
+		local color = (i % 2 == 0) and QUAKE_COLOR_CORE or QUAKE_COLOR_EDGE
+		spawnShockwaveRing(cf * CFrame.Angles(math.rad(90), 0, 0), color, 30 + i * 10, 0.7, 1.0 + i * 0.1, i * 0.12)
+	end
+
+	-- Cracks in three tilted planes for full 3D shatter feel.
+	spawnAirCracks(cf, 18, 18, 1.2)
+	spawnAirCracks(cf * CFrame.Angles(math.rad(45), 0, 0), 14, 18, 1.2)
+	spawnAirCracks(cf * CFrame.Angles(0, 0, math.rad(45)), 14, 18, 1.2)
+
+	spawnSpeedLines(cf, 18, 22, 0.22)
+
+	spawnHeatHaze(parent, QUAKE_COLOR_EDGE, 2.2)
+
+	local attach = ensureAttachment(parent, "QuakeUltAura")
+	makeEmitter(attach, {
+		Texture = TEX.flash,
+		Color = ColorSequence.new({
+			ColorSequenceKeypoint.new(0, QUAKE_COLOR_CORE),
+			ColorSequenceKeypoint.new(1, QUAKE_COLOR_RIM),
+		}),
+		LightEmission = 1,
+		Size = NumberSequence.new({
+			NumberSequenceKeypoint.new(0, 4),
+			NumberSequenceKeypoint.new(1, 0),
+		}),
+		Transparency = NumberSequence.new(0.05),
+		Lifetime = NumberRange.new(0.6, 1.0),
+		Rate = 50,
+		Speed = NumberRange.new(20, 40),
+		SpreadAngle = Vector2.new(180, 180),
+	})
+	makeLight(parent, QUAKE_COLOR_CORE, 60, 12)
+	quickFade(attach, 3)
 end
 
 -- ─── DEFAULT FALLBACK ──────────────────────────────────────────────────────

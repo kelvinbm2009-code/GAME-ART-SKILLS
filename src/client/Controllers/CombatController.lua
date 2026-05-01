@@ -157,10 +157,13 @@ function CombatController:Init(deps: any)
 		if controllers.SFXController and payload.sfxId then
 			controllers.SFXController:PlayAt(payload.sfxId, payload.origin.Position, 0.8)
 		end
-		if controllers.CameraController and payload.caster ~= localPlayer then
-			controllers.CameraController:Shake(0.4, 1.0)
-		else
-			controllers.CameraController:Shake(0.6, 2.0)
+		if controllers.CameraController then
+			-- Skills may carry a `cameraShake` strength (0..1) authored in
+			-- Animes.lua. Otherwise fall back to default per-cast intensity.
+			local isOwn = payload.caster == localPlayer
+			local intensity: number = payload.cameraShake or (isOwn and 0.6 or 0.4)
+			local scale = isOwn and 2.0 or 1.0
+			controllers.CameraController:Shake(intensity, scale)
 		end
 	end)
 

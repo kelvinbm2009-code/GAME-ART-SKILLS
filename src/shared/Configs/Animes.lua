@@ -548,6 +548,117 @@ Animes.meraMeraNoMi = {
 }
 
 -- ─────────────────────────────────────────────────────────────────────────────
+-- ONE PIECE — Gura Gura no Mi (Quake-Quake fruit)
+--
+-- Internally referenced as element "Quake" so VFX selection / mob resistances
+-- can branch on it. The fruit shatters the air itself: cascading shockwaves,
+-- glass-like air-cracks, converging speed lines, and heavy camera trauma.
+-- ─────────────────────────────────────────────────────────────────────────────
+Animes.guraGuraNoMi = {
+	name = "Gura Gura no Mi",
+	anime = "One Piece",
+	rarity = "Mythic",
+	element = Elements.Quake,
+	dropChance = 0.015,
+	passive = {
+		description = "Strongest Paramecia: every M1 emits a small air shock (+8% knockback). 20% chance to ignore block on hit.",
+		statMods = { knockbackMult = 1.08, blockPierceChance = 0.20 },
+	},
+	skills = {
+		{
+			key = "shimaShima",
+			name = "Shima Shima (Air Punch)",
+			bind = "skill1",
+			cooldown = 4,
+			energyCost = 18,
+			damage = 42,
+			range = 22,
+			hitboxShape = "Cone",
+			hitboxSize = Vector3.new(16, 12, 22),
+			startupTime = 0.45,
+			recoveryTime = 0.55,
+			vfxPreset = "QuakeRift",
+			sfxId = "rbxassetid://5466745807",
+			animationId = "rbxassetid://7099253015",
+			cameraShake = 0.55,
+			flags = { areaOfEffect = true },
+		},
+		{
+			key = "kaishin",
+			name = "Kaishin (Quake Bubble)",
+			bind = "skill2",
+			cooldown = 6,
+			energyCost = 22,
+			damage = 36,
+			range = 60,
+			hitboxShape = "Sphere",
+			hitboxSize = 8,
+			startupTime = 0.5,
+			recoveryTime = 0.6,
+			vfxPreset = "QuakeBubble",
+			sfxId = "rbxassetid://4499427861",
+			animationId = "rbxassetid://7099263032",
+			cameraShake = 0.45,
+			flags = { ranged = true, projectile = true, areaOfEffect = true },
+		},
+		{
+			key = "kaishinNoYowashio",
+			name = "Kaishin no Yowashio (Fault Line)",
+			bind = "skill3",
+			cooldown = 9,
+			energyCost = 28,
+			damage = 55,
+			range = 35,
+			hitboxShape = "Box",
+			hitboxSize = Vector3.new(10, 8, 35),
+			startupTime = 0.7,
+			recoveryTime = 0.8,
+			vfxPreset = "QuakeFault",
+			sfxId = "rbxassetid://5466976263",
+			animationId = "rbxassetid://7099251064",
+			cameraShake = 0.7,
+			flags = { ranged = true, areaOfEffect = true },
+		},
+		{
+			key = "anauchi",
+			name = "Anauchi (Quake Uppercut)",
+			bind = "skill4",
+			cooldown = 8,
+			energyCost = 24,
+			damage = 48,
+			range = 12,
+			hitboxShape = "Sphere",
+			hitboxSize = 7,
+			startupTime = 0.4,
+			recoveryTime = 0.55,
+			vfxPreset = "QuakeUppercut",
+			sfxId = "rbxassetid://1839685753",
+			animationId = "rbxassetid://7095012408",
+			cameraShake = 0.5,
+			flags = { areaOfEffect = true, knockup = true },
+		},
+		{
+			key = "daishinkan",
+			name = "Daishinkan (Great Earthquake)",
+			bind = "ult",
+			cooldown = 110,
+			energyCost = 90,
+			damage = 130,
+			range = 60,
+			hitboxShape = "Sphere",
+			hitboxSize = 60,
+			startupTime = 1.6,
+			recoveryTime = 1.6,
+			vfxPreset = "QuakeDaishinkan",
+			sfxId = "rbxassetid://5985623829",
+			animationId = "rbxassetid://7095000937",
+			cameraShake = 1.0,
+			flags = { ultimate = true, areaOfEffect = true },
+		},
+	},
+}
+
+-- ─────────────────────────────────────────────────────────────────────────────
 -- API
 -- ─────────────────────────────────────────────────────────────────────────────
 local API = {}

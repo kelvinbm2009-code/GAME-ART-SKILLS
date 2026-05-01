@@ -123,6 +123,7 @@ Constants.Elements = {
 	Curse = "Curse",
 	Spirit = "Spirit",
 	Rubber = "Rubber",
+	Quake = "Quake",
 }
 
 table.freeze(Constants.Combat)
