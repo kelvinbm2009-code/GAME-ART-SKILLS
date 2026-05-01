@@ -140,7 +140,9 @@ All UI is built procedurally in code (no `.rbxm` blobs to maintain). Tweens use 
 
 - **Add an anime**: append to `src/shared/Configs/Animes.lua`. Define skills, point them at VFX presets in `src/shared/VFX/Presets.lua`.
 - **Add an island**: add an entry in `src/shared/Configs/Islands.lua` and a model in `Workspace.Islands`. `WorldService` will register spawn points and mob spawners.
-- **Add a PvP battleground**: append a definition to `src/shared/Configs/Battlegrounds.lua`. `BattlegroundService` will build it procedurally under `Workspace.Battlegrounds.<id>`. The first prototype map, **Konoha Training Grounds**, is a compact 4–8 player Naruto-styled arena with a central sand pit, four corner huts, scattered trees and rocks, and two low rooftops for vertical play.
+- **Add a PvP battleground**: append a definition to `src/shared/Configs/Battlegrounds.lua`. `BattlegroundService` will build it procedurally under `Workspace.Battlegrounds.<id>`. Two prototype maps ship today:
+  - **Konoha Training Grounds** — a compact 4–8 player Naruto-styled arena with a central sand pit, four corner huts, scattered trees and rocks, and two low rooftops for vertical play.
+  - **Culled Colony Arena** — a Jujutsu Kaisen / Ryu Ishigori-themed 4–8 player ruined-city arena with a central Granite Blast crater, four broken concrete towers on the diagonals, six rusted shipping containers as low cover, two metal catwalks for vertical play, and glowing cursed-energy fissures radiating from the crater. Pairs with the `ryuIshigori` moveset (Cursed Energy Discharge, Granite Blast, Hollow Wicker Basket, Maximum Output: Body Spike, Cursed Charge Stance, Maximum Cursed Energy Output ult).
 - **Add a mob**: append to `src/shared/Configs/Mobs.lua`.
 - **Custom VFX**: drop a function returning a configured ParticleEmitter/Trail/Beam in `Presets.lua` and reference its key from a skill.
 - **Custom animations**: replace placeholder asset IDs in `Animes.lua` skills with your own animation IDs (uploaded through Studio's Animation Editor / Moon Animator).

@@ -344,6 +344,146 @@ Animes.cursedEnergy = {
 }
 
 -- ─────────────────────────────────────────────────────────────────────────────
+-- JUJUTSU KAISEN — Ryu Ishigori (Cursed Energy Output Specialist)
+--
+-- Ryu's whole identity is *raw cursed energy output*. He has no fancy innate
+-- technique — he simply has more cursed energy than anyone else and fires it
+-- in a straight line. The kit reflects that: every offensive skill is a beam
+-- or shockwave of pure cursed energy, charge stacks scale damage, and the
+-- ultimate is a 360° release of his maximum output.
+--
+-- Skills are tuned for a Roblox Battlegrounds-style flow:
+--   skill1 — fast, low-cost spammable poke
+--   skill2 — long-range power beam (signature move, big windup, big damage)
+--   skill3 — short-range AoE clear
+--   skill4 — close-range empowered melee
+--   skill5 — buff stance that builds output stacks
+--   ult    — full-body discharge that wipes the arena
+--
+-- All skill keys begin with "ryu" so cooldowns and mastery never collide with
+-- the generic JJK `cursedEnergy` kit above.
+-- ─────────────────────────────────────────────────────────────────────────────
+Animes.ryuIshigori = {
+	name = "Ryu Ishigori",
+	anime = "Jujutsu Kaisen",
+	rarity = "Mythic",
+	element = Elements.Curse,
+	dropChance = 0.02,
+	passive = {
+		description = "Cursed Output: every hit grants 1 Output Stack (max 5). At 5 stacks, the next skill deals +60% damage and consumes all stacks. Energy regen +30%.",
+		statMods = {
+			energyRegenMult = 1.3,
+			outputStackMax = 5,
+			outputStackBonus = 0.6,
+		},
+	},
+	skills = {
+		{
+			key = "ryuDischarge",
+			name = "Cursed Energy Discharge",
+			bind = "skill1",
+			cooldown = 2.2,
+			energyCost = 12,
+			damage = 22,
+			range = 70,
+			hitboxShape = "Beam",
+			hitboxSize = Vector3.new(4, 4, 70),
+			startupTime = 0.25,
+			recoveryTime = 0.45,
+			vfxPreset = "CursedEnergyDischarge",
+			sfxId = "rbxassetid://5466745807",
+			animationId = "rbxassetid://7099263032",
+			flags = { ranged = true, beam = true },
+		},
+		{
+			key = "ryuGraniteBlast",
+			name = "Granite Blast",
+			bind = "skill2",
+			cooldown = 11,
+			energyCost = 42,
+			damage = 95,
+			range = 140,
+			hitboxShape = "Beam",
+			hitboxSize = Vector3.new(16, 16, 140),
+			startupTime = 1.2,
+			recoveryTime = 1.1,
+			vfxPreset = "GraniteBlast",
+			sfxId = "rbxassetid://5985623829",
+			animationId = "rbxassetid://7099263032",
+			flags = { ranged = true, beam = true, charge = true },
+		},
+		{
+			key = "ryuHollowWicker",
+			name = "Hollow Wicker Basket",
+			bind = "skill3",
+			cooldown = 7,
+			energyCost = 26,
+			damage = 38,
+			range = 22,
+			hitboxShape = "Sphere",
+			hitboxSize = 22,
+			startupTime = 0.5,
+			recoveryTime = 0.7,
+			vfxPreset = "HollowWickerBurst",
+			sfxId = "rbxassetid://5466701893",
+			animationId = "rbxassetid://7099251064",
+			flags = { areaOfEffect = true },
+		},
+		{
+			key = "ryuBodySpike",
+			name = "Maximum Output: Body Spike",
+			bind = "skill4",
+			cooldown = 5,
+			energyCost = 20,
+			damage = 44,
+			range = 12,
+			hitboxShape = "Sphere",
+			hitboxSize = 9,
+			startupTime = 0.35,
+			recoveryTime = 0.55,
+			vfxPreset = "BodySpikeShockwave",
+			sfxId = "rbxassetid://5466976263",
+			animationId = "rbxassetid://7099251064",
+			flags = { areaOfEffect = true, consumesStacks = true },
+		},
+		{
+			key = "ryuChargeStance",
+			name = "Cursed Charge Stance",
+			bind = "skill5",
+			cooldown = 22,
+			energyCost = 25,
+			damage = 0,
+			range = 0,
+			hitboxShape = "Sphere",
+			hitboxSize = 0,
+			startupTime = 0.3,
+			recoveryTime = 0.3,
+			vfxPreset = "CursedChargeAura",
+			sfxId = "rbxassetid://5466701893",
+			animationId = "rbxassetid://7099235381",
+			flags = { transformation = true, buff = true, durationSec = 8 },
+		},
+		{
+			key = "ryuMaxOutput",
+			name = "Maximum Cursed Energy Output",
+			bind = "ult",
+			cooldown = 110,
+			energyCost = 90,
+			damage = 140,
+			range = 50,
+			hitboxShape = "Sphere",
+			hitboxSize = 50,
+			startupTime = 1.8,
+			recoveryTime = 1.6,
+			vfxPreset = "MaximumCursedDischarge",
+			sfxId = "rbxassetid://5985623829",
+			animationId = "rbxassetid://7095000937",
+			flags = { ultimate = true, areaOfEffect = true, knockback = true },
+		},
+	},
+}
+
+-- ─────────────────────────────────────────────────────────────────────────────
 -- DRAGON BALL Z — Ki Energy
 -- ─────────────────────────────────────────────────────────────────────────────
 Animes.kiEnergy = {

@@ -53,6 +53,23 @@ local Battlegrounds: { [string]: BattlegroundDef } = {
 			music = "rbxassetid://1837463437",
 		},
 	},
+	-- Themed for the Ryu Ishigori moveset: a ruined Culling Game colony block,
+	-- scarred by a Granite Blast crater at center, with broken concrete towers
+	-- on the diagonals and rusted shipping containers as low cover. Sky is a
+	-- bruised cursed-energy red so the JJK output VFX read against it.
+	culledColonyArena = {
+		displayName = "Culled Colony Arena",
+		theme = "culledColony",
+		minPlayers = 4,
+		maxPlayers = 8,
+		size = 280,
+		-- Offset from Konoha so both arenas can coexist without overlap.
+		origin = CFrame.new(-4000, 200, 4000),
+		ambient = {
+			skyColor = Color3.fromRGB(120, 60, 70),
+			music = "rbxassetid://1839685753",
+		},
+	},
 }
 
 return Battlegrounds

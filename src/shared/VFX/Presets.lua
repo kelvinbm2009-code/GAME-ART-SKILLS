@@ -263,8 +263,8 @@ function Presets.FlashStep(parent: BasePart)
 		Lifetime = NumberRange.new(0.15, 0.25),
 		Rate = 0,
 		Speed = NumberRange.new(0, 0),
-	})
-	(attach :: any).EmittingEnabled = true
+	})(attach :: any).EmittingEnabled =
+		true
 	quickFade(attach, 0.4)
 end
 
@@ -594,6 +594,356 @@ function Presets.EnteiBlast(parent: BasePart)
 	})
 	makeLight(parent, Color3.fromRGB(255, 100, 30), 50, 12)
 	quickFade(attach, 4)
+end
+
+-- ─── JUJUTSU KAISEN — RYU ISHIGORI ──────────────────────────────────────────
+-- Ryu's signature visual is *unfiltered cursed energy*: jagged red-orange
+-- beams with white-hot cores, heat-haze trails, and a deep red point light
+-- that floods the arena. Each preset layers a beam emitter, an inner spark
+-- emitter, and an outer ember emitter so the effect reads at any distance.
+
+local RYU_RED = Color3.fromRGB(255, 70, 30)
+local RYU_ORANGE = Color3.fromRGB(255, 160, 60)
+local RYU_DEEP = Color3.fromRGB(140, 20, 10)
+local RYU_HOT = Color3.fromRGB(255, 240, 200)
+
+function Presets.CursedEnergyDischarge(parent: BasePart)
+	local attach = ensureAttachment(parent)
+
+	-- Hot inner core — narrow, blinding beam.
+	makeEmitter(attach, {
+		Texture = TEX.beam,
+		Color = ColorSequence.new(RYU_HOT),
+		LightEmission = 1,
+		LightInfluence = 0,
+		Size = NumberSequence.new({
+			NumberSequenceKeypoint.new(0, 3),
+			NumberSequenceKeypoint.new(1, 0),
+		}),
+		Transparency = NumberSequence.new(0.05),
+		Lifetime = NumberRange.new(0.25, 0.4),
+		Rate = 600,
+		EmissionDirection = Enum.NormalId.Front,
+		Speed = NumberRange.new(160, 200),
+	})
+
+	-- Outer red plasma envelope.
+	makeEmitter(attach, {
+		Texture = TEX.fire,
+		Color = ColorSequence.new({
+			ColorSequenceKeypoint.new(0, RYU_RED),
+			ColorSequenceKeypoint.new(0.5, RYU_ORANGE),
+			ColorSequenceKeypoint.new(1, RYU_DEEP),
+		}),
+		LightEmission = 0.9,
+		Size = NumberSequence.new({
+			NumberSequenceKeypoint.new(0, 5),
+			NumberSequenceKeypoint.new(1, 0.5),
+		}),
+		Transparency = NumberSequence.new({
+			NumberSequenceKeypoint.new(0, 0.05),
+			NumberSequenceKeypoint.new(1, 1),
+		}),
+		Lifetime = NumberRange.new(0.4, 0.6),
+		Rate = 350,
+		EmissionDirection = Enum.NormalId.Front,
+		Speed = NumberRange.new(120, 160),
+		SpreadAngle = Vector2.new(3, 3),
+	})
+
+	-- Trailing embers that fall away.
+	makeEmitter(attach, {
+		Texture = TEX.spark,
+		Color = ColorSequence.new(RYU_ORANGE),
+		LightEmission = 1,
+		Size = NumberSequence.new(0.5),
+		Lifetime = NumberRange.new(0.6, 1.0),
+		Rate = 140,
+		Speed = NumberRange.new(20, 50),
+		SpreadAngle = Vector2.new(20, 20),
+		Acceleration = Vector3.new(0, -10, 0),
+	})
+
+	makeLight(parent, RYU_RED, 22, 8)
+	quickFade(attach, 1.4)
+end
+
+function Presets.GraniteBlast(parent: BasePart)
+	local attach = ensureAttachment(parent)
+
+	-- Massive white-hot lance.
+	makeEmitter(attach, {
+		Texture = TEX.beam,
+		Color = ColorSequence.new({
+			ColorSequenceKeypoint.new(0, RYU_HOT),
+			ColorSequenceKeypoint.new(0.4, RYU_ORANGE),
+			ColorSequenceKeypoint.new(1, RYU_RED),
+		}),
+		LightEmission = 1,
+		LightInfluence = 0,
+		Size = NumberSequence.new({
+			NumberSequenceKeypoint.new(0, 18),
+			NumberSequenceKeypoint.new(0.7, 14),
+			NumberSequenceKeypoint.new(1, 0),
+		}),
+		Transparency = NumberSequence.new(0.02),
+		Lifetime = NumberRange.new(0.6, 1.0),
+		Rate = 1200,
+		EmissionDirection = Enum.NormalId.Front,
+		Speed = NumberRange.new(0, 0),
+	})
+
+	-- Compression rings — the air around the beam visibly tearing.
+	makeEmitter(attach, {
+		Texture = TEX.swirl,
+		Color = ColorSequence.new(RYU_ORANGE),
+		LightEmission = 0.9,
+		Size = NumberSequence.new({
+			NumberSequenceKeypoint.new(0, 4),
+			NumberSequenceKeypoint.new(1, 24),
+		}),
+		Transparency = NumberSequence.new({
+			NumberSequenceKeypoint.new(0, 0.1),
+			NumberSequenceKeypoint.new(1, 1),
+		}),
+		Lifetime = NumberRange.new(0.5, 0.8),
+		Rate = 50,
+		EmissionDirection = Enum.NormalId.Front,
+		Speed = NumberRange.new(80, 120),
+		Rotation = NumberRange.new(0, 360),
+		RotSpeed = NumberRange.new(-180, 180),
+	})
+
+	-- Charge-up sparks at the muzzle.
+	makeEmitter(attach, {
+		Texture = TEX.spark,
+		Color = ColorSequence.new(RYU_HOT),
+		LightEmission = 1,
+		Size = NumberSequence.new({
+			NumberSequenceKeypoint.new(0, 1),
+			NumberSequenceKeypoint.new(1, 0),
+		}),
+		Lifetime = NumberRange.new(0.3, 0.6),
+		Rate = 600,
+		Speed = NumberRange.new(40, 80),
+		SpreadAngle = Vector2.new(180, 180),
+	})
+
+	makeLight(parent, RYU_RED, 60, 14)
+	quickFade(attach, 2.2)
+end
+
+function Presets.HollowWickerBurst(parent: BasePart)
+	local attach = ensureAttachment(parent)
+
+	-- Outward shockwave shell — a single big flash that expands and fades.
+	local shell = makeEmitter(attach, {
+		Texture = TEX.flash,
+		Color = ColorSequence.new(RYU_ORANGE),
+		LightEmission = 1,
+		Size = NumberSequence.new({
+			NumberSequenceKeypoint.new(0, 1),
+			NumberSequenceKeypoint.new(1, 22),
+		}),
+		Transparency = NumberSequence.new({
+			NumberSequenceKeypoint.new(0, 0.05),
+			NumberSequenceKeypoint.new(1, 1),
+		}),
+		Lifetime = NumberRange.new(0.5, 0.7),
+		Rate = 0,
+		Speed = NumberRange.new(0, 0),
+	})
+	shell:Emit(1)
+
+	-- Radial spark spray.
+	makeEmitter(attach, {
+		Texture = TEX.spark,
+		Color = ColorSequence.new(RYU_RED),
+		LightEmission = 1,
+		Size = NumberSequence.new({
+			NumberSequenceKeypoint.new(0, 1),
+			NumberSequenceKeypoint.new(1, 0),
+		}),
+		Lifetime = NumberRange.new(0.4, 0.7),
+		Rate = 300,
+		Speed = NumberRange.new(60, 90),
+		SpreadAngle = Vector2.new(180, 180),
+	})
+
+	makeLight(parent, RYU_ORANGE, 32, 10)
+	quickFade(attach, 1.2)
+end
+
+function Presets.BodySpikeShockwave(parent: BasePart)
+	local attach = ensureAttachment(parent)
+
+	-- A very brief, very bright punch flash.
+	local punch = makeEmitter(attach, {
+		Texture = TEX.flash,
+		Color = ColorSequence.new(RYU_HOT),
+		LightEmission = 1,
+		Size = NumberSequence.new({
+			NumberSequenceKeypoint.new(0, 0.5),
+			NumberSequenceKeypoint.new(1, 12),
+		}),
+		Transparency = NumberSequence.new({
+			NumberSequenceKeypoint.new(0, 0),
+			NumberSequenceKeypoint.new(1, 1),
+		}),
+		Lifetime = NumberRange.new(0.35, 0.55),
+		Rate = 0,
+		Speed = NumberRange.new(0, 0),
+	})
+	punch:Emit(1)
+
+	-- Embers that arc outward and fall.
+	makeEmitter(attach, {
+		Texture = TEX.spark,
+		Color = ColorSequence.new(RYU_ORANGE),
+		LightEmission = 1,
+		Size = NumberSequence.new(0.4),
+		Lifetime = NumberRange.new(0.5, 0.9),
+		Rate = 200,
+		Speed = NumberRange.new(30, 60),
+		SpreadAngle = Vector2.new(120, 120),
+		Acceleration = Vector3.new(0, -50, 0),
+	})
+
+	makeLight(parent, RYU_HOT, 18, 7)
+	quickFade(attach, 1.0)
+end
+
+function Presets.CursedChargeAura(parent: BasePart)
+	local attach = ensureAttachment(parent)
+
+	-- Slow upward-drifting flame plumes — Ryu visibly *charging*.
+	makeEmitter(attach, {
+		Texture = TEX.fire,
+		Color = ColorSequence.new({
+			ColorSequenceKeypoint.new(0, RYU_HOT),
+			ColorSequenceKeypoint.new(0.5, RYU_RED),
+			ColorSequenceKeypoint.new(1, RYU_DEEP),
+		}),
+		LightEmission = 0.9,
+		Size = NumberSequence.new({
+			NumberSequenceKeypoint.new(0, 2),
+			NumberSequenceKeypoint.new(1, 5),
+		}),
+		Transparency = NumberSequence.new({
+			NumberSequenceKeypoint.new(0, 0.1),
+			NumberSequenceKeypoint.new(1, 1),
+		}),
+		Lifetime = NumberRange.new(0.7, 1.1),
+		Rate = 90,
+		Speed = NumberRange.new(6, 12),
+		SpreadAngle = Vector2.new(15, 15),
+		Acceleration = Vector3.new(0, 4, 0),
+	})
+
+	-- Heat shimmer — wide, low-rate, almost-transparent.
+	makeEmitter(attach, {
+		Texture = TEX.smoke,
+		Color = ColorSequence.new(RYU_ORANGE),
+		LightEmission = 0.4,
+		Size = NumberSequence.new({
+			NumberSequenceKeypoint.new(0, 3),
+			NumberSequenceKeypoint.new(1, 7),
+		}),
+		Transparency = NumberSequence.new({
+			NumberSequenceKeypoint.new(0, 0.6),
+			NumberSequenceKeypoint.new(1, 1),
+		}),
+		Lifetime = NumberRange.new(1.0, 1.6),
+		Rate = 30,
+		Speed = NumberRange.new(2, 5),
+		SpreadAngle = Vector2.new(180, 180),
+	})
+
+	makeLight(parent, RYU_RED, 22, 5)
+	-- Aura is gated to the buff duration in Animes.lua (durationSec = 8).
+	quickFade(attach, 9)
+end
+
+function Presets.MaximumCursedDischarge(parent: BasePart)
+	local attach = ensureAttachment(parent)
+
+	-- Phase 1: ground-zero white flash.
+	local flash = makeEmitter(attach, {
+		Texture = TEX.flash,
+		Color = ColorSequence.new(RYU_HOT),
+		LightEmission = 1,
+		Size = NumberSequence.new({
+			NumberSequenceKeypoint.new(0, 4),
+			NumberSequenceKeypoint.new(1, 80),
+		}),
+		Transparency = NumberSequence.new({
+			NumberSequenceKeypoint.new(0, 0.05),
+			NumberSequenceKeypoint.new(1, 1),
+		}),
+		Lifetime = NumberRange.new(0.8, 1.2),
+		Rate = 0,
+		Speed = NumberRange.new(0, 0),
+	})
+	flash:Emit(1)
+
+	-- Phase 2: roaring red plasma column.
+	makeEmitter(attach, {
+		Texture = TEX.fire,
+		Color = ColorSequence.new({
+			ColorSequenceKeypoint.new(0, RYU_HOT),
+			ColorSequenceKeypoint.new(0.5, RYU_RED),
+			ColorSequenceKeypoint.new(1, RYU_DEEP),
+		}),
+		LightEmission = 1,
+		Size = NumberSequence.new({
+			NumberSequenceKeypoint.new(0, 12),
+			NumberSequenceKeypoint.new(1, 0.5),
+		}),
+		Transparency = NumberSequence.new({
+			NumberSequenceKeypoint.new(0, 0),
+			NumberSequenceKeypoint.new(1, 1),
+		}),
+		Lifetime = NumberRange.new(1.5, 2.5),
+		Rate = 400,
+		Speed = NumberRange.new(40, 70),
+		SpreadAngle = Vector2.new(180, 180),
+	})
+
+	-- Phase 3: outward spark shower.
+	makeEmitter(attach, {
+		Texture = TEX.spark,
+		Color = ColorSequence.new(RYU_ORANGE),
+		LightEmission = 1,
+		Size = NumberSequence.new(0.8),
+		Lifetime = NumberRange.new(1.0, 1.6),
+		Rate = 800,
+		Speed = NumberRange.new(60, 120),
+		SpreadAngle = Vector2.new(180, 180),
+		Acceleration = Vector3.new(0, -20, 0),
+	})
+
+	-- Phase 4: rising smoke plume that lingers.
+	makeEmitter(attach, {
+		Texture = TEX.smoke,
+		Color = ColorSequence.new(Color3.fromRGB(40, 20, 20)),
+		LightEmission = 0.1,
+		Size = NumberSequence.new({
+			NumberSequenceKeypoint.new(0, 6),
+			NumberSequenceKeypoint.new(1, 24),
+		}),
+		Transparency = NumberSequence.new({
+			NumberSequenceKeypoint.new(0, 0.3),
+			NumberSequenceKeypoint.new(1, 1),
+		}),
+		Lifetime = NumberRange.new(2, 4),
+		Rate = 80,
+		Speed = NumberRange.new(8, 14),
+		SpreadAngle = Vector2.new(40, 40),
+		Acceleration = Vector3.new(0, 6, 0),
+	})
+
+	makeLight(parent, RYU_RED, 90, 18)
+	quickFade(attach, 6)
 end
 
 -- ─── DEFAULT FALLBACK ──────────────────────────────────────────────────────

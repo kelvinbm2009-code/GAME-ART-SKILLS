@@ -39,6 +39,18 @@ local PALETTE = {
 	rock = Color3.fromRGB(150, 150, 156),
 	konohaRed = Color3.fromRGB(196, 52, 52),
 	platform = Color3.fromRGB(168, 124, 84),
+	-- Culled Colony palette: a bruised, post-blast cityscape used by the Ryu
+	-- Ishigori battleground. Saturated reds for cursed-energy fissures, cold
+	-- greys for shattered concrete, and rust for the shipping containers.
+	colonyAsphalt = Color3.fromRGB(50, 48, 54),
+	colonyConcrete = Color3.fromRGB(174, 170, 162),
+	colonyConcreteDark = Color3.fromRGB(110, 106, 100),
+	colonyContainer = Color3.fromRGB(168, 78, 52),
+	colonyContainerAlt = Color3.fromRGB(86, 92, 110),
+	colonyRust = Color3.fromRGB(118, 64, 40),
+	colonyCrater = Color3.fromRGB(60, 32, 32),
+	colonyFissure = Color3.fromRGB(255, 80, 40),
+	colonyEmber = Color3.fromRGB(255, 160, 60),
 }
 
 local function makePart(props: { [string]: any }): Part
@@ -495,12 +507,456 @@ local function buildKonoha(model: Model, def: any)
 	buildSpawnRing(model, origin, def.maxPlayers, size / 2 - 28)
 end
 
+-- ─────────────────────────────────────────────────────────────────────────────
+-- CULLED COLONY (Ryu Ishigori battleground)
+--
+-- A ruined city-block arena built around a Granite Blast crater. The map keeps
+-- the same compact 4–8 player philosophy as Konoha — flat sightlines, low
+-- cover, two roof platforms — but the cover pieces are concrete towers and
+-- shipping containers instead of huts and trees, and the floor reads as
+-- post-disaster asphalt with glowing cursed-energy fissures.
+-- ─────────────────────────────────────────────────────────────────────────────
+
+-- Asphalt slab + sunken crater + ember fissures.
+local function buildColonyGround(parent: Instance, origin: CFrame, size: number)
+	local ground = makePart({
+		Name = "Asphalt",
+		Size = Vector3.new(size, 4, size),
+		CFrame = origin * CFrame.new(0, -2, 0),
+		Material = Enum.Material.Concrete,
+		Color = PALETTE.colonyAsphalt,
+		Parent = parent,
+	})
+
+	-- Soft inner ring so players can read the playable area at a glance.
+	local ringInset = 10
+	local ringSize = size - ringInset * 2
+	local ring = makePart({
+		Name = "AsphaltRing",
+		Size = Vector3.new(ringSize, 0.2, ringSize),
+		CFrame = origin * CFrame.new(0, 0.1, 0),
+		Material = Enum.Material.Slate,
+		Color = PALETTE.colonyConcreteDark,
+		Transparency = 0.35,
+		CanCollide = false,
+		Parent = parent,
+	})
+
+	-- Central crater — the impact site of a previous Granite Blast. A wide
+	-- shallow disc the player can run through; the floor sits 1 stud below
+	-- the surrounding asphalt so it reads as a recessed scar without
+	-- punishing dashes through it.
+	local craterRadius = 36
+	local craterFloor = makePart({
+		Name = "CraterFloor",
+		Shape = Enum.PartType.Cylinder,
+		Size = Vector3.new(0.6, craterRadius * 2, craterRadius * 2),
+		CFrame = origin * CFrame.new(0, -0.5, 0) * CFrame.Angles(0, 0, math.rad(90)),
+		Material = Enum.Material.CrackedLava,
+		Color = PALETTE.colonyCrater,
+		Parent = parent,
+	})
+
+	-- Glowing rim around the crater — gives the floor a focal point and
+	-- justifies the red/orange light spill from the lighting tint.
+	local rim = makePart({
+		Name = "CraterRim",
+		Shape = Enum.PartType.Cylinder,
+		Size = Vector3.new(0.4, craterRadius * 2 + 4, craterRadius * 2 + 4),
+		CFrame = origin * CFrame.new(0, 0.05, 0) * CFrame.Angles(0, 0, math.rad(90)),
+		Material = Enum.Material.Neon,
+		Color = PALETTE.colonyFissure,
+		Transparency = 0.25,
+		CanCollide = false,
+		Parent = parent,
+	})
+
+	-- A handful of straight ember fissures radiating outward — purely visual.
+	-- They sit flush with the asphalt so movement is never blocked.
+	for i = 1, 6 do
+		local angle = (i - 0.5) / 6 * math.pi * 2
+		local length = 22 + math.random() * 10
+		local startRadius = craterRadius + 4
+		local midpoint = startRadius + length / 2
+		local cf = origin * CFrame.Angles(0, -angle, 0) * CFrame.new(midpoint, 0.06, 0)
+		makePart({
+			Name = "Fissure",
+			Size = Vector3.new(length, 0.2, 0.8),
+			CFrame = cf,
+			Material = Enum.Material.Neon,
+			Color = PALETTE.colonyFissure,
+			Transparency = 0.1,
+			CanCollide = false,
+			Parent = parent,
+		})
+	end
+
+	return ground, ring, craterFloor, rim
+end
+
+-- Broken concrete tower used as corner cover. Three tiers of decreasing size
+-- give the silhouette of a shattered skyscraper without needing meshes; the
+-- top tier is walkable so the tower doubles as a perch.
+local function buildColonyTower(parent: Instance, position: Vector3, yaw: number, label: string)
+	local tower = Instance.new("Model")
+	tower.Name = label
+	tower.Parent = parent
+
+	local base = CFrame.new(position) * CFrame.Angles(0, yaw, 0)
+
+	-- Lower tier (broad, full height).
+	local lower = makePart({
+		Name = "Lower",
+		Size = Vector3.new(20, 18, 20),
+		CFrame = base * CFrame.new(0, 9, 0),
+		Material = Enum.Material.Concrete,
+		Color = PALETTE.colonyConcrete,
+		Parent = tower,
+	})
+	tower.PrimaryPart = lower
+
+	-- Middle tier — slightly narrower, stepped back so the lower roof is a
+	-- ledge players can land on.
+	makePart({
+		Name = "Middle",
+		Size = Vector3.new(14, 10, 14),
+		CFrame = base * CFrame.new(2, 23, 2),
+		Material = Enum.Material.Concrete,
+		Color = PALETTE.colonyConcrete,
+		Parent = tower,
+	})
+
+	-- Sheared top — half a slab cantilevered out, giving a "broken in half"
+	-- read. Not walkable (too narrow) so it doesn't dominate sightlines.
+	makeWedge({
+		Name = "ShearedTop",
+		Size = Vector3.new(14, 6, 8),
+		CFrame = base * CFrame.new(2, 31, -2) * CFrame.Angles(0, math.rad(180), 0),
+		Material = Enum.Material.Concrete,
+		Color = PALETTE.colonyConcreteDark,
+		Parent = tower,
+	})
+
+	-- Crack stripes painted on one face — just a colored decal-style stripe so
+	-- the towers don't look too uniform from the central arena.
+	makePart({
+		Name = "Crack",
+		Size = Vector3.new(0.6, 14, 1.5),
+		CFrame = base * CFrame.new(-9.7, 11, 4) * CFrame.Angles(0, 0, math.rad(8)),
+		Material = Enum.Material.SmoothPlastic,
+		Color = PALETTE.colonyConcreteDark,
+		CanCollide = false,
+		Parent = tower,
+	})
+
+	-- Glowing fissure at the foot of the tower — cursed energy seeping out
+	-- from underneath.
+	makePart({
+		Name = "BaseGlow",
+		Size = Vector3.new(20.4, 0.2, 20.4),
+		CFrame = base * CFrame.new(0, 0.15, 0),
+		Material = Enum.Material.Neon,
+		Color = PALETTE.colonyFissure,
+		Transparency = 0.55,
+		CanCollide = false,
+		Parent = tower,
+	})
+
+	return tower
+end
+
+-- Rusted shipping container used as low cover. Single solid box plus a faint
+-- ridge along the top so the silhouette reads as cargo not just a slab.
+local function buildColonyContainer(parent: Instance, position: Vector3, yaw: number, alt: boolean)
+	local container = Instance.new("Model")
+	container.Name = "Container"
+	container.Parent = parent
+
+	local base = CFrame.new(position) * CFrame.Angles(0, yaw, 0)
+	local color = if alt then PALETTE.colonyContainerAlt else PALETTE.colonyContainer
+
+	local body = makePart({
+		Name = "Body",
+		Size = Vector3.new(14, 8, 6),
+		CFrame = base * CFrame.new(0, 4, 0),
+		Material = Enum.Material.CorrodedMetal,
+		Color = color,
+		Parent = container,
+	})
+	container.PrimaryPart = body
+
+	-- Top ridge cap.
+	makePart({
+		Name = "Ridge",
+		Size = Vector3.new(14, 0.6, 6.4),
+		CFrame = base * CFrame.new(0, 8.3, 0),
+		Material = Enum.Material.CorrodedMetal,
+		Color = PALETTE.colonyRust,
+		Parent = container,
+	})
+
+	-- Rust streaks on the long sides.
+	for _, sx in ipairs({ -1, 1 }) do
+		makePart({
+			Name = "Rust",
+			Size = Vector3.new(0.2, 6, 5.6),
+			CFrame = base * CFrame.new(sx * 7.05, 4, 0),
+			Material = Enum.Material.SmoothPlastic,
+			Color = PALETTE.colonyRust,
+			CanCollide = false,
+			Parent = container,
+		})
+	end
+
+	return container
+end
+
+-- Concrete rubble pile — irregular silhouette via three offset blocks.
+local function buildColonyRubble(parent: Instance, position: Vector3)
+	local rubble = Instance.new("Model")
+	rubble.Name = "Rubble"
+	rubble.Parent = parent
+
+	local base = CFrame.new(position)
+	for i, offset in ipairs({
+		Vector3.new(0, 1.5, 0),
+		Vector3.new(2.2, 0.8, -0.8),
+		Vector3.new(-1.6, 1.0, 1.4),
+	}) do
+		local size = 4 + math.random() * 2
+		local rotation =
+			CFrame.Angles(math.rad(math.random(-15, 15)), math.rad(math.random(0, 359)), math.rad(math.random(-15, 15)))
+		makePart({
+			Name = `Chunk{i}`,
+			Size = Vector3.new(size, size * 0.7, size * 0.85),
+			CFrame = base * CFrame.new(offset) * rotation,
+			Material = Enum.Material.Concrete,
+			Color = if math.random() < 0.5 then PALETTE.colonyConcrete else PALETTE.colonyConcreteDark,
+			Parent = rubble,
+		})
+	end
+
+	return rubble
+end
+
+-- Catwalk-style metal platform on the cardinal axes. Gives players a clean
+-- vertical option without dominating the central arena.
+local function buildColonyCatwalk(parent: Instance, position: Vector3, yaw: number)
+	local catwalk = Instance.new("Model")
+	catwalk.Name = "Catwalk"
+	catwalk.Parent = parent
+
+	local base = CFrame.new(position) * CFrame.Angles(0, yaw, 0)
+
+	local height = 9
+	local top = makePart({
+		Name = "Top",
+		Size = Vector3.new(16, 1, 8),
+		CFrame = base * CFrame.new(0, height, 0),
+		Material = Enum.Material.DiamondPlate,
+		Color = PALETTE.colonyContainerAlt,
+		Parent = catwalk,
+	})
+	catwalk.PrimaryPart = top
+
+	-- Four metal legs.
+	for _, offset in ipairs({
+		Vector3.new(-7, 0, -3),
+		Vector3.new(7, 0, -3),
+		Vector3.new(-7, 0, 3),
+		Vector3.new(7, 0, 3),
+	}) do
+		makePart({
+			Name = "Leg",
+			Size = Vector3.new(0.8, height, 0.8),
+			CFrame = base * CFrame.new(offset.X, height / 2, offset.Z),
+			Material = Enum.Material.Metal,
+			Color = PALETTE.colonyRust,
+			Parent = catwalk,
+		})
+	end
+
+	-- Front access ramp instead of a step — fits the industrial theme.
+	makeWedge({
+		Name = "Ramp",
+		Size = Vector3.new(6, height, 5),
+		CFrame = base * CFrame.new(0, height / 2, 6.5) * CFrame.Angles(0, math.rad(180), 0),
+		Material = Enum.Material.DiamondPlate,
+		Color = PALETTE.colonyContainerAlt,
+		Parent = catwalk,
+	})
+
+	return catwalk
+end
+
+-- Reuses the Konoha sign rig so the metadata + label rendering stay
+-- consistent, but with the colony's rust/concrete palette instead of wood.
+local function buildColonySign(parent: Instance, origin: CFrame, def: any)
+	makePart({
+		Name = "SignPost",
+		Size = Vector3.new(1, 16, 1),
+		CFrame = origin * CFrame.new(0, 8, -56),
+		Material = Enum.Material.Metal,
+		Color = PALETTE.colonyContainerAlt,
+		Parent = parent,
+	})
+
+	local board = makePart({
+		Name = "SignBoard",
+		Size = Vector3.new(20, 6, 0.4),
+		CFrame = origin * CFrame.new(0, 14, -56),
+		Material = Enum.Material.CorrodedMetal,
+		Color = PALETTE.colonyContainer,
+		Parent = parent,
+	})
+
+	local gui = Instance.new("BillboardGui")
+	gui.Adornee = board
+	gui.Size = UDim2.new(0, 380, 0, 90)
+	gui.StudsOffset = Vector3.new(0, 8, 0)
+	gui.AlwaysOnTop = true
+	gui.Parent = board
+
+	local label = Instance.new("TextLabel")
+	label.BackgroundTransparency = 1
+	label.Size = UDim2.fromScale(1, 1)
+	label.Font = Enum.Font.GothamBold
+	label.TextSize = 28
+	label.TextColor3 = Color3.fromRGB(255, 220, 200)
+	label.TextStrokeTransparency = 0.3
+	label.TextStrokeColor3 = Color3.fromRGB(40, 0, 0)
+	label.Text = `{def.displayName}\n{def.minPlayers}–{def.maxPlayers} players`
+	label.Parent = gui
+end
+
+-- Steel-cable boundary fence. Visual marker only; no collision so wide skill
+-- hitboxes (Granite Blast, Domain Expansion) aren't clipped at the edge.
+local function buildColonyFence(parent: Instance, origin: CFrame, size: number)
+	local segmentLength = 18
+	local half = size / 2
+	local heightY = 5
+	for axis = 0, 1 do
+		for sign = -1, 1, 2 do
+			local count = math.floor(size / segmentLength)
+			for i = 0, count - 1 do
+				local t = (i + 0.5) / count
+				local along = -half + t * size
+				local localPos
+				if axis == 0 then
+					localPos = Vector3.new(along, heightY / 2, sign * half)
+				else
+					localPos = Vector3.new(sign * half, heightY / 2, along)
+				end
+				makePart({
+					Name = "Cable",
+					Size = if axis == 0
+						then Vector3.new(segmentLength * 0.95, heightY, 0.4)
+						else Vector3.new(0.4, heightY, segmentLength * 0.95),
+					CFrame = origin * CFrame.new(localPos),
+					Material = Enum.Material.Metal,
+					Color = PALETTE.colonyRust,
+					CanCollide = false,
+					Parent = parent,
+				})
+			end
+		end
+	end
+end
+
+local function buildColonySpawnRing(parent: Instance, origin: CFrame, count: number, radius: number)
+	for i = 1, count do
+		local angle = (i - 1) / count * math.pi * 2
+		local offset = Vector3.new(math.cos(angle) * radius, 1, math.sin(angle) * radius)
+		local spawn = Instance.new("SpawnLocation")
+		spawn.Name = `Spawn{i}`
+		spawn.Size = Vector3.new(6, 1, 6)
+		spawn.CFrame = origin * CFrame.new(offset)
+		spawn.Anchored = true
+		spawn.CanCollide = true
+		spawn.Neutral = true
+		spawn.TopSurface = Enum.SurfaceType.Smooth
+		spawn.BottomSurface = Enum.SurfaceType.Smooth
+		spawn.Material = Enum.Material.Neon
+		spawn.Color = PALETTE.colonyFissure
+		spawn.Transparency = 0.2
+		spawn.Parent = parent
+	end
+end
+
+-- Top-level builder for the Culled Colony arena.
+local function buildCulledColony(model: Model, def: any)
+	local origin = def.origin
+	local size = def.size
+
+	buildColonyGround(model, origin, size)
+	buildColonyFence(model, origin, size)
+	buildColonySign(model, origin, def)
+
+	-- Four broken towers on the diagonals. Mirrors the Konoha hut layout so
+	-- the moment-to-moment movement feels familiar to returning players.
+	local towerOffset = size / 2 - 38
+	local towerLayouts = {
+		{ pos = Vector3.new(towerOffset, 0, towerOffset), yaw = math.rad(-135), name = "TowerNorthEast" },
+		{ pos = Vector3.new(-towerOffset, 0, towerOffset), yaw = math.rad(135), name = "TowerNorthWest" },
+		{ pos = Vector3.new(towerOffset, 0, -towerOffset), yaw = math.rad(-45), name = "TowerSouthEast" },
+		{ pos = Vector3.new(-towerOffset, 0, -towerOffset), yaw = math.rad(45), name = "TowerSouthWest" },
+	}
+	for _, layout in ipairs(towerLayouts) do
+		local worldPos = (origin * CFrame.new(layout.pos)).Position
+		buildColonyTower(model, worldPos, layout.yaw, layout.name)
+	end
+
+	-- Two cardinal-axis catwalks — vertical play option without dominating
+	-- the arena like a sniper roof would.
+	local catwalkOffset = size / 2 - 22
+	for _, layout in ipairs({
+		{ pos = Vector3.new(0, 0, catwalkOffset), yaw = math.rad(180) },
+		{ pos = Vector3.new(0, 0, -catwalkOffset), yaw = 0 },
+	}) do
+		local worldPos = (origin * CFrame.new(layout.pos)).Position
+		buildColonyCatwalk(model, worldPos, layout.yaw)
+	end
+
+	-- Shipping containers form a loose ring outside the crater. They double
+	-- as low cover and as natural launch ramps when knocked into.
+	local containerLayouts = {
+		{ pos = Vector3.new(60, 0, 0), yaw = 0, alt = false },
+		{ pos = Vector3.new(-60, 0, 0), yaw = 0, alt = true },
+		{ pos = Vector3.new(0, 0, 60), yaw = math.rad(90), alt = true },
+		{ pos = Vector3.new(0, 0, -60), yaw = math.rad(90), alt = false },
+		{ pos = Vector3.new(46, 0, 46), yaw = math.rad(-45), alt = true },
+		{ pos = Vector3.new(-46, 0, -46), yaw = math.rad(-45), alt = false },
+	}
+	for _, layout in ipairs(containerLayouts) do
+		local worldPos = (origin * CFrame.new(layout.pos)).Position
+		buildColonyContainer(model, worldPos, layout.yaw, layout.alt)
+	end
+
+	-- Concrete rubble piles tucked between containers — knee-height cover for
+	-- slides and dashes during close-range fights.
+	local rubbleRadius = 50
+	for i = 1, 8 do
+		local angle = (i - 0.5) / 8 * math.pi * 2 + math.rad(22)
+		local jitter = (math.random() - 0.5) * 6
+		local worldPos = (origin * CFrame.new(
+			math.cos(angle) * (rubbleRadius + jitter),
+			0,
+			math.sin(angle) * (rubbleRadius + jitter)
+		)).Position
+		buildColonyRubble(model, worldPos)
+	end
+
+	buildColonySpawnRing(model, origin, def.maxPlayers, size / 2 - 30)
+end
+
 local function buildBattleground(id: string, def: any): Model
 	local model = Instance.new("Model")
 	model.Name = id
 
 	if def.theme == "konoha" then
 		buildKonoha(model, def)
+	elseif def.theme == "culledColony" then
+		buildCulledColony(model, def)
 	else
 		warn(`[BattlegroundService] Unknown theme '{def.theme}' for '{id}'; skipping.`)
 	end
