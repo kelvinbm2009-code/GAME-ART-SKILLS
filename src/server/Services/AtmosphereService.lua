@@ -39,7 +39,11 @@ local function biomeAt(pos: Vector3, current: string?): string?
 	for id, def in pairs(Battlegrounds) do
 		local origin = def.origin :: CFrame
 		local halfSize = (def.size or 200) / 2
-		local pad = current == id and HYSTERESIS_LEAVE or HYSTERESIS_ENTER
+		-- biomeAt returns def.theme (or id as fallback) below, so the stored
+		-- `current` is the theme. Compare against the same value here so the
+		-- hysteresis pad correctly applies once a player is inside.
+		local key = def.theme or id
+		local pad = current == key and HYSTERESIS_LEAVE or HYSTERESIS_ENTER
 		local dx = pos.X - origin.Position.X
 		local dz = pos.Z - origin.Position.Z
 		local dist = math.sqrt(dx * dx + dz * dz)

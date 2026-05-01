@@ -269,7 +269,7 @@ Profiles.DomainExpansion = {
 }
 
 -- ─── BLEACH (rework) ─────────────────────────────────────────────────────────
-Profiles.GetsugaTensho = {
+Profiles.CrescentSlash = {
 	postFX = {
 		bloom = { Intensity = 2.4, Size = 44, Threshold = 0.55 },
 		color = {
@@ -328,6 +328,54 @@ Profiles.FlashStep = {
 	camera = { shake = 0.1, fov = -3 },
 }
 
+Profiles.CeroBeam = {
+	postFX = {
+		bloom = { Intensity = 3.0, Size = 56, Threshold = 0.5 },
+		color = {
+			Saturation = 0.35,
+			Contrast = 0.28,
+			Brightness = 0.06,
+			TintColor = Color3.fromRGB(255, 200, 230),
+		},
+		chroma = { Intensity = 0.7 },
+		dof = { FarIntensity = 0.45, FocusDistance = 45, InFocusRadius = 16 },
+		attack = 0.22,
+		hold = 0.8,
+		release = 0.9,
+	},
+	camera = {
+		shake = 0.7,
+		fov = 13,
+		hitStop = 0.1,
+		kick = { magnitude = 6 },
+	},
+	impact = {
+		shockwave = { startRadius = 1, endRadius = 36, color = Color3.fromRGB(255, 60, 120), thickness = 0.9 },
+		debris = { count = 16, speed = 90 },
+		fissures = { count = 6, length = 16, color = Color3.fromRGB(255, 80, 130), lifetime = 8 },
+	},
+}
+
+Profiles.HollowAura = {
+	postFX = {
+		bloom = { Intensity = 2.2, Size = 44, Threshold = 0.6 },
+		color = {
+			Saturation = 0.32,
+			Contrast = 0.22,
+			Brightness = -0.02,
+			TintColor = Color3.fromRGB(255, 180, 200),
+		},
+		chroma = { Intensity = 0.45 },
+		attack = 0.4,
+		hold = 4.0,
+		release = 1.0,
+	},
+	camera = { shake = 0.3, fov = 7 },
+	impact = {
+		shockwave = { startRadius = 0.5, endRadius = 14, color = Color3.fromRGB(220, 60, 90) },
+	},
+}
+
 -- ─── NARUTO (rework) ─────────────────────────────────────────────────────────
 Profiles.RasenganOrb = {
 	postFX = {
@@ -341,7 +389,54 @@ Profiles.RasenganOrb = {
 	camera = { shake = 0.18, fov = 3 },
 }
 
-Profiles.AmaterasuFlame = {
+Profiles.LightningStream = {
+	postFX = {
+		bloom = { Intensity = 2.6, Size = 50, Threshold = 0.55 },
+		color = {
+			Saturation = 0.3,
+			Contrast = 0.28,
+			Brightness = 0.06,
+			TintColor = Color3.fromRGB(220, 230, 255),
+		},
+		chroma = { Intensity = 0.6 },
+		attack = 0.1,
+		hold = 0.3,
+		release = 0.55,
+	},
+	camera = {
+		shake = 0.5,
+		fov = 9,
+		hitStop = 0.06,
+		kick = { magnitude = 4 },
+	},
+	impact = {
+		scorch = { radius = 8, color = Color3.fromRGB(40, 50, 80), lifetime = 5 },
+		shockwave = { startRadius = 0.5, endRadius = 18, color = Color3.fromRGB(180, 220, 255) },
+		fissures = { count = 5, length = 12, color = Color3.fromRGB(180, 220, 255), lifetime = 6 },
+	},
+}
+
+Profiles.KamuiPortal = {
+	postFX = {
+		bloom = { Intensity = 2.2, Size = 46, Threshold = 0.55 },
+		color = {
+			Saturation = 0.35,
+			Contrast = 0.25,
+			TintColor = Color3.fromRGB(255, 200, 240),
+		},
+		chroma = { Intensity = 0.55 },
+		dof = { FarIntensity = 0.35, FocusDistance = 35, InFocusRadius = 14 },
+		attack = 0.18,
+		hold = 0.4,
+		release = 0.7,
+	},
+	camera = { shake = 0.3, fov = 6 },
+	impact = {
+		shockwave = { startRadius = 1, endRadius = 22, color = Color3.fromRGB(220, 100, 200) },
+	},
+}
+
+Profiles.BlackFlame = {
 	postFX = {
 		bloom = { Intensity = 3.8, Size = 64, Threshold = 0.45 },
 		color = {
@@ -369,7 +464,7 @@ Profiles.AmaterasuFlame = {
 	},
 }
 
-Profiles.SusanooBlade = {
+Profiles.SusanooConstruct = {
 	postFX = {
 		bloom = { Intensity = 2.4, Size = 46, Threshold = 0.55 },
 		color = {
@@ -419,7 +514,7 @@ Profiles.KamehamehaBeam = {
 	},
 }
 
-Profiles.SuperSaiyanAura = {
+Profiles.KaiokenAura = {
 	postFX = {
 		bloom = { Intensity = 2.6, Size = 50, Threshold = 0.55 },
 		color = {
@@ -438,8 +533,89 @@ Profiles.SuperSaiyanAura = {
 	},
 }
 
+Profiles.FinalFlashBeam = {
+	postFX = {
+		bloom = { Intensity = 4.0, Size = 70, Threshold = 0.45 },
+		color = {
+			Saturation = 0.4,
+			Contrast = 0.35,
+			Brightness = 0.1,
+			TintColor = Color3.fromRGB(255, 240, 180),
+		},
+		chroma = { Intensity = 1.0 },
+		dof = { FarIntensity = 0.6, FocusDistance = 55, InFocusRadius = 14, NearIntensity = 0.2 },
+		sun = { Intensity = 0.5, Spread = 0.85 },
+		attack = 0.3,
+		hold = 1.0,
+		release = 1.2,
+	},
+	camera = {
+		shake = 1.0,
+		fov = 18,
+		hitStop = 0.15,
+		slowMo = { duration = 0.6, fovZoom = 16 },
+		kick = { magnitude = 10 },
+	},
+	impact = {
+		scorch = { radius = 22, color = Color3.fromRGB(80, 60, 20), lifetime = 12 },
+		shockwave = { startRadius = 1, endRadius = 56, color = Color3.fromRGB(255, 240, 100), thickness = 1.2 },
+		debris = { count = 28, speed = 110 },
+		fissures = { count = 10, length = 22, color = Color3.fromRGB(255, 240, 100), lifetime = 10 },
+		screenFlash = { color = Color3.fromRGB(255, 250, 220), peakAlpha = 0.7, duration = 0.5 },
+	},
+}
+
+Profiles.BlindingFlash = {
+	postFX = {
+		bloom = { Intensity = 5.0, Size = 80, Threshold = 0.3 },
+		color = {
+			Saturation = -0.4,
+			Contrast = 0.4,
+			Brightness = 0.25,
+			TintColor = Color3.fromRGB(255, 255, 255),
+		},
+		chroma = { Intensity = 1.2 },
+		attack = 0.05,
+		hold = 0.2,
+		release = 0.7,
+	},
+	camera = { shake = 0.5, fov = 6, hitStop = 0.08 },
+	impact = {
+		shockwave = { startRadius = 1, endRadius = 30, color = Color3.fromRGB(255, 255, 255) },
+		screenFlash = { color = Color3.fromRGB(255, 255, 255), peakAlpha = 0.95, duration = 0.6 },
+	},
+}
+
+Profiles.SpiritBomb = {
+	postFX = {
+		bloom = { Intensity = 3.6, Size = 64, Threshold = 0.5 },
+		color = {
+			Saturation = 0.35,
+			Contrast = 0.28,
+			Brightness = 0.06,
+			TintColor = Color3.fromRGB(200, 230, 255),
+		},
+		chroma = { Intensity = 0.7 },
+		dof = { FarIntensity = 0.5, FocusDistance = 50, InFocusRadius = 16 },
+		attack = 0.5,
+		hold = 2.0,
+		release = 1.4,
+	},
+	camera = {
+		shake = 0.7,
+		fov = 14,
+		hitStop = 0.12,
+		slowMo = { duration = 0.6, fovZoom = 14 },
+	},
+	impact = {
+		shockwave = { startRadius = 1, endRadius = 48, color = Color3.fromRGB(160, 220, 255), thickness = 1.0 },
+		screenFlash = { color = Color3.fromRGB(220, 240, 255), peakAlpha = 0.7, duration = 0.5 },
+		fissures = { count = 8, length = 18, color = Color3.fromRGB(160, 220, 255), lifetime = 8 },
+	},
+}
+
 -- ─── ONE PIECE (rework) ──────────────────────────────────────────────────────
-Profiles.GomuJetPistol = {
+Profiles.FireFist = {
 	postFX = {
 		bloom = { Intensity = 1.4, Size = 30, Threshold = 0.7 },
 		color = { Saturation = 0.18, TintColor = Color3.fromRGB(255, 230, 230) },
@@ -454,7 +630,22 @@ Profiles.GomuJetPistol = {
 	},
 }
 
-Profiles.GearFourthBounce = {
+Profiles.FireBullets = {
+	postFX = {
+		bloom = { Intensity = 1.6, Size = 32, Threshold = 0.7 },
+		color = { Saturation = 0.22, TintColor = Color3.fromRGB(255, 220, 180) },
+		chroma = { Intensity = 0.35 },
+		attack = 0.04,
+		hold = 0.08,
+		release = 0.28,
+	},
+	camera = { shake = 0.18, fov = 3, hitStop = 0.03 },
+	impact = {
+		shockwave = { startRadius = 0.4, endRadius = 8, color = Color3.fromRGB(255, 180, 60) },
+	},
+}
+
+Profiles.HeatWave = {
 	postFX = {
 		bloom = { Intensity = 2.2, Size = 42, Threshold = 0.6 },
 		color = { Saturation = 0.3, Contrast = 0.2, TintColor = Color3.fromRGB(255, 215, 200) },
@@ -466,7 +657,28 @@ Profiles.GearFourthBounce = {
 	camera = { shake = 0.4, fov = 8 },
 }
 
-Profiles.HaoshokuHaki = {
+Profiles.FireRain = {
+	postFX = {
+		bloom = { Intensity = 2.6, Size = 50, Threshold = 0.55 },
+		color = {
+			Saturation = 0.32,
+			Contrast = 0.22,
+			Brightness = 0.04,
+			TintColor = Color3.fromRGB(255, 200, 160),
+		},
+		chroma = { Intensity = 0.6 },
+		attack = 0.4,
+		hold = 4.0,
+		release = 1.0,
+	},
+	camera = { shake = 0.45, fov = 7 },
+	impact = {
+		scorch = { radius = 12, color = Color3.fromRGB(60, 30, 20), lifetime = 10 },
+		shockwave = { startRadius = 0.5, endRadius = 18, color = Color3.fromRGB(255, 140, 60) },
+	},
+}
+
+Profiles.EnteiBlast = {
 	postFX = {
 		bloom = { Intensity = 3.2, Size = 56, Threshold = 0.5 },
 		color = {

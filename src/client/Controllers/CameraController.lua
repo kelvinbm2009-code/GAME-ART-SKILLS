@@ -44,8 +44,12 @@ local kickOffset = CFrame.new()
 local kickDecay = 8
 
 -- FOV pulse: smoothly tween FOV up/down to telegraph speed/power.
-local baseFOV = 70
-local pulseFOV = 70
+-- `originalFOV` is captured once at Init and never changes; FOVPulse always
+-- restores back to it so overlapping pulses don't ratchet the camera FOV.
+-- `pulseToken` increments on every pulse so only the most recent pulse's
+-- release callback applies the restore tween.
+local originalFOV = 70
+local pulseToken = 0
 
 -- Hit-stop window: when > 0, freeze the local character.
 local hitStopUntil = 0
@@ -98,8 +102,7 @@ end
 
 function CameraController:Init()
 	camera = Workspace.CurrentCamera
-	baseFOV = camera.FieldOfView
-	pulseFOV = baseFOV
+	originalFOV = camera.FieldOfView
 	connection = RunService.RenderStepped:Connect(update)
 
 	Net:OnEvent("CameraShake", function(amount, _duration)
@@ -127,25 +130,29 @@ function CameraController:Kick(direction: Vector3, magnitude: number)
 end
 
 -- Pulse the camera's FOV: tween up by `delta` over `attackSec`, hold, then
--- back to base over `releaseSec`. Used to telegraph power or speed.
+-- back to the original FOV captured at Init over `releaseSec`. Overlapping
+-- pulses are tracked via `pulseToken` so only the most recent release fires.
 function CameraController:FOVPulse(delta: number, attackSec: number?, holdSec: number?, releaseSec: number?)
 	camera = Workspace.CurrentCamera
-	baseFOV = pulseFOV
-	local target = baseFOV + delta
+	local target = originalFOV + delta
 	local atk = attackSec or 0.1
 	local hold = holdSec or 0.1
 	local rel = releaseSec or 0.4
 
+	pulseToken += 1
+	local myToken = pulseToken
+
 	TweenService:Create(camera, TweenInfo.new(atk, Enum.EasingStyle.Quad, Enum.EasingDirection.Out), {
 		FieldOfView = target,
 	}):Play()
-	pulseFOV = target
 
 	task.delay(atk + hold, function()
+		if myToken ~= pulseToken then
+			return -- a newer pulse is in flight; let it own the restore.
+		end
 		TweenService:Create(camera, TweenInfo.new(rel, Enum.EasingStyle.Quad, Enum.EasingDirection.InOut), {
-			FieldOfView = baseFOV,
+			FieldOfView = originalFOV,
 		}):Play()
-		pulseFOV = baseFOV
 	end)
 end
 
