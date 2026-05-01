@@ -947,6 +947,84 @@ local function buildCulledColony(model: Model, def: any)
 	end
 
 	buildColonySpawnRing(model, origin, def.maxPlayers, size / 2 - 30)
+
+	-- Atmospheric ambient FX: ember field, crater pulse light, fissure glow.
+	-- These are hosted on a single anchored "ambient" part at the centre so
+	-- they replicate to every client with the arena.
+	local ambient = makePart({
+		Name = "Ambient",
+		Size = Vector3.new(2, 2, 2),
+		CFrame = origin * CFrame.new(0, 8, 0),
+		Transparency = 1,
+		CanCollide = false,
+		CanQuery = false,
+		Parent = model,
+	})
+
+	local ambientAttach = Instance.new("Attachment")
+	ambientAttach.Parent = ambient
+
+	-- Slow-rising orange embers across the arena.
+	local embers = Instance.new("ParticleEmitter")
+	embers.Name = "Embers"
+	embers.Texture = "rbxasset://textures/particles/sparkles_main.dds"
+	embers.Color = ColorSequence.new(PALETTE.colonyEmber)
+	embers.LightEmission = 1
+	embers.Size = NumberSequence.new({
+		NumberSequenceKeypoint.new(0, 0.4),
+		NumberSequenceKeypoint.new(0.5, 0.6),
+		NumberSequenceKeypoint.new(1, 0),
+	})
+	embers.Transparency = NumberSequence.new({
+		NumberSequenceKeypoint.new(0, 0.4),
+		NumberSequenceKeypoint.new(0.5, 0.2),
+		NumberSequenceKeypoint.new(1, 1),
+	})
+	embers.Lifetime = NumberRange.new(4, 8)
+	embers.Rate = 60
+	embers.Speed = NumberRange.new(2, 6)
+	embers.SpreadAngle = Vector2.new(180, 180)
+	embers.Acceleration = Vector3.new(0, 4, 0)
+	embers.Drag = 0.4
+	-- Spread the emitter shape across the arena floor.
+	embers.Shape = Enum.ParticleEmitterShape.Box
+	embers.ShapeStyle = Enum.ParticleEmitterShapeStyle.Volume
+	embers.EmissionDirection = Enum.NormalId.Top
+	embers.Parent = ambientAttach
+	-- Stretch the emission box to cover most of the arena floor.
+	ambient.Size = Vector3.new(size * 0.7, 4, size * 0.7)
+
+	-- Drifting heavy ash overlay.
+	local ash = Instance.new("ParticleEmitter")
+	ash.Name = "Ash"
+	ash.Texture = "rbxasset://textures/particles/smoke_main.dds"
+	ash.Color = ColorSequence.new(Color3.fromRGB(80, 60, 60))
+	ash.LightEmission = 0
+	ash.Size = NumberSequence.new({
+		NumberSequenceKeypoint.new(0, 8),
+		NumberSequenceKeypoint.new(1, 14),
+	})
+	ash.Transparency = NumberSequence.new({
+		NumberSequenceKeypoint.new(0, 0.7),
+		NumberSequenceKeypoint.new(0.5, 0.85),
+		NumberSequenceKeypoint.new(1, 1),
+	})
+	ash.Lifetime = NumberRange.new(8, 14)
+	ash.Rate = 6
+	ash.Speed = NumberRange.new(2, 4)
+	ash.SpreadAngle = Vector2.new(40, 40)
+	ash.Shape = Enum.ParticleEmitterShape.Box
+	ash.ShapeStyle = Enum.ParticleEmitterShapeStyle.Volume
+	ash.EmissionDirection = Enum.NormalId.Top
+	ash.Parent = ambientAttach
+
+	-- Crater pulse light — a slow throb at the impact crater.
+	local craterLight = Instance.new("PointLight")
+	craterLight.Color = PALETTE.colonyFissure
+	craterLight.Range = 80
+	craterLight.Brightness = 4
+	craterLight.Shadows = false
+	craterLight.Parent = ambient
 end
 
 local function buildBattleground(id: string, def: any): Model

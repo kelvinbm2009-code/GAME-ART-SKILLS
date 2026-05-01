@@ -37,6 +37,8 @@ local EVENTS = {
 	"NotifyClient", -- server → client: { kind, text, duration, color }
 	"PlayMusic", -- server → client
 	"CameraShake", -- server → client
+	"AtmosphereChanged", -- server → client: { biome }
+	"OutputStacks", -- server → client: { action="set"|"consume", count?, max? }
 
 	-- QoL
 	"SettingsChanged", -- client → server

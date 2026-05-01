@@ -152,18 +152,11 @@ function CombatController:Init(deps: any)
 		end
 	end)
 
-	-- Server VFX broadcast → spawn locally.
+	-- Skill SFX. World VFX, post-FX, camera, and impact effects are all
+	-- orchestrated by VFXController which has its own SkillFired listener.
 	Net:OnEvent("SkillFired", function(payload)
-		if controllers.VFXController and payload.vfxPreset then
-			controllers.VFXController:Play(payload.vfxPreset, payload.caster, payload.origin)
-		end
-		if controllers.SFXController and payload.sfxId then
+		if controllers.SFXController and payload.sfxId and payload.origin then
 			controllers.SFXController:PlayAt(payload.sfxId, payload.origin.Position, 0.8)
-		end
-		if controllers.CameraController and payload.caster ~= localPlayer then
-			controllers.CameraController:Shake(0.4, 1.0)
-		else
-			controllers.CameraController:Shake(0.6, 2.0)
 		end
 	end)
 
