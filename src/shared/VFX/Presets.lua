@@ -251,7 +251,12 @@ end
 
 function Presets.FlashStep(parent: BasePart)
 	local attach = ensureAttachment(parent)
-	makeEmitter(attach, {
+	-- One-shot flash burst. Capturing the emitter and calling `:Emit(n)` is
+	-- the only way to fire a `Rate = 0` ParticleEmitter — assigning to
+	-- `attach.EmittingEnabled` does nothing because Attachment has no such
+	-- property, and the previous chained syntax `})(attach...)` was parsed
+	-- as a function call on the emitter and threw at runtime.
+	local burst = makeEmitter(attach, {
 		Texture = TEX.soft,
 		Color = ColorSequence.new(Color3.fromRGB(255, 255, 255)),
 		LightEmission = 1,
@@ -263,8 +268,8 @@ function Presets.FlashStep(parent: BasePart)
 		Lifetime = NumberRange.new(0.15, 0.25),
 		Rate = 0,
 		Speed = NumberRange.new(0, 0),
-	})(attach :: any).EmittingEnabled =
-		true
+	})
+	burst:Emit(1)
 	quickFade(attach, 0.4)
 end
 
