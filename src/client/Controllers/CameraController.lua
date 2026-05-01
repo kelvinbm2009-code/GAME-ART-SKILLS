@@ -72,7 +72,9 @@ local function update(dt: number)
 	local r = math.exp(-dt * kickDecay)
 	kickOffset = kickOffset:Lerp(CFrame.new(), 1 - r)
 
-	if shake ~= CFrame.new() or kickOffset.Position.Magnitude > 0.001 then
+	-- kickOffset is a pure rotation (built from CFrame.fromAxisAngle), so we
+	-- compare CFrames directly rather than checking Position magnitude.
+	if shake ~= CFrame.new() or kickOffset ~= CFrame.new() then
 		camera.CFrame = camera.CFrame * kickOffset * shake
 	end
 end
