@@ -751,7 +751,7 @@ end
 
 local function spawnImpactBurst(parent: Instance)
 	local attach = ensureAttachment(parent :: BasePart, "QuakeBurst")
-	makeEmitter(attach, {
+	local flashEmitter = makeEmitter(attach, {
 		Texture = TEX.flash,
 		Color = ColorSequence.new(QUAKE_COLOR_CORE),
 		LightEmission = 1,
@@ -764,9 +764,9 @@ local function spawnImpactBurst(parent: Instance)
 		Lifetime = NumberRange.new(0.18, 0.28),
 		Rate = 0,
 		Speed = NumberRange.new(0, 0),
-	});
-	(attach :: any):EmitParticle(1)
-	makeEmitter(attach, {
+	})
+	flashEmitter:Emit(1)
+	local sparkEmitter = makeEmitter(attach, {
 		Texture = TEX.spark,
 		Color = ColorSequence.new({
 			ColorSequenceKeypoint.new(0, QUAKE_COLOR_CORE),
@@ -782,8 +782,8 @@ local function spawnImpactBurst(parent: Instance)
 		Rate = 0,
 		Speed = NumberRange.new(40, 70),
 		SpreadAngle = Vector2.new(180, 180),
-	});
-	(attach :: any):EmitParticle(40)
+	})
+	sparkEmitter:Emit(40)
 	quickFade(attach, 1.0)
 end
 
