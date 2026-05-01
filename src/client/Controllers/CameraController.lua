@@ -35,8 +35,13 @@ local camera = Workspace.CurrentCamera
 local connection: RBXScriptConnection?
 
 -- Trauma + decay (Mark Brown / Squirrel Eiserloh shake model).
+-- BASE_TRAUMA_DECAY is the canonical default; SlowMo lowers `traumaDecay` for
+-- a window and a slowMoToken ensures only the latest SlowMo's restore fires,
+-- so overlapping calls don't ratchet the value down permanently.
+local BASE_TRAUMA_DECAY = 1.6
 local trauma = 0
-local traumaDecay = 1.6
+local traumaDecay = BASE_TRAUMA_DECAY
+local slowMoToken = 0
 
 -- Directional kick: a transient CFrame offset that decays separately from
 -- the random shake. Used for "punch back from impact" effects.
@@ -51,8 +56,13 @@ local kickDecay = 8
 local originalFOV = 70
 local pulseToken = 0
 
--- Hit-stop window: when > 0, freeze the local character.
+-- Hit-stop window: when > 0, freeze the local character. We snapshot the
+-- pre-stop WalkSpeed/JumpPower in `savedWalk`/`savedJump` exactly once
+-- (when entering a fresh stop) so overlapping HitStop calls can't capture
+-- the already-zeroed values and lose the player's real movement state.
 local hitStopUntil = 0
+local savedWalk: number? = nil
+local savedJump: number? = nil
 
 local function update(dt: number)
 	camera = Workspace.CurrentCamera
@@ -88,16 +98,25 @@ local function applyHitStop()
 	if not hum then
 		return
 	end
-	local origWalk = hum.WalkSpeed
-	local origJump = hum.JumpPower
+	-- Only snapshot the player's real WalkSpeed/JumpPower the first time we
+	-- enter a hit-stop window. Subsequent overlapping HitStop calls reuse
+	-- the saved values so we don't capture the already-zeroed state.
+	if savedWalk == nil then
+		savedWalk = hum.WalkSpeed
+		savedJump = hum.JumpPower
+	end
 	hum.WalkSpeed = 0
 	hum.JumpPower = 0
 	local untilT = hitStopUntil
 	task.delay(untilT - os.clock(), function()
-		-- Only restore if no later hit-stop has extended the window.
+		-- Only restore once the latest hit-stop window has fully elapsed.
 		if os.clock() >= hitStopUntil and hum.Parent then
-			hum.WalkSpeed = origWalk > 0 and origWalk or 16
-			hum.JumpPower = origJump > 0 and origJump or 50
+			local w = savedWalk
+			local j = savedJump
+			hum.WalkSpeed = (w and w > 0) and w or 16
+			hum.JumpPower = (j and j > 0) and j or 50
+			savedWalk = nil
+			savedJump = nil
 		end
 	end)
 end
@@ -167,13 +186,18 @@ end
 
 -- Approximate slow-mo: reduce trauma decay so shake lingers, and pulse FOV in
 -- to give the "zoomed-in moment" feel. Roblox doesn't expose true client-side
--- time dilation, so this is a stylistic stand-in.
+-- time dilation, so this is a stylistic stand-in. Overlapping calls always
+-- restore to BASE_TRAUMA_DECAY (not a captured local) and only the most recent
+-- SlowMo's restore wins, so the decay value can't drift permanently.
 function CameraController:SlowMo(duration: number, fovZoom: number?)
-	local origDecay = traumaDecay
-	traumaDecay = origDecay * 0.35
+	slowMoToken += 1
+	local myToken = slowMoToken
+	traumaDecay = BASE_TRAUMA_DECAY * 0.35
 	self:FOVPulse(-(fovZoom or 14), 0.18, duration, 0.35)
 	task.delay(duration, function()
-		traumaDecay = origDecay
+		if myToken == slowMoToken then
+			traumaDecay = BASE_TRAUMA_DECAY
+		end
 	end)
 end
 
