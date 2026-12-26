@@ -1,10 +1,14 @@
-[← GAME-ART-SKILLS](README.md) · [Catálogo de herramientas](HERRAMIENTAS.md) · [Ejemplos](EJEMPLOS.md)
+<p align="center"><a href="README.md">Español</a> &nbsp; · &nbsp; <a href="EN.md">English</a> &nbsp; · &nbsp; <a href="DE.md">Deutsch</a> &nbsp; · &nbsp; <a href="FR.md">Français</a> &nbsp; · &nbsp; <a href="RU.md">Русский</a></p>
+
+[← GAME-ART-SKILLS](README.md) · [Tutorial del metro](README.md#metro) · [20 skills](README.md#skills) · [17 recomendaciones externas](README.md#market)
 
 # Tutorial · Del primer ZIP al impacto de cristal
 
 El objetivo es diseñar una habilidad que cargue durante **180 ms**, golpee en el instante correcto y muestre **4 segundos de recarga**. Puedes completar la primera parte en un chat. Para comprobar el resultado dentro del juego necesitarás Roblox Studio.
 
 ![Fases de la habilidad de cristal con el estado del HUD debajo de cada fase](secuencia.png)
+
+[Ver las 20 pruebas](EJEMPLOS.md) · [Manual de herramientas](HERRAMIENTAS.md)
 
 ## 1. Descarga las dos skills
 
@@ -24,7 +28,7 @@ Cada ZIP individual contiene una carpeta con un `SKILL.md`. Si has descargado [e
 
 ### ChatGPT
 
-1. Si tu cuenta muestra **Skills**, entra en **Add → Upload from your computer**. Sube una skill cada vez, revisa los avisos y comprueba que esté disponible.
+1. Si tu cuenta muestra **Plugins → Skills**, entra en **Add → Upload from your computer**. Sube una skill cada vez, revisa los avisos y comprueba que esté disponible.
 2. Si el selector de archivos de tu cliente no admite el ZIP, abre la carpeta descomprimida y sigue el formato que te solicite. También puedes usar el editor de creación de skills y pegar las instrucciones.
 3. Si no ves **Skills**, crea un [Proyecto de ChatGPT](https://help.openai.com/en/articles/10169521-projects-in-chatgpt) y pega las instrucciones en la configuración del proyecto. Este método conserva las indicaciones dentro del proyecto.
 
@@ -37,7 +41,7 @@ Descomprime el paquete y copia solo las carpetas que quieras al directorio del p
 | Cliente | Ruta de ejemplo en tu proyecto | Invocación |
 | --- | --- | --- |
 | [Claude Code](https://code.claude.com/docs/en/skills) | `.claude/skills/vfx-impacto/SKILL.md` | `/vfx-impacto` |
-| [Codex](https://learn.chatgpt.com/docs/build-skills) | `.agents/skills/vfx-impacto/SKILL.md` | `$vfx-impacto` |
+| [Codex](https://developers.openai.com/codex/skills/) | `.agents/skills/vfx-impacto/SKILL.md` | `$vfx-impacto` |
 
 Repite con `hud-combate`. Abre el proyecto en el cliente correspondiente e inicia una sesión nueva si no reconoce las carpetas.
 

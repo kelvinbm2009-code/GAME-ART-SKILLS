@@ -1,4 +1,6 @@
-[← GAME-ART-SKILLS](README.md) · [Tutorial de instalación](TUTORIAL.md) · [Ocho prompts](EJEMPLOS.md)
+<p align="center"><a href="README.md">Español</a> &nbsp; · &nbsp; <a href="EN.md">English</a> &nbsp; · &nbsp; <a href="DE.md">Deutsch</a> &nbsp; · &nbsp; <a href="FR.md">Français</a> &nbsp; · &nbsp; <a href="RU.md">Русский</a></p>
+
+[← GAME-ART-SKILLS](README.md) · [Tutorial del metro](README.md#metro) · [20 skills](README.md#skills) · [17 recomendaciones externas](README.md#market)
 
 # Qué instalar según tu proyecto
 
@@ -56,7 +58,7 @@ El servidor se ejecuta en el ordenador. Desde el navegador o el móvil puedes pl
 - **[Playwright MCP](https://github.com/microsoft/playwright-mcp)**, de Microsoft. Útil cuando el menú se ha prototipado en una web. Prueba el foco, el cierre de modales y los tamaños estrechos. La versión de Roblox se comprueba en Studio.
 - **[Context7](https://github.com/upstash/context7)**, de Upstash. Consulta documentación de bibliotecas desde el asistente. Usa nombres públicos y preguntas técnicas, sin pegar credenciales o trozos privados del juego. Comprueba las API del motor en Creator Hub.
 
-### Otras skills que merece la pena explorar
+### Más recursos de diseño y programación
 
 | Fuente | Skill | Uso |
 | --- | --- | --- |
@@ -69,3 +71,11 @@ El servidor se ejecuta en el ordenador. Desde el navegador o el móvil puedes pl
 Estos enlaces apuntan a proyectos externos. La guía no instala sus servidores ni distribuye su código. Comprueba la licencia, los permisos y los posibles costes de cada servicio antes de activarlo. Si una herramienta solicita acceso para publicar, generar recursos de pago o escribir en el proyecto, revisa la operación concreta.
 
 [Volver al tutorial](TUTORIAL.md) · [Ver las skills propias](SKILLS.md)
+
+## Elegir una skill externa
+
+[Abre la selección de 17 skills](README.md#market). Para un kit urbano empieza por `blender-environment-kits`. Para un HUD de Roblox empieza por `roblox-ui` si usas Rojo, o por `figma-generate-design` si trabajas primero en Figma. Para Luau comprueba que las convenciones de `roblox-code` coinciden con tu proyecto antes de incorporar cambios.
+
+En cada enlace, abre el directorio que contiene `SKILL.md` y comprueba qué otras carpetas y scripts necesita. Si un paquete incluye herramientas locales, consulta el procedimiento de su autor. En un chat sin acceso a esas herramientas puedes usar la lista de comprobaciones y pedir una revisión de una captura. Para código privado utiliza ejemplos mínimos sin credenciales.
+
+[Lua](https://www.lua.org/manual/5.4/) · [Tipos de Luau](https://luau.org/types/) · [Raycasting](https://create.roblox.com/docs/workspace/raycasting) · [Validación en el servidor](https://create.roblox.com/docs/scripting/security/client-server-boundary)

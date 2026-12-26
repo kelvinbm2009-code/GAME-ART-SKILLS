@@ -1,0 +1,130 @@
+![GAME-ART-SKILLS · Blender / Roblox Studio · Claude / ChatGPT / Codex](portada.png)
+
+<p align="center"><a href="README.md">Español</a> &nbsp; · &nbsp; <a href="EN.md">English</a> &nbsp; · &nbsp; <a href="DE.md">Deutsch</a> &nbsp; · &nbsp; <a href="FR.md">Français</a> &nbsp; · &nbsp; <strong>Русский</strong></p>
+
+[**Скачать все 20 ↓**](https://github.com/kelvinbm2009-code/GAME-ART-SKILLS/raw/refs/heads/main/game-art-pack.zip) &nbsp; · &nbsp; [Установка](#setup) &nbsp; · &nbsp; [Урок про метро](#metro) &nbsp; · &nbsp; [Каталог](#skills) &nbsp; · &nbsp; [Внешние навыки](#market)
+
+**От схемы до игровой улицы.** Создай ночной перекрёсток в Blender и Roblox Studio. Выбери один из 20 навыков для Claude, ChatGPT или Codex и проверь результат на конкретном примере.
+
+<a name="setup"></a>
+
+## Установка
+
+Начни с [mapa-rutas](mapa-rutas.zip?raw=true) и [acceso-metro](acceso-metro.zip?raw=true). В каждом отдельном архиве есть папка с файлом `SKILL.md`. Если скачал весь набор, распакуй его и выбери нужные папки в `game-art-skills/skills`. Имена папок одинаковы во всех пяти языковых версиях.
+
+**Без установки** · Вставь в чат запрос из урока и нужную строку каталога. Если доступен только чат, попроси план или скрипт для проверки. Навык даёт инструкции. Для редактирования открытой сцены нужна интеграция, например [Roblox Studio](https://github.com/Roblox/roblox-studio-agent-plugin) или [MCP for Blender](https://github.com/ahujasid/mcp-for-blender).
+
+- **[Claude](https://support.claude.com/en/articles/12512180-use-skills-in-claude)** · Plugins → Add → Upload plugin. Загрузи отдельный ZIP и включи навык. Если видишь Customize, открой Skills и выбери загрузку навыка.
+- **[ChatGPT](https://help.openai.com/en/articles/20001066-skills-in-chatgpt)** · Plugins → Skills → Add → Upload from your computer. Если настройки рабочего пространства позволяют, импортируй один навык в поддерживаемом формате. Если вкладки нет, используй [инструкции проекта](https://help.openai.com/en/articles/10169521-projects-in-chatgpt).
+- **Claude Code / Codex** · Скопируй папку в проект, начни новый сеанс и вызови навык. Если его нет в списке, убедись, что между названием навыка и `SKILL.md` нет второй одноимённой папки.
+
+|  | SKILL.md | Попробовать в чате |
+| --- | --- | --- |
+| [Claude Code](https://code.claude.com/docs/en/skills) | `.claude/skills/mapa-rutas/SKILL.md` | `/mapa-rutas` |
+| [Codex](https://developers.openai.com/codex/skills/) | `.agents/skills/mapa-rutas/SKILL.md` | `$mapa-rutas` |
+
+<a name="metro"></a>
+
+## Ночной перекрёсток и вход в метро
+
+<p align="center"><a href="README.md#metro">Español</a> &nbsp; · &nbsp; <a href="EN.md#metro">English</a> &nbsp; · &nbsp; <a href="DE.md#metro">Deutsch</a> &nbsp; · &nbsp; <a href="FR.md#metro">Français</a> &nbsp; · &nbsp; <strong>Русский</strong></p>
+
+![План двух маршрутов длиной 36 и 48 студов между A и B и разрез двух лестничных маршей с площадкой.](metro.png)
+
+**`mapa-rutas` + `acceso-metro` + `kit-arquitectura`**
+
+> Спроектируй перекрёсток 48 × 48 студов для аватара ростом 5,5 студа. Между A и B 36 студов. Сравни прямой маршрут с обходом на 6 студов севернее и возвращением на исходную ось при скорости 16 студов/с. В точке B спуск в метро на 12 студов. Дай план, разрез, набор модулей, точки привязки и список оставшихся проверок. Ответь по-русски.
+
+1. **Проложи маршруты.** При постоянной скорости прямой путь занимает 2,25 с. Обход длиной 6 + 36 + 6 студов занимает 3 с. Оранжевый круг радиусом 8 задевает оба параллельных участка. Увеличь расстояние до 18 студов. Теперь обход длиной 72 студа занимает 4,5 с. Оцени, оправдан ли обход и помогут ли укрытия при такой атаке. Проверь и общие концы маршрутов.
+2. **Смоделируй участок в Blender.** Сделай два марша по восемь подъёмов высотой 0,75 студа. На каждом марше семь проступей по 1,5 студа, затем площадка или пол. Длина по горизонтали равна 10,5 + 4 + 10,5 = 25. Повтори профиль с фаской через Array, задай поручень кривой и добавь толщину навесу через Solidify. Помести точку привязки в B на верхней кромке.
+3. **Импортируй и проверь.** Настрой масштаб по двери высотой 9 студов. Импортируй копию в Studio. Проверь камеру под потолком, проходимость входа и поворот на площадке. Сравни неон со свечением и без него с одной точки. Испытай сенсорное управление и измерь производительность на настоящем телефоне.
+
+Дополнительная проверка расчётов через [Luau CLI](https://luau.org/getting-started). Изучи и скачай [metro-check.luau](metro-check.luau). В папке файла выполни `luau metro-check.luau`. Скрипт проверяет расстояния, ступени и перезарядку. Камеру и столкновения проверь в Studio.
+
+[3D Importer](https://create.roblox.com/docs/studio/importer) · [Studio](https://create.roblox.com/docs/studio/testing-modes) · [MicroProfiler](https://create.roblox.com/docs/performance-optimization/microprofiler) · [Blender](https://docs.blender.org/manual/en/latest/modeling/modifiers/index.html)
+
+<a name="skills"></a>
+
+## Каталог · 20
+
+<p align="center"><a href="README.md#skills">Español</a> &nbsp; · &nbsp; <a href="EN.md#skills">English</a> &nbsp; · &nbsp; <a href="DE.md#skills">Deutsch</a> &nbsp; · &nbsp; <a href="FR.md#skills">Français</a> &nbsp; · &nbsp; <strong>Русский</strong></p>
+
+Каждая ссылка скачивает один навык. Внутри есть краткая инструкция на пяти языках и подробная техническая методика на испанском. Попроси ответить по-русски. Исходные тексты доступны в [SKILLS.md](SKILLS.md).
+
+### Карты и моделирование
+
+| ZIP ↓ | Задача и проверка |
+| --- | --- |
+| [mapa-rutas](mapa-rutas.zip?raw=true) | Спланируй PvP-арену. Сравни длину, время и укрытия на двух путях. Проверь, перекрывает ли одна атака оба выхода. |
+| [kit-arquitectura](kit-arquitectura.zip?raw=true) | Собери фасад в Blender из трёх секций по 8 студов. Поверни угол на 90° и проверь точки привязки и стыки. |
+| [acceso-metro](acceso-metro.zip?raw=true) | Построй лестницу в метро. Раздели перепад на равные подъёмы, отдельно учти площадку. Проверь камеру и столкновения под потолком. |
+| [relieve-natural](relieve-natural.zip?raw=true) | Озеленяй склон с фиксированным зерном. Фильтруй уклон и учитывай размер растений после масштабирования. Сверь позиции двух проходов. |
+| [mapa-materiales](mapa-materiales.zip?raw=true) | Настрой текстуры улицы. Выровняй число пикселей на студ, оставь поля между UV-островами и проверь шов при боковом свете. |
+| [luz-nocturna](luz-nocturna.zip?raw=true) | Освети ночной вход. Зафиксируй камеру и экспозицию, проверь силуэт в оттенках серого без свечения. |
+| [mapa-rendimiento](mapa-rendimiento.zip?raw=true) | Измерь время кадра в мс. Повтори маршрут на том же устройстве, меняя один слой. Сравни медиану и 95-й процентиль. |
+| [roblox-entornos](roblox-entornos.zip?raw=true) | Размести MeshPart на Terrain. Проверь масштаб, нормали и занятые объёмы. Повторный запуск не должен создавать копии. |
+| [blender-props](blender-props.zip?raw=true) | Смоделируй предмет. Сохрани модификаторы. Импортируй копию и сравни размеры, точку вращения и ориентацию. |
+
+### VFX, анимация и GFX
+
+| ZIP ↓ | Задача и проверка |
+| --- | --- |
+| [vfx-impacto](vfx-impacto.zip?raw=true) | Синхронизируй удар. Прими контакт за 0 мс, раздели замах и затухание. Проверь видимость при двух атаках сразу. |
+| [vfx-ambiente](vfx-ambiente.zip?raw=true) | Настрой дождь. Плавно прекрати эмиссию под навесом, учти оставшиеся капли и пройди под навес в обе стороны. |
+| [flipbook-vfx](flipbook-vfx.zip?raw=true) | Подготовь спрайты дыма. Зафиксируй опору, поля и порядок кадров. Проверь стык цикла и соседние пиксели в игровом масштабе. |
+| [animacion-acciones](animacion-acciones.zip?raw=true) | Отладь уклонение. Проверь стопы в мировых координатах, однократное смещение корня и переход из бега. |
+| [gfx-portadas](gfx-portadas.zip?raw=true) | Собери обложку. Выбери главный объект и проверь силуэт и заголовок на маленькой чёрно-белой копии. |
+
+### UI, HUD и удобство игры
+
+| ZIP ↓ | Задача и проверка |
+| --- | --- |
+| [ui-inventario](ui-inventario.zip?raw=true) | Спроектируй инвентарь. Сравни два предмета и проверь возврат фокуса к выбранной ячейке после отмены на геймпаде и сенсорном экране. |
+| [hud-combate](hud-combate.zip?raw=true) | Размести здоровье и перезарядку. Оставь центр свободным и проверь сенсорные кнопки во время боя с эффектами. |
+| [hud-navegacion](hud-navegacion.zip?raw=true) | Проведи игрока между этажами. Сначала укажи доступную лестницу. Проверь разворот на 180°, отступы и прибытие. |
+| [qol-jugador](qol-jugador.zip?raw=true) | Упрости повторяющиеся действия. Сравни число нажатий. Проверь отмену, задержку сети, длинные надписи и возрождение. |
+
+### Lua и Luau
+
+| ZIP ↓ | Задача и проверка |
+| --- | --- |
+| [luau-sistemas](luau-sistemas.zip?raw=true) | Проверь систему Roblox. Сохрани удалённые события. Проверь состояние и цену на сервере и повтори запрос покупки, чтобы исключить двойную выдачу. |
+| [lua-pruebas](lua-pruebas.zip?raw=true) | Отладь Lua или Luau. Определи среду, изолируй чистую функцию и проверь её до, в момент и после порога с тестовыми часами. |
+
+[Lua 5.4](https://www.lua.org/manual/5.4/) · [Luau](https://luau.org/types/) · [Roblox · Client / Server](https://create.roblox.com/docs/scripting/security/client-server-boundary)
+
+### Проверка в бою
+
+Совмести `vfx-impacto` и `hud-combate`. Задай подготовку 180 мс и перезарядку 4 с с момента попадания. Через 320 мс останется 3,68 с. Отмени действие до попадания и проверь, какое событие запускает перезарядку.
+
+<a name="market"></a>
+
+## Внешние навыки · 17
+
+<p align="center"><a href="README.md#market">Español</a> &nbsp; · &nbsp; <a href="EN.md#market">English</a> &nbsp; · &nbsp; <a href="DE.md#market">Deutsch</a> &nbsp; · &nbsp; <a href="FR.md#market">Français</a> &nbsp; · &nbsp; <strong>Русский</strong></p>
+
+Критерии отбора — конкретная задача, открытые инструкции и понятные зависимости. Ссылки ведут на изученные версии авторов. Внешние навыки распространяются отдельно. Проверь репозиторий, лицензию, скрипты, разрешения и возможные расходы. Некоторым навыкам нужны локальные программы или платные сервисы.
+
+Открой ссылку, перейди в папку навыка и прочитай README автора. Установи всю папку с ресурсами по его инструкции. Начни с чтения копии проекта. В Roblox перед изменениями проверь, какая локация открыта.
+
+| SKILL.md | Источник | Когда применять |
+| --- | --- | --- |
+| [roblox-get-started](https://github.com/Roblox/roblox-studio-agent-plugin/blob/57d72048b1d36da3621628dc280baa86e0c6b125/skills/roblox-get-started/SKILL.md) | Roblox | Подключить Studio через MCP и определить локацию. |
+| [blender-environment-kits](https://github.com/el4cteo/blender-skills/blob/04fbfe6f4e93a9c9df623144e4ba64e43645a58b/skills/blender-environment-kits/SKILL.md) | EL4CTEO | Рельеф, маски биомов и привязка модулей в Blender. |
+| [blender-geometry-nodes](https://github.com/el4cteo/blender-skills/blob/04fbfe6f4e93a9c9df623144e4ba64e43645a58b/skills/blender-geometry-nodes/SKILL.md) | EL4CTEO | Проверить атрибуты и экземпляры в Geometry Nodes. |
+| [blender-game-assets](https://github.com/setcodes/gamedev-skills/blob/096c224aa498a789fa99d476583029fcb9f538e1/skills/blender-game-assets/SKILL.md) | setcodes | Восстановить сетки и запечь детали через Blender MCP. |
+| [blender-game-optimization](https://github.com/el4cteo/blender-skills/blob/04fbfe6f4e93a9c9df623144e4ba64e43645a58b/skills/blender-game-optimization/SKILL.md) | EL4CTEO | Сравнить LOD, коллизии и память текстур. |
+| [roblox-map](https://github.com/SyphoDev-yt/roblox-ai-skills/blob/cf6891a952c9dff7c6d102fc4fcedac8947bb90c/skills/roblox-map/SKILL.md) | SyphoDev | Проверить маршруты по JSON-плану до детализации. |
+| [roblox-vfx-animation](https://github.com/KanzeroG/roblox-vfx-animation/blob/7a9ef2484e2cbb4d08e8dcc174165cf5513858df/SKILL.md) | KanzeroG | Согласовать следы и удары с ригом в Studio. |
+| [roblox-vfx](https://github.com/SyphoDev-yt/roblox-ai-skills/blob/cf6891a952c9dff7c6d102fc4fcedac8947bb90c/skills/roblox-vfx/SKILL.md) | SyphoDev | Посмотреть слои атаки в браузере. |
+| [roblox-ui](https://github.com/SyphoDev-yt/roblox-ai-skills/blob/cf6891a952c9dff7c6d102fc4fcedac8947bb90c/skills/roblox-ui/SKILL.md) | SyphoDev | Собрать прототип HUD из JSON для Rojo и Luau. |
+| [figma-generate-design](https://github.com/figma/mcp-server-guide/blob/e72fb1f3551281c6e044c1fc6fcdb7e70317ff1e/skills/figma-generate-design/SKILL.md) | Figma | Создать экран Figma с figma-use и MCP. |
+| [figma-implement-design](https://github.com/openai/skills/blob/49f948faa9258a0c61caceaf225e179651397431/skills/.curated/figma-implement-design/SKILL.md) | OpenAI | Перенести Figma в интерфейс и проверить адаптацию к Roblox. |
+| [frontend-design](https://github.com/anthropics/skills/blob/719bc4d770751e89b8937629f83a2f87bcdef070/skills/frontend-design/SKILL.md) | Anthropic | Веб-прототипы меню, иерархия и типографика. |
+| [canvas-design](https://github.com/anthropics/skills/blob/719bc4d770751e89b8937629f83a2f87bcdef070/skills/canvas-design/SKILL.md) | Anthropic | Статичная графика, постеры и обложки. |
+| [roblox-code](https://github.com/SyphoDev-yt/roblox-ai-skills/blob/cf6891a952c9dff7c6d102fc4fcedac8947bb90c/skills/roblox-code/SKILL.md) | SyphoDev | Проверить границы клиента и сервера в Luau и совместимость с фреймворком. |
+| [systematic-debugging](https://github.com/obra/superpowers/blob/522986dabe61efd8bee711a6ffe30df679cf6195/skills/systematic-debugging/SKILL.md) | obra | Найти причину повторяемой ошибки камеры или интерфейса. |
+| [test-driven-development](https://github.com/obra/superpowers/blob/522986dabe61efd8bee711a6ffe30df679cf6195/skills/test-driven-development/SKILL.md) | obra | Тестировать правила Lua и Luau в своей среде. |
+| [gh-fix-ci](https://github.com/openai/skills/blob/49f948faa9258a0c61caceaf225e179651397431/skills/.curated/gh-fix-ci/SKILL.md) | OpenAI | Разобрать сбой GitHub Actions через GitHub CLI. |
+
+[↑ GAME-ART-SKILLS](RU.md) · [**Скачать все 20 ↓**](https://github.com/kelvinbm2009-code/GAME-ART-SKILLS/raw/refs/heads/main/game-art-pack.zip)
