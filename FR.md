@@ -1,10 +1,18 @@
-![GAME-ART-SKILLS · Blender / Roblox Studio · Claude / ChatGPT / Codex](portada.png)
+# GAME-ART-SKILLS
 
 <p align="center"><a href="README.md">Español</a> &nbsp; · &nbsp; <a href="EN.md">English</a> &nbsp; · &nbsp; <a href="DE.md">Deutsch</a> &nbsp; · &nbsp; <strong>Français</strong> &nbsp; · &nbsp; <a href="RU.md">Русский</a></p>
 
-[**Télécharger les 20 ↓**](https://github.com/kelvinbm2009-code/GAME-ART-SKILLS/raw/refs/heads/main/game-art-pack.zip) &nbsp; · &nbsp; [Installation](#setup) &nbsp; · &nbsp; [Tutoriel du métro](#metro) &nbsp; · &nbsp; [Catalogue](#skills) &nbsp; · &nbsp; [Sélection externe](#market)
+<p align="center"><img src="portada.png" width="810" alt="Cour pavée entourée de temples aux toits bleus, d’une pagode et de montagnes boisées."><br><em>Image créée par Claude Opus 5.6</em></p>
 
 **Du plan à une rue jouable.** Crée un carrefour de nuit dans Blender et Roblox Studio. Choisis l’une des 20 skills pour Claude, ChatGPT ou Codex et vérifie le résultat avec un test concret.
+
+[**20 skills originales ↓**](https://github.com/kelvinbm2009-code/GAME-ART-SKILLS/raw/refs/heads/main/game-art-pack.zip) &nbsp; · &nbsp; [Installation](#setup) &nbsp; · &nbsp; [Tutoriel du métro](#metro) &nbsp; · &nbsp; [Catalogue](#skills) &nbsp; · &nbsp; [Sélection externe](#market)
+
+**Autres guides en espagnol**
+
+[**95 pour Blender**](COLECCIONES.md#blender) · [**18 pour Roblox**](COLECCIONES.md#roblox) · [**29 pour le design visuel**](COLECCIONES.md#astra)
+
+[Skills de Claude et ChatGPT](ASISTENTES.md) · [Plugins](PLUGINS.md) · [Guides MCP](MCP.md)
 
 <a name="setup"></a>
 
@@ -29,13 +37,19 @@ Commence par [mapa-rutas](mapa-rutas.zip?raw=true) et [acceso-metro](acceso-metr
 
 <p align="center"><a href="README.md#metro">Español</a> &nbsp; · &nbsp; <a href="EN.md#metro">English</a> &nbsp; · &nbsp; <a href="DE.md#metro">Deutsch</a> &nbsp; · &nbsp; <strong>Français</strong> &nbsp; · &nbsp; <a href="RU.md#metro">Русский</a></p>
 
-![Plan des trajets de 36 et 48 studs entre A et B et coupe de deux volées d’escalier séparées par un palier.](metro.png)
-
 **`mapa-rutas` + `acceso-metro` + `kit-arquitectura`**
 
 > Conçois un carrefour de 48 × 48 studs pour un avatar de 5,5 studs. A et B sont distants de 36 studs. À 16 studs/s, compare le trajet direct à un détour de 6 studs vers le nord avec retour sur l’axe. En B, descends de 12 studs jusqu’au métro. Fournis un plan, une coupe, un kit modulaire, les pivots et les tests à réaliser. Réponds en français.
 
-1. **Trace les trajets.** À vitesse constante, la ligne droite prend 2,25 s. Le détour mesure 6 + 36 + 6 studs et prend 3 s. Le disque orange de rayon 8 touche les deux portions parallèles. Essaie un écart de 18 studs. Le détour atteint alors 72 studs et prend 4,5 s. Évalue si ce détour vaut le coût ou si un abri protège de cette attaque. Vérifie aussi les extrémités communes.
+| Plan XZ · 16 studs/s | Segments en studs | Temps |
+| --- | --- | ---: |
+| Ligne droite A → B | 36 | 2,25 s |
+| Détour au nord | 6 + 36 + 6 = 48 | 3 s |
+| Grand détour | 18 + 36 + 18 = 72 | 4,5 s |
+
+**Coupe en B.** Pars de la cote 0 et descends de 6 studs. Traverse le palier de 4 studs à la cote −6, puis descends encore de 6 studs pour atteindre le quai à −12.
+
+1. **Trace les trajets.** Place A en (−18, 0) et B en (18, 0). Le détour passe par (−18, −6) et (18, −6). Une attaque de rayon 8 centrée en (0, −3) touche les deux trajets. Avec 18 studs d’écart, elle ne peut plus atteindre les deux axes parallèles à la fois. Vérifie la largeur de l’avatar et les abris aux extrémités communes.
 2. **Modélise une section dans Blender.** Prévois deux volées de huit contremarches de 0,75 stud. Chaque volée compte sept girons de 1,5 stud et débouche sur le palier ou le sol. La longueur horizontale vaut 10,5 + 4 + 10,5 = 25. Répète le profil biseauté avec Array, trace la rampe avec une courbe et donne de l’épaisseur à l’auvent avec Solidify. Place le pivot en B sur le bord supérieur.
 3. **Importe et teste.** Étalonne l’échelle avec une porte de 9 studs. Importe une copie dans Studio et vérifie la caméra sous le plafond, les collisions dans le passage et le virage sur le palier. Compare les néons avec et sans halo depuis le même angle. Essaie les contrôles tactiles et mesure les performances sur un téléphone réel.
 

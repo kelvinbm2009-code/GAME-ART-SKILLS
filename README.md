@@ -1,12 +1,18 @@
-![GAME-ART-SKILLS · Blender / Roblox Studio · Claude / ChatGPT / Codex](portada.png)
+# GAME-ART-SKILLS
 
 <p align="center"><strong>Español</strong> &nbsp; · &nbsp; <a href="EN.md">English</a> &nbsp; · &nbsp; <a href="DE.md">Deutsch</a> &nbsp; · &nbsp; <a href="FR.md">Français</a> &nbsp; · &nbsp; <a href="RU.md">Русский</a></p>
 
-[**Descargar las 20 ↓**](https://github.com/kelvinbm2009-code/GAME-ART-SKILLS/raw/refs/heads/main/game-art-pack.zip) &nbsp; · &nbsp; [Instalación](#setup) &nbsp; · &nbsp; [Tutorial del metro](#metro) &nbsp; · &nbsp; [Catálogo](#skills) &nbsp; · &nbsp; [Selección externa](#market)
+<p align="center"><img src="portada.png" width="810" alt="Patio de piedra entre templos de tejados azules, una pagoda y montañas boscosas."><br><em>Imagen creada por Claude Opus 5.6</em></p>
 
-**Del plano a una calle jugable.** Aprende a crear un cruce nocturno en Blender y Roblox Studio. Elige una de las 20 skills para Claude, ChatGPT o Codex y comprueba su resultado con una prueba concreta.
+**Del plano a una calle jugable.** Empieza con el cruce nocturno o elige una colección para modelar, animar y probar una experiencia. Cada una de las 20 skills propias incluye un ejemplo y un criterio de prueba.
 
-[Guía de plugins y MCP](HERRAMIENTAS.md) · [20 ejemplos con criterios de prueba](EJEMPLOS.md) · [Tutorial de VFX y HUD](TUTORIAL.md)
+[**20 skills propias ↓**](https://github.com/kelvinbm2009-code/GAME-ART-SKILLS/raw/refs/heads/main/game-art-pack.zip) &nbsp; · &nbsp; [Instalación](#setup) &nbsp; · &nbsp; [Tutorial del metro](#metro) &nbsp; · &nbsp; [Catálogo](#skills) &nbsp; · &nbsp; [Selección externa](#market)
+
+[**95 de Blender**](COLECCIONES.md#blender) · [**18 de Roblox**](COLECCIONES.md#roblox) · [**29 de diseño visual**](COLECCIONES.md#astra)
+
+[Skills de Claude y ChatGPT](ASISTENTES.md) · [Plugins](PLUGINS.md) · [Guías MCP](MCP.md)
+
+[20 ejemplos](EJEMPLOS.md) · [Tutorial de VFX y HUD](TUTORIAL.md) · [Qué instalar](HERRAMIENTAS.md)
 
 <a name="setup"></a>
 
@@ -31,13 +37,19 @@ Empieza con [mapa-rutas](mapa-rutas.zip?raw=true) y [acceso-metro](acceso-metro.
 
 <p align="center"><strong>Español</strong> &nbsp; · &nbsp; <a href="EN.md#metro">English</a> &nbsp; · &nbsp; <a href="DE.md#metro">Deutsch</a> &nbsp; · &nbsp; <a href="FR.md#metro">Français</a> &nbsp; · &nbsp; <a href="RU.md#metro">Русский</a></p>
 
-![Planta de dos rutas de 36 y 48 studs entre A y B y corte de dos tramos de escalera con rellano central.](metro.png)
-
 **`mapa-rutas` + `acceso-metro` + `kit-arquitectura`**
 
 > Diseña un cruce de 48 × 48 studs para un avatar de 5,5. A y B están separados 36 studs. Compara una recta con un desvío de 6 studs al norte y regreso. Usa 16 studs/s. En B baja 12 studs hasta el metro. Entrega planta, corte, kit modular, pivotes y pruebas pendientes. Responde en español.
 
-1. **Traza las rutas.** A velocidad constante la recta tarda 2,25 s. El desvío suma 6 + 36 + 6 y tarda 3 s. El círculo naranja de radio 8 cruza ambos tramos paralelos. Prueba separarlos 18 studs. El rodeo sube a 72 studs y 4,5 s. Decide si compensa o si conviene añadir cobertura que funcione con las reglas del ataque. Comprueba también los extremos compartidos.
+| Planta XZ · 16 studs/s | Tramos en studs | Tiempo |
+| --- | --- | ---: |
+| Recta A → B | 36 | 2,25 s |
+| Desvío al norte | 6 + 36 + 6 = 48 | 3 s |
+| Desvío amplio | 18 + 36 + 18 = 72 | 4,5 s |
+
+**Corte en B.** Desde la cota 0, baja 6 studs en el primer tramo. Cruza el rellano de 4 studs a cota −6 y baja otros 6 hasta el andén, a cota −12.
+
+1. **Traza las rutas.** Coloca A en (−18, 0) y B en (18, 0). El desvío pasa por (−18, −6) y (18, −6). Un ataque de radio 8 centrado en (0, −3) alcanza ambas rectas. Con 18 studs de separación ya no cubre los dos ejes paralelos a la vez. Aún comparten los extremos. Prueba allí la cobertura y el ancho real del avatar.
 2. **Modela una sección en Blender.** Usa dos tramos de ocho contrahuellas de 0,75. Cada tramo tiene siete huellas de 1,5 y termina en un rellano o en el suelo. El desarrollo horizontal es 10,5 + 4 + 10,5 = 25. Repite el perfil biselado con Array, traza la barandilla con una curva y da grosor a la marquesina con Solidify. Sitúa el pivote en B, al borde superior.
 3. **Importa y prueba.** Calibra la escala con una puerta de 9 studs. Importa una copia en Studio y revisa la cámara bajo el techo, la colisión del hueco y el giro sobre el rellano. Con la misma cámara, compara el neón con y sin brillo. Repite con controles táctiles y mide el coste en un móvil real.
 

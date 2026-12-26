@@ -2,6 +2,8 @@
 
 [← GAME-ART-SKILLS](README.md) · [Tutorial del metro](README.md#metro) · [20 skills](README.md#skills) · [17 recomendaciones externas](README.md#market)
 
+[Colecciones de arte](COLECCIONES.md) · [Claude y ChatGPT](ASISTENTES.md) · [Plugins](PLUGINS.md) · [Servidores MCP](MCP.md)
+
 # Las 20 skills por dentro
 
 Cada ZIP individual contiene un archivo `SKILL.md` con su nombre, descripción, cinco instrucciones breves y el procedimiento detallado en español. Las skills son texto. El [ejercicio de Luau](metro-check.luau) es independiente.

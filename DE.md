@@ -1,10 +1,18 @@
-![GAME-ART-SKILLS · Blender / Roblox Studio · Claude / ChatGPT / Codex](portada.png)
+# GAME-ART-SKILLS
 
 <p align="center"><a href="README.md">Español</a> &nbsp; · &nbsp; <a href="EN.md">English</a> &nbsp; · &nbsp; <strong>Deutsch</strong> &nbsp; · &nbsp; <a href="FR.md">Français</a> &nbsp; · &nbsp; <a href="RU.md">Русский</a></p>
 
-[**Alle 20 herunterladen ↓**](https://github.com/kelvinbm2009-code/GAME-ART-SKILLS/raw/refs/heads/main/game-art-pack.zip) &nbsp; · &nbsp; [Einrichtung](#setup) &nbsp; · &nbsp; [U-Bahn-Tutorial](#metro) &nbsp; · &nbsp; [Katalog](#skills) &nbsp; · &nbsp; [Externe Empfehlungen](#market)
+<p align="center"><img src="portada.png" width="810" alt="Steinhof zwischen Tempeln mit blauen Dächern, einer Pagode und bewaldeten Bergen."><br><em>Bild erstellt von Claude Opus 5.6</em></p>
 
 **Vom Grundriss zur spielbaren Straße.** Baue in Blender und Roblox Studio eine Kreuzung bei Nacht. Wähle eine von 20 Skills für Claude, ChatGPT oder Codex und überprüfe das Ergebnis mit einem konkreten Test.
+
+[**20 eigene Skills ↓**](https://github.com/kelvinbm2009-code/GAME-ART-SKILLS/raw/refs/heads/main/game-art-pack.zip) &nbsp; · &nbsp; [Einrichtung](#setup) &nbsp; · &nbsp; [U-Bahn-Tutorial](#metro) &nbsp; · &nbsp; [Katalog](#skills) &nbsp; · &nbsp; [Externe Empfehlungen](#market)
+
+**Weitere Anleitungen auf Spanisch**
+
+[**95 Blender-Skills**](COLECCIONES.md#blender) · [**18 Roblox-Skills**](COLECCIONES.md#roblox) · [**29 Design-Skills**](COLECCIONES.md#astra)
+
+[Skills für Claude und ChatGPT](ASISTENTES.md) · [Plugins](PLUGINS.md) · [MCP-Anleitungen](MCP.md)
 
 <a name="setup"></a>
 
@@ -29,13 +37,19 @@ Beginne mit [mapa-rutas](mapa-rutas.zip?raw=true) und [acceso-metro](acceso-metr
 
 <p align="center"><a href="README.md#metro">Español</a> &nbsp; · &nbsp; <a href="EN.md#metro">English</a> &nbsp; · &nbsp; <strong>Deutsch</strong> &nbsp; · &nbsp; <a href="FR.md#metro">Français</a> &nbsp; · &nbsp; <a href="RU.md#metro">Русский</a></p>
 
-![Grundriss mit Wegen von 36 und 48 Studs zwischen A und B sowie ein Schnitt durch zwei Treppenläufe mit Zwischenpodest.](metro.png)
-
 **`mapa-rutas` + `acceso-metro` + `kit-arquitectura`**
 
 > Plane eine 48 × 48 Studs große Kreuzung für einen 5,5 Studs großen Avatar. A und B liegen 36 Studs auseinander. Vergleiche bei 16 Studs/s den direkten Weg mit einem Umweg von 6 Studs nach Norden und zurück. Bei B geht es 12 Studs zur U-Bahn hinab. Liefere Grundriss, Schnitt, Module, Drehpunkte und offene Tests. Antworte auf Deutsch.
 
-1. **Wege planen.** Bei konstanter Geschwindigkeit dauert der direkte Weg 2,25 s. Der Umweg misst 6 + 36 + 6 Studs und dauert 3 s. Der orange Kreis mit Radius 8 trifft beide parallelen Abschnitte. Probiere einen Abstand von 18 Studs. Der Umweg ist nun 72 Studs lang und dauert 4,5 s. Prüfe, ob sich das lohnt oder ob Deckung gegen diesen Angriff hilft. Prüfe auch die gemeinsamen Endpunkte.
+| Grundriss XZ · 16 Studs/s | Abschnitte in Studs | Zeit |
+| --- | --- | ---: |
+| Direkt von A → B | 36 | 2,25 s |
+| Umweg nach Norden | 6 + 36 + 6 = 48 | 3 s |
+| Weiter Umweg | 18 + 36 + 18 = 72 | 4,5 s |
+
+**Schnitt bei B.** Beginne auf Höhe 0 und steige 6 Studs ab. Überquere das 4 Studs lange Podest auf Höhe −6. Weitere 6 Studs führen hinunter zum Bahnsteig auf Höhe −12.
+
+1. **Wege planen.** Setze A auf (−18, 0) und B auf (18, 0). Der Umweg führt über (−18, −6) und (18, −6). Ein Angriff mit Radius 8 um (0, −3) trifft beide Wege. Bei 18 Studs Abstand kann er die parallelen Mittellinien nicht gleichzeitig treffen. Prüfe an den gemeinsamen Endpunkten die Breite des Avatars und die Deckung.
 2. **Einen Abschnitt in Blender bauen.** Verwende zwei Läufe mit je acht Steigungen von 0,75 Studs. Jeder Lauf hat sieben Auftritte von 1,5 Studs und endet auf dem Podest oder Boden. Die horizontale Länge beträgt 10,5 + 4 + 10,5 = 25. Wiederhole das abgeschrägte Profil mit Array. Verwende eine Kurve für den Handlauf und Solidify für das Vordach. Setze den Drehpunkt bei B an die Oberkante.
 3. **Importieren und testen.** Kalibriere den Maßstab mit einer 9 Studs hohen Tür. Importiere eine Kopie in Studio. Prüfe Kamera, Durchgang und Drehung auf dem Podest. Vergleiche die Neonbeleuchtung mit und ohne Bloom aus derselben Perspektive. Teste die Touchsteuerung und miss die Leistung auf einem echten Smartphone.
 

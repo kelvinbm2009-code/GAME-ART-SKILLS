@@ -1,10 +1,18 @@
-![GAME-ART-SKILLS · Blender / Roblox Studio · Claude / ChatGPT / Codex](portada.png)
+# GAME-ART-SKILLS
 
 <p align="center"><a href="README.md">Español</a> &nbsp; · &nbsp; <strong>English</strong> &nbsp; · &nbsp; <a href="DE.md">Deutsch</a> &nbsp; · &nbsp; <a href="FR.md">Français</a> &nbsp; · &nbsp; <a href="RU.md">Русский</a></p>
 
-[**Download all 20 ↓**](https://github.com/kelvinbm2009-code/GAME-ART-SKILLS/raw/refs/heads/main/game-art-pack.zip) &nbsp; · &nbsp; [Setup](#setup) &nbsp; · &nbsp; [Subway tutorial](#metro) &nbsp; · &nbsp; [Catalogue](#skills) &nbsp; · &nbsp; [External picks](#market)
+<p align="center"><img src="portada.png" width="810" alt="Stone courtyard among blue-roofed temples, a pagoda and forested mountains."><br><em>Image created by Claude Opus 5.6</em></p>
 
 **From floor plan to playable street.** Build a night crossing in Blender and Roblox Studio. Pick one of 20 skills for Claude, ChatGPT or Codex and check the result against a concrete test.
+
+[**20 original skills ↓**](https://github.com/kelvinbm2009-code/GAME-ART-SKILLS/raw/refs/heads/main/game-art-pack.zip) &nbsp; · &nbsp; [Setup](#setup) &nbsp; · &nbsp; [Subway tutorial](#metro) &nbsp; · &nbsp; [Catalogue](#skills) &nbsp; · &nbsp; [External picks](#market)
+
+**More guides in Spanish**
+
+[**95 Blender skills**](COLECCIONES.md#blender) · [**18 Roblox skills**](COLECCIONES.md#roblox) · [**29 visual design skills**](COLECCIONES.md#astra)
+
+[Claude and ChatGPT skills](ASISTENTES.md) · [Plugins](PLUGINS.md) · [MCP guides](MCP.md)
 
 <a name="setup"></a>
 
@@ -29,13 +37,19 @@ Start with [mapa-rutas](mapa-rutas.zip?raw=true) and [acceso-metro](acceso-metro
 
 <p align="center"><a href="README.md#metro">Español</a> &nbsp; · &nbsp; <strong>English</strong> &nbsp; · &nbsp; <a href="DE.md#metro">Deutsch</a> &nbsp; · &nbsp; <a href="FR.md#metro">Français</a> &nbsp; · &nbsp; <a href="RU.md#metro">Русский</a></p>
 
-![Plan with two paths of 36 and 48 studs from A to B and a section through two stair flights with a central landing.](metro.png)
-
 **`mapa-rutas` + `acceso-metro` + `kit-arquitectura`**
 
 > Design a 48 × 48 stud crossing for a 5.5-stud avatar. A and B are 36 studs apart. Compare the direct path to a detour 6 studs north and back at 16 studs/s. At B, descend 12 studs to the subway. Return a plan, section, modular kit, pivot points and pending tests. Answer in English.
 
-1. **Plot the routes.** At constant speed the direct path takes 2.25 s. The detour spans 6 + 36 + 6 and takes 3 s. The orange disk with radius 8 intersects both parallel sections. Try spacing them 18 studs apart. The detour now takes 4.5 s over 72 studs. Decide whether this is worth it or whether cover works under your attack rules. Check the shared endpoints too.
+| XZ plan · 16 studs/s | Segments in studs | Time |
+| --- | --- | ---: |
+| Direct A → B | 36 | 2.25 s |
+| Northern detour | 6 + 36 + 6 = 48 | 3 s |
+| Wide detour | 18 + 36 + 18 = 72 | 4.5 s |
+
+**Section at B.** Start at elevation 0, descend 6 studs, cross the 4-stud landing at −6, then descend another 6 studs to reach the platform at −12.
+
+1. **Plot the routes.** Place A at (−18, 0) and B at (18, 0). The detour passes through (−18, −6) and (18, −6). A radius-8 attack centered at (0, −3) reaches both paths. At 18 studs apart, the two parallel centerlines cannot both be hit. Test avatar width and cover at the shared endpoints.
 2. **Model one section in Blender.** Build two flights of eight 0.75-stud risers each. Each flight has seven 1.5-stud treads, ending on the landing or floor. The horizontal run is 10.5 + 4 + 10.5 = 25. Repeat a beveled profile with Array, use a curve for the rail and Solidify for the canopy. Place the pivot at B on the top edge.
 3. **Import and test.** Calibrate scale with a 9-stud door. Import a copy into Studio and check the camera under the ceiling, the opening’s collision and turning on the landing. Compare neon with bloom on and off from the same camera. Try touch controls and profile on a real phone.
 

@@ -2,6 +2,8 @@
 
 [← GAME-ART-SKILLS](README.md) · [Tutorial del metro](README.md#metro) · [20 skills](README.md#skills) · [17 recomendaciones externas](README.md#market)
 
+[Colecciones de arte](COLECCIONES.md) · [Claude y ChatGPT](ASISTENTES.md) · [Plugins](PLUGINS.md) · [Servidores MCP](MCP.md)
+
 # Qué instalar según tu proyecto
 
 Elige una herramienta que dé acceso al material que quieres modificar y una skill que explique cómo revisarlo. Si solo tienes una imagen, empieza con la crítica visual del chat y añade conexiones cuando necesites abrir la escena.

@@ -2,6 +2,8 @@
 
 [← GAME-ART-SKILLS](README.md) · [Tutorial del metro](README.md#metro) · [20 skills](README.md#skills) · [17 recomendaciones externas](README.md#market)
 
+[Colecciones de arte](COLECCIONES.md) · [Claude y ChatGPT](ASISTENTES.md) · [Plugins](PLUGINS.md) · [Servidores MCP](MCP.md)
+
 # 20 encargos para probar las skills
 
 Copia el mensaje de la especialidad que te interese. Sustituye las medidas por las de tu proyecto y adjunta una captura cuando sea posible.

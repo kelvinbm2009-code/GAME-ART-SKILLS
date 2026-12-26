@@ -2,11 +2,17 @@
 
 [← GAME-ART-SKILLS](README.md) · [Tutorial del metro](README.md#metro) · [20 skills](README.md#skills) · [17 recomendaciones externas](README.md#market)
 
+[Colecciones de arte](COLECCIONES.md) · [Claude y ChatGPT](ASISTENTES.md) · [Plugins](PLUGINS.md) · [Servidores MCP](MCP.md)
+
 # Tutorial · Del primer ZIP al impacto de cristal
 
 El objetivo es diseñar una habilidad que cargue durante **180 ms**, golpee en el instante correcto y muestre **4 segundos de recarga**. Puedes completar la primera parte en un chat. Para comprobar el resultado dentro del juego necesitarás Roblox Studio.
 
-![Fases de la habilidad de cristal con el estado del HUD debajo de cada fase](secuencia.png)
+**Qué deberías ver al pulsar Q**
+
+1. **Preparación · −180 ms.** Dos arcos rodean un cristal suspendido. El botón muestra «Preparando» y redondea la espera a 0,2 s.
+2. **Impacto · 0 ms.** El cristal estalla sobre el anillo del suelo. Si el servidor confirma el golpe, el botón cambia a «En recarga» con 4,0 s.
+3. **Disipación · +320 ms.** Se abre el anillo y caen los últimos fragmentos. Quedan 4,00 − 0,32 = 3,68 s. El HUD muestra 3,7 s.
 
 [Ver las 20 pruebas](EJEMPLOS.md) · [Manual de herramientas](HERRAMIENTAS.md)
 
