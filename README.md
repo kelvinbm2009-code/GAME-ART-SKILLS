@@ -4,7 +4,7 @@
   <a href="TUTORIAL.md"><strong>Tutorial paso a paso</strong></a> &nbsp; · &nbsp;
   <a href="HERRAMIENTAS.md"><strong>Plugins y MCP</strong></a> &nbsp; · &nbsp;
   <a href="SKILLS.md"><strong>Leer las skills</strong></a> &nbsp; · &nbsp;
-  <a href="https://github.com/kelvinbm2009-code/MortalGGG57/raw/refs/heads/main/game-art-pack.zip"><strong>Descargar las 8</strong></a>
+  <a href="https://github.com/kelvinbm2009-code/GAME-ART-SKILLS/raw/refs/heads/main/game-art-pack.zip"><strong>Descargar las 8</strong></a>
 </p>
 
 ¿Tu arma se ve bien en Blender pero aparece diminuta en Roblox? ¿El destello de un ataque tapa la barra de vida? Aquí tienes **ocho skills en español** para resolver problemas concretos de arte de videojuegos con Claude, ChatGPT y Codex.
@@ -44,6 +44,6 @@ Prueba este mensaje con `vfx-impacto` y `hud-combate`.
 
 ## Cómo contribuir
 
-[Abre una propuesta](https://github.com/kelvinbm2009-code/MortalGGG57/issues/new) indicando el enlace del proyecto, quién lo mantiene, con qué asistente lo probaste y qué problema resolvió. Si requiere pagos o acceso a archivos, inclúyelo en la propuesta.
+[Abre una propuesta](https://github.com/kelvinbm2009-code/GAME-ART-SKILLS/issues/new) indicando el enlace del proyecto, quién lo mantiene, con qué asistente lo probaste y qué problema resolvió. Si requiere pagos o acceso a archivos, inclúyelo en la propuesta.
 
 Guía comunitaria en español. Los productos enlazados pertenecen a sus respectivos autores. Las descargas de este repositorio contienen instrucciones originales y se pueden revisar sin instalar programas.
