@@ -6,7 +6,19 @@
 
 **От схемы до игровой улицы.** Создай ночной перекрёсток в Blender и Roblox Studio. Выбери один из 20 навыков для Claude, ChatGPT или Codex и проверь результат на конкретном примере.
 
-[**20 авторских навыков ↓**](https://github.com/kelvinbm2009-code/GAME-ART-SKILLS/raw/refs/heads/main/game-art-pack.zip) &nbsp; · &nbsp; [Установка](#setup) &nbsp; · &nbsp; [Урок про метро](#metro) &nbsp; · &nbsp; [Каталог](#skills) &nbsp; · &nbsp; [Внешние навыки](#market)
+<a name="descargas"></a>
+
+[![Всего загрузок](https://img.shields.io/github/downloads/kelvinbm2009-code/GAME-ART-SKILLS/total.svg?style=flat-square&logo=github&label=%D0%92%D1%81%D0%B5%D0%B3%D0%BE%20%D0%B7%D0%B0%D0%B3%D1%80%D1%83%D0%B7%D0%BE%D0%BA&color=036b6b)](https://github.com/kelvinbm2009-code/GAME-ART-SKILLS/releases) &nbsp; [Открыть релиз](https://github.com/kelvinbm2009-code/GAME-ART-SKILLS/releases/latest)
+
+| Набор | ZIP ↓ | Загрузки |
+| --- | --- | ---: |
+| 20 авторских навыков | [game-art-pack.zip](https://github.com/kelvinbm2009-code/GAME-ART-SKILLS/releases/latest/download/game-art-pack.zip) | ![Загрузки · game-art-pack.zip](https://img.shields.io/github/downloads/kelvinbm2009-code/GAME-ART-SKILLS/game-art-pack.zip.svg?displayAssetName=false&label=%E2%86%93&style=flat-square&color=036b6b) |
+| 95 навыков для Blender | [blender-skills.zip](https://github.com/kelvinbm2009-code/GAME-ART-SKILLS/releases/latest/download/blender-skills.zip) | ![Загрузки · blender-skills.zip](https://img.shields.io/github/downloads/kelvinbm2009-code/GAME-ART-SKILLS/blender-skills.zip.svg?displayAssetName=false&label=%E2%86%93&style=flat-square&color=036b6b) |
+| 18 навыков и 7 агентов для Roblox | [roblox-ai-skills.zip](https://github.com/kelvinbm2009-code/GAME-ART-SKILLS/releases/latest/download/roblox-ai-skills.zip) | ![Загрузки · roblox-ai-skills.zip](https://img.shields.io/github/downloads/kelvinbm2009-code/GAME-ART-SKILLS/roblox-ai-skills.zip.svg?displayAssetName=false&label=%E2%86%93&style=flat-square&color=036b6b) |
+
+Счётчики учитывают загрузки 23 ZIP-архивов из GitHub Releases начиная с версии 1.0.0. Один человек может скачать несколько файлов. Счётчики могут обновляться с задержкой.
+
+[Установка](#setup) &nbsp; · &nbsp; [Урок про метро](#metro) &nbsp; · &nbsp; [Каталог](#skills) &nbsp; · &nbsp; [Внешние навыки](#market)
 
 **Дополнительные руководства на испанском**
 
@@ -18,7 +30,7 @@
 
 ## Установка
 
-Начни с [mapa-rutas](mapa-rutas.zip?raw=true) и [acceso-metro](acceso-metro.zip?raw=true). В каждом отдельном архиве есть папка с файлом `SKILL.md`. Если скачал весь набор, распакуй его и выбери нужные папки в `game-art-skills/skills`. Имена папок одинаковы во всех пяти языковых версиях.
+Начни с [mapa-rutas](https://github.com/kelvinbm2009-code/GAME-ART-SKILLS/releases/latest/download/mapa-rutas.zip) и [acceso-metro](https://github.com/kelvinbm2009-code/GAME-ART-SKILLS/releases/latest/download/acceso-metro.zip). В каждом отдельном архиве есть папка с файлом `SKILL.md`. Если скачал весь набор, распакуй его и выбери нужные папки в `game-art-skills/skills`. Имена папок одинаковы во всех пяти языковых версиях.
 
 **Без установки** · Вставь в чат запрос из урока и нужную строку каталога. Если доступен только чат, попроси план или скрипт для проверки. Навык даёт инструкции. Для редактирования открытой сцены нужна интеграция, например [Roblox Studio](https://github.com/Roblox/roblox-studio-agent-plugin) или [MCP for Blender](https://github.com/ahujasid/mcp-for-blender).
 
@@ -67,43 +79,43 @@
 
 ### Карты и моделирование
 
-| ZIP ↓ | Задача и проверка |
-| --- | --- |
-| [mapa-rutas](mapa-rutas.zip?raw=true) | Спланируй PvP-арену. Сравни длину, время и укрытия на двух путях. Проверь, перекрывает ли одна атака оба выхода. |
-| [kit-arquitectura](kit-arquitectura.zip?raw=true) | Собери фасад в Blender из трёх секций по 8 студов. Поверни угол на 90° и проверь точки привязки и стыки. |
-| [acceso-metro](acceso-metro.zip?raw=true) | Построй лестницу в метро. Раздели перепад на равные подъёмы, отдельно учти площадку. Проверь камеру и столкновения под потолком. |
-| [relieve-natural](relieve-natural.zip?raw=true) | Озеленяй склон с фиксированным зерном. Фильтруй уклон и учитывай размер растений после масштабирования. Сверь позиции двух проходов. |
-| [mapa-materiales](mapa-materiales.zip?raw=true) | Настрой текстуры улицы. Выровняй число пикселей на студ, оставь поля между UV-островами и проверь шов при боковом свете. |
-| [luz-nocturna](luz-nocturna.zip?raw=true) | Освети ночной вход. Зафиксируй камеру и экспозицию, проверь силуэт в оттенках серого без свечения. |
-| [mapa-rendimiento](mapa-rendimiento.zip?raw=true) | Измерь время кадра в мс. Повтори маршрут на том же устройстве, меняя один слой. Сравни медиану и 95-й процентиль. |
-| [roblox-entornos](roblox-entornos.zip?raw=true) | Размести MeshPart на Terrain. Проверь масштаб, нормали и занятые объёмы. Повторный запуск не должен создавать копии. |
-| [blender-props](blender-props.zip?raw=true) | Смоделируй предмет. Сохрани модификаторы. Импортируй копию и сравни размеры, точку вращения и ориентацию. |
+| ZIP ↓ | Задача и проверка | Загрузки |
+| --- | --- | ---: |
+| [mapa-rutas](https://github.com/kelvinbm2009-code/GAME-ART-SKILLS/releases/latest/download/mapa-rutas.zip) | Спланируй PvP-арену. Сравни длину, время и укрытия на двух путях. Проверь, перекрывает ли одна атака оба выхода. | ![Загрузки · mapa-rutas.zip](https://img.shields.io/github/downloads/kelvinbm2009-code/GAME-ART-SKILLS/mapa-rutas.zip.svg?displayAssetName=false&label=%E2%86%93&style=flat-square&color=036b6b) |
+| [kit-arquitectura](https://github.com/kelvinbm2009-code/GAME-ART-SKILLS/releases/latest/download/kit-arquitectura.zip) | Собери фасад в Blender из трёх секций по 8 студов. Поверни угол на 90° и проверь точки привязки и стыки. | ![Загрузки · kit-arquitectura.zip](https://img.shields.io/github/downloads/kelvinbm2009-code/GAME-ART-SKILLS/kit-arquitectura.zip.svg?displayAssetName=false&label=%E2%86%93&style=flat-square&color=036b6b) |
+| [acceso-metro](https://github.com/kelvinbm2009-code/GAME-ART-SKILLS/releases/latest/download/acceso-metro.zip) | Построй лестницу в метро. Раздели перепад на равные подъёмы, отдельно учти площадку. Проверь камеру и столкновения под потолком. | ![Загрузки · acceso-metro.zip](https://img.shields.io/github/downloads/kelvinbm2009-code/GAME-ART-SKILLS/acceso-metro.zip.svg?displayAssetName=false&label=%E2%86%93&style=flat-square&color=036b6b) |
+| [relieve-natural](https://github.com/kelvinbm2009-code/GAME-ART-SKILLS/releases/latest/download/relieve-natural.zip) | Озеленяй склон с фиксированным зерном. Фильтруй уклон и учитывай размер растений после масштабирования. Сверь позиции двух проходов. | ![Загрузки · relieve-natural.zip](https://img.shields.io/github/downloads/kelvinbm2009-code/GAME-ART-SKILLS/relieve-natural.zip.svg?displayAssetName=false&label=%E2%86%93&style=flat-square&color=036b6b) |
+| [mapa-materiales](https://github.com/kelvinbm2009-code/GAME-ART-SKILLS/releases/latest/download/mapa-materiales.zip) | Настрой текстуры улицы. Выровняй число пикселей на студ, оставь поля между UV-островами и проверь шов при боковом свете. | ![Загрузки · mapa-materiales.zip](https://img.shields.io/github/downloads/kelvinbm2009-code/GAME-ART-SKILLS/mapa-materiales.zip.svg?displayAssetName=false&label=%E2%86%93&style=flat-square&color=036b6b) |
+| [luz-nocturna](https://github.com/kelvinbm2009-code/GAME-ART-SKILLS/releases/latest/download/luz-nocturna.zip) | Освети ночной вход. Зафиксируй камеру и экспозицию, проверь силуэт в оттенках серого без свечения. | ![Загрузки · luz-nocturna.zip](https://img.shields.io/github/downloads/kelvinbm2009-code/GAME-ART-SKILLS/luz-nocturna.zip.svg?displayAssetName=false&label=%E2%86%93&style=flat-square&color=036b6b) |
+| [mapa-rendimiento](https://github.com/kelvinbm2009-code/GAME-ART-SKILLS/releases/latest/download/mapa-rendimiento.zip) | Измерь время кадра в мс. Повтори маршрут на том же устройстве, меняя один слой. Сравни медиану и 95-й процентиль. | ![Загрузки · mapa-rendimiento.zip](https://img.shields.io/github/downloads/kelvinbm2009-code/GAME-ART-SKILLS/mapa-rendimiento.zip.svg?displayAssetName=false&label=%E2%86%93&style=flat-square&color=036b6b) |
+| [roblox-entornos](https://github.com/kelvinbm2009-code/GAME-ART-SKILLS/releases/latest/download/roblox-entornos.zip) | Размести MeshPart на Terrain. Проверь масштаб, нормали и занятые объёмы. Повторный запуск не должен создавать копии. | ![Загрузки · roblox-entornos.zip](https://img.shields.io/github/downloads/kelvinbm2009-code/GAME-ART-SKILLS/roblox-entornos.zip.svg?displayAssetName=false&label=%E2%86%93&style=flat-square&color=036b6b) |
+| [blender-props](https://github.com/kelvinbm2009-code/GAME-ART-SKILLS/releases/latest/download/blender-props.zip) | Смоделируй предмет. Сохрани модификаторы. Импортируй копию и сравни размеры, точку вращения и ориентацию. | ![Загрузки · blender-props.zip](https://img.shields.io/github/downloads/kelvinbm2009-code/GAME-ART-SKILLS/blender-props.zip.svg?displayAssetName=false&label=%E2%86%93&style=flat-square&color=036b6b) |
 
 ### VFX, анимация и GFX
 
-| ZIP ↓ | Задача и проверка |
-| --- | --- |
-| [vfx-impacto](vfx-impacto.zip?raw=true) | Синхронизируй удар. Прими контакт за 0 мс, раздели замах и затухание. Проверь видимость при двух атаках сразу. |
-| [vfx-ambiente](vfx-ambiente.zip?raw=true) | Настрой дождь. Плавно прекрати эмиссию под навесом, учти оставшиеся капли и пройди под навес в обе стороны. |
-| [flipbook-vfx](flipbook-vfx.zip?raw=true) | Подготовь спрайты дыма. Зафиксируй опору, поля и порядок кадров. Проверь стык цикла и соседние пиксели в игровом масштабе. |
-| [animacion-acciones](animacion-acciones.zip?raw=true) | Отладь уклонение. Проверь стопы в мировых координатах, однократное смещение корня и переход из бега. |
-| [gfx-portadas](gfx-portadas.zip?raw=true) | Собери обложку. Выбери главный объект и проверь силуэт и заголовок на маленькой чёрно-белой копии. |
+| ZIP ↓ | Задача и проверка | Загрузки |
+| --- | --- | ---: |
+| [vfx-impacto](https://github.com/kelvinbm2009-code/GAME-ART-SKILLS/releases/latest/download/vfx-impacto.zip) | Синхронизируй удар. Прими контакт за 0 мс, раздели замах и затухание. Проверь видимость при двух атаках сразу. | ![Загрузки · vfx-impacto.zip](https://img.shields.io/github/downloads/kelvinbm2009-code/GAME-ART-SKILLS/vfx-impacto.zip.svg?displayAssetName=false&label=%E2%86%93&style=flat-square&color=036b6b) |
+| [vfx-ambiente](https://github.com/kelvinbm2009-code/GAME-ART-SKILLS/releases/latest/download/vfx-ambiente.zip) | Настрой дождь. Плавно прекрати эмиссию под навесом, учти оставшиеся капли и пройди под навес в обе стороны. | ![Загрузки · vfx-ambiente.zip](https://img.shields.io/github/downloads/kelvinbm2009-code/GAME-ART-SKILLS/vfx-ambiente.zip.svg?displayAssetName=false&label=%E2%86%93&style=flat-square&color=036b6b) |
+| [flipbook-vfx](https://github.com/kelvinbm2009-code/GAME-ART-SKILLS/releases/latest/download/flipbook-vfx.zip) | Подготовь спрайты дыма. Зафиксируй опору, поля и порядок кадров. Проверь стык цикла и соседние пиксели в игровом масштабе. | ![Загрузки · flipbook-vfx.zip](https://img.shields.io/github/downloads/kelvinbm2009-code/GAME-ART-SKILLS/flipbook-vfx.zip.svg?displayAssetName=false&label=%E2%86%93&style=flat-square&color=036b6b) |
+| [animacion-acciones](https://github.com/kelvinbm2009-code/GAME-ART-SKILLS/releases/latest/download/animacion-acciones.zip) | Отладь уклонение. Проверь стопы в мировых координатах, однократное смещение корня и переход из бега. | ![Загрузки · animacion-acciones.zip](https://img.shields.io/github/downloads/kelvinbm2009-code/GAME-ART-SKILLS/animacion-acciones.zip.svg?displayAssetName=false&label=%E2%86%93&style=flat-square&color=036b6b) |
+| [gfx-portadas](https://github.com/kelvinbm2009-code/GAME-ART-SKILLS/releases/latest/download/gfx-portadas.zip) | Собери обложку. Выбери главный объект и проверь силуэт и заголовок на маленькой чёрно-белой копии. | ![Загрузки · gfx-portadas.zip](https://img.shields.io/github/downloads/kelvinbm2009-code/GAME-ART-SKILLS/gfx-portadas.zip.svg?displayAssetName=false&label=%E2%86%93&style=flat-square&color=036b6b) |
 
 ### UI, HUD и удобство игры
 
-| ZIP ↓ | Задача и проверка |
-| --- | --- |
-| [ui-inventario](ui-inventario.zip?raw=true) | Спроектируй инвентарь. Сравни два предмета и проверь возврат фокуса к выбранной ячейке после отмены на геймпаде и сенсорном экране. |
-| [hud-combate](hud-combate.zip?raw=true) | Размести здоровье и перезарядку. Оставь центр свободным и проверь сенсорные кнопки во время боя с эффектами. |
-| [hud-navegacion](hud-navegacion.zip?raw=true) | Проведи игрока между этажами. Сначала укажи доступную лестницу. Проверь разворот на 180°, отступы и прибытие. |
-| [qol-jugador](qol-jugador.zip?raw=true) | Упрости повторяющиеся действия. Сравни число нажатий. Проверь отмену, задержку сети, длинные надписи и возрождение. |
+| ZIP ↓ | Задача и проверка | Загрузки |
+| --- | --- | ---: |
+| [ui-inventario](https://github.com/kelvinbm2009-code/GAME-ART-SKILLS/releases/latest/download/ui-inventario.zip) | Спроектируй инвентарь. Сравни два предмета и проверь возврат фокуса к выбранной ячейке после отмены на геймпаде и сенсорном экране. | ![Загрузки · ui-inventario.zip](https://img.shields.io/github/downloads/kelvinbm2009-code/GAME-ART-SKILLS/ui-inventario.zip.svg?displayAssetName=false&label=%E2%86%93&style=flat-square&color=036b6b) |
+| [hud-combate](https://github.com/kelvinbm2009-code/GAME-ART-SKILLS/releases/latest/download/hud-combate.zip) | Размести здоровье и перезарядку. Оставь центр свободным и проверь сенсорные кнопки во время боя с эффектами. | ![Загрузки · hud-combate.zip](https://img.shields.io/github/downloads/kelvinbm2009-code/GAME-ART-SKILLS/hud-combate.zip.svg?displayAssetName=false&label=%E2%86%93&style=flat-square&color=036b6b) |
+| [hud-navegacion](https://github.com/kelvinbm2009-code/GAME-ART-SKILLS/releases/latest/download/hud-navegacion.zip) | Проведи игрока между этажами. Сначала укажи доступную лестницу. Проверь разворот на 180°, отступы и прибытие. | ![Загрузки · hud-navegacion.zip](https://img.shields.io/github/downloads/kelvinbm2009-code/GAME-ART-SKILLS/hud-navegacion.zip.svg?displayAssetName=false&label=%E2%86%93&style=flat-square&color=036b6b) |
+| [qol-jugador](https://github.com/kelvinbm2009-code/GAME-ART-SKILLS/releases/latest/download/qol-jugador.zip) | Упрости повторяющиеся действия. Сравни число нажатий. Проверь отмену, задержку сети, длинные надписи и возрождение. | ![Загрузки · qol-jugador.zip](https://img.shields.io/github/downloads/kelvinbm2009-code/GAME-ART-SKILLS/qol-jugador.zip.svg?displayAssetName=false&label=%E2%86%93&style=flat-square&color=036b6b) |
 
 ### Lua и Luau
 
-| ZIP ↓ | Задача и проверка |
-| --- | --- |
-| [luau-sistemas](luau-sistemas.zip?raw=true) | Проверь систему Roblox. Сохрани удалённые события. Проверь состояние и цену на сервере и повтори запрос покупки, чтобы исключить двойную выдачу. |
-| [lua-pruebas](lua-pruebas.zip?raw=true) | Отладь Lua или Luau. Определи среду, изолируй чистую функцию и проверь её до, в момент и после порога с тестовыми часами. |
+| ZIP ↓ | Задача и проверка | Загрузки |
+| --- | --- | ---: |
+| [luau-sistemas](https://github.com/kelvinbm2009-code/GAME-ART-SKILLS/releases/latest/download/luau-sistemas.zip) | Проверь систему Roblox. Сохрани удалённые события. Проверь состояние и цену на сервере и повтори запрос покупки, чтобы исключить двойную выдачу. | ![Загрузки · luau-sistemas.zip](https://img.shields.io/github/downloads/kelvinbm2009-code/GAME-ART-SKILLS/luau-sistemas.zip.svg?displayAssetName=false&label=%E2%86%93&style=flat-square&color=036b6b) |
+| [lua-pruebas](https://github.com/kelvinbm2009-code/GAME-ART-SKILLS/releases/latest/download/lua-pruebas.zip) | Отладь Lua или Luau. Определи среду, изолируй чистую функцию и проверь её до, в момент и после порога с тестовыми часами. | ![Загрузки · lua-pruebas.zip](https://img.shields.io/github/downloads/kelvinbm2009-code/GAME-ART-SKILLS/lua-pruebas.zip.svg?displayAssetName=false&label=%E2%86%93&style=flat-square&color=036b6b) |
 
 [Lua 5.4](https://www.lua.org/manual/5.4/) · [Luau](https://luau.org/types/) · [Roblox · Client / Server](https://create.roblox.com/docs/scripting/security/client-server-boundary)
 
@@ -141,4 +153,4 @@
 | [test-driven-development](https://github.com/obra/superpowers/blob/522986dabe61efd8bee711a6ffe30df679cf6195/skills/test-driven-development/SKILL.md) | obra | Тестировать правила Lua и Luau в своей среде. |
 | [gh-fix-ci](https://github.com/openai/skills/blob/49f948faa9258a0c61caceaf225e179651397431/skills/.curated/gh-fix-ci/SKILL.md) | OpenAI | Разобрать сбой GitHub Actions через GitHub CLI. |
 
-[↑ GAME-ART-SKILLS](RU.md) · [**Скачать все 20 ↓**](https://github.com/kelvinbm2009-code/GAME-ART-SKILLS/raw/refs/heads/main/game-art-pack.zip)
+[↑ GAME-ART-SKILLS](RU.md) · [**Скачать все 20 ↓**](https://github.com/kelvinbm2009-code/GAME-ART-SKILLS/releases/latest/download/game-art-pack.zip)

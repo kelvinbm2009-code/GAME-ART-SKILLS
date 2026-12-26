@@ -10,7 +10,7 @@ Copia el mensaje de la especialidad que te interese. Sustituye las medidas por l
 
 ## 01 · Modelado 3D
 
-[blender-props](blender-props.zip?raw=true) · Adjunta una referencia lateral o un boceto.
+[blender-props](https://github.com/kelvinbm2009-code/GAME-ART-SKILLS/releases/latest/download/blender-props.zip) · Adjunta una referencia lateral o un boceto.
 
 > Modela una linterna de 2,4 studs de altura para colgarla de una mochila. Separa el aro, la carcasa y el cristal. Deja el pivote en el punto de suspensión y conserva una copia con modificadores. Si puedes usar Blender, reimporta el GLB y dime cuánto mide. Si no, entrega el script y la prueba pendiente.
 
@@ -18,7 +18,7 @@ Copia el mensaje de la especialidad que te interese. Sustituye las medidas por l
 
 ## 02 · Entorno modular
 
-[roblox-entornos](roblox-entornos.zip?raw=true) · Añade las medidas del avatar y el alcance de la habilidad más amplia.
+[roblox-entornos](https://github.com/kelvinbm2009-code/GAME-ART-SKILLS/releases/latest/download/roblox-entornos.zip) · Añade las medidas del avatar y el alcance de la habilidad más amplia.
 
 > Diseña una plaza nocturna de 120 × 90 studs con dos salidas y un paso bajo un puente. Necesito que dos jugadores puedan cruzarse sin atascarse. Marca rutas, coberturas y pivotes. Indica dónde probarías la cámara de tercera persona y el salto.
 
@@ -26,7 +26,7 @@ Copia el mensaje de la especialidad que te interese. Sustituye las medidas por l
 
 ## 03 · VFX de impacto
 
-[vfx-impacto](vfx-impacto.zip?raw=true) · Indica en qué momento ocurre el daño.
+[vfx-impacto](https://github.com/kelvinbm2009-code/GAME-ART-SKILLS/releases/latest/download/vfx-impacto.zip) · Indica en qué momento ocurre el daño.
 
 > Crea una ruptura de hielo sobre una pendiente. La grieta debe seguir el suelo y el golpe debe verse incluso con el brillo reducido. Organiza el efecto por capas e indica qué se cancela si el jugador interrumpe la acción.
 
@@ -34,7 +34,7 @@ Copia el mensaje de la especialidad que te interese. Sustituye las medidas por l
 
 ## 04 · Flipbook
 
-[flipbook-vfx](flipbook-vfx.zip?raw=true) · Indica duración, tamaño máximo y si quieres un ciclo.
+[flipbook-vfx](https://github.com/kelvinbm2009-code/GAME-ART-SKILLS/releases/latest/download/flipbook-vfx.zip) · Indica duración, tamaño máximo y si quieres un ciclo.
 
 > Prepara 16 cuadros de humo para una textura de 1024 × 1024 y una ráfaga de medio segundo. Define dónde queda el origen, qué margen transparente dejar y qué cuadro conservar para móviles con poca memoria.
 
@@ -42,7 +42,7 @@ Copia el mensaje de la especialidad que te interese. Sustituye las medidas por l
 
 ## 05 · UI de inventario
 
-[ui-inventario](ui-inventario.zip?raw=true) · Comparte el objeto con el nombre más largo.
+[ui-inventario](https://github.com/kelvinbm2009-code/GAME-ART-SKILLS/releases/latest/download/ui-inventario.zip) · Comparte el objeto con el nombre más largo.
 
 > Diseña un inventario de 24 objetos que permita comparar dos armas. En móvil necesito volver a la lista sin perder la selección. En mando necesito moverme por la cuadrícula y cerrar la ficha. Incluye carga, vacío, error y mochila llena.
 
@@ -50,7 +50,7 @@ Copia el mensaje de la especialidad que te interese. Sustituye las medidas por l
 
 ## 06 · HUD
 
-[hud-combate](hud-combate.zip?raw=true) · Adjunta una captura real de combate con los controles táctiles.
+[hud-combate](https://github.com/kelvinbm2009-code/GAME-ART-SKILLS/releases/latest/download/hud-combate.zip) · Adjunta una captura real de combate con los controles táctiles.
 
 > Reorganiza vida, energía, objetivo y cuatro habilidades. Sitúa las acciones frecuentes al alcance del pulgar. Muestra lista, bloqueada, sin energía y recarga sin depender solo del color. Revisa una pantalla estrecha y otra panorámica.
 
@@ -58,7 +58,7 @@ Copia el mensaje de la especialidad que te interese. Sustituye las medidas por l
 
 ## 07 · Portadas e iconos
 
-[gfx-portadas](gfx-portadas.zip?raw=true) · Añade el tamaño de publicación y una captura del objeto principal.
+[gfx-portadas](https://github.com/kelvinbm2009-code/GAME-ART-SKILLS/releases/latest/download/gfx-portadas.zip) · Añade el tamaño de publicación y una captura del objeto principal.
 
 > Quiero una miniatura para un evento de tormenta. Haz una versión con la silueta del faro y otra con una vista cercana del cristal. Mantén la misma luz y compara las dos a 160 píxeles de ancho. Elige una según lo que se reconozca primero.
 
@@ -66,7 +66,7 @@ Copia el mensaje de la especialidad que te interese. Sustituye las medidas por l
 
 ## 08 · Animación
 
-[animacion-acciones](animacion-acciones.zip?raw=true) · Añade el rig, la duración y la cadencia.
+[animacion-acciones](https://github.com/kelvinbm2009-code/GAME-ART-SKILLS/releases/latest/download/animacion-acciones.zip) · Añade el rig, la duración y la cadencia.
 
 > Crea una esquiva lateral de 0,6 s a 30 fps. Cuenta desde el fotograma cero. Marca preparación, impulso, apoyo y recuperación. Indica quién mueve la raíz y dónde colocarías la estela. Incluye una prueba de transición desde carrera.
 
@@ -74,7 +74,7 @@ Copia el mensaje de la especialidad que te interese. Sustituye las medidas por l
 
 ## 09 · Trazado y combate
 
-[mapa-rutas](mapa-rutas.zip?raw=true)
+[mapa-rutas](https://github.com/kelvinbm2009-code/GAME-ART-SKILLS/releases/latest/download/mapa-rutas.zip)
 
 > En un cruce de 48 × 48 studs coloca A y B a 36 studs de distancia. Compara una ruta recta y un desvío de 6 studs hacia el norte a 16 studs/s. Evalúa un área de radio 8.
 
@@ -82,7 +82,7 @@ Copia el mensaje de la especialidad que te interese. Sustituye las medidas por l
 
 ## 10 · Kit modular en Blender
 
-[kit-arquitectura](kit-arquitectura.zip?raw=true)
+[kit-arquitectura](https://github.com/kelvinbm2009-code/GAME-ART-SKILLS/releases/latest/download/kit-arquitectura.zip)
 
 > Crea una fachada de 24 studs con módulos de 8. Deja una puerta de 9 studs de alto y resuelve una esquina de 90°.
 
@@ -90,7 +90,7 @@ Copia el mensaje de la especialidad que te interese. Sustituye las medidas por l
 
 ## 11 · Terreno y vegetación
 
-[relieve-natural](relieve-natural.zip?raw=true)
+[relieve-natural](https://github.com/kelvinbm2009-code/GAME-ART-SKILLS/releases/latest/download/relieve-natural.zip)
 
 > Planta un talud con semilla 37. Deja un paseo de 10 studs y descarta pendientes de más de 28 grados para el arbolado.
 
@@ -98,7 +98,7 @@ Copia el mensaje de la especialidad que te interese. Sustituye las medidas por l
 
 ## 12 · Escaleras y acceso al metro
 
-[acceso-metro](acceso-metro.zip?raw=true)
+[acceso-metro](https://github.com/kelvinbm2009-code/GAME-ART-SKILLS/releases/latest/download/acceso-metro.zip)
 
 > Baja 12 studs en dos tramos de 8 contrahuellas cada uno. Usa 7 huellas de 1,5 por tramo y un rellano de 4. Dibuja el corte desplegado.
 
@@ -106,7 +106,7 @@ Copia el mensaje de la especialidad que te interese. Sustituye las medidas por l
 
 ## 13 · UV y materiales urbanos
 
-[mapa-materiales](mapa-materiales.zip?raw=true)
+[mapa-materiales](https://github.com/kelvinbm2009-code/GAME-ART-SKILLS/releases/latest/download/mapa-materiales.zip)
 
 > Un muro ocupa 512 píxeles útiles en 8 studs. Calcula cuánto reservar para 12 studs y revisa una unión húmeda bajo neón.
 
@@ -114,7 +114,7 @@ Copia el mensaje de la especialidad que te interese. Sustituye las medidas por l
 
 ## 14 · Iluminación nocturna
 
-[luz-nocturna](luz-nocturna.zip?raw=true)
+[luz-nocturna](https://github.com/kelvinbm2009-code/GAME-ART-SKILLS/releases/latest/download/luz-nocturna.zip)
 
 > Guía al jugador hacia el metro con luz cálida sobre asfalto frío. Compara la misma cámara con brillo activo y desactivado.
 
@@ -122,7 +122,7 @@ Copia el mensaje de la especialidad que te interese. Sustituye las medidas por l
 
 ## 15 · Rendimiento de escenarios
 
-[mapa-rendimiento](mapa-rendimiento.zip?raw=true)
+[mapa-rendimiento](https://github.com/kelvinbm2009-code/GAME-ART-SKILLS/releases/latest/download/mapa-rendimiento.zip)
 
 > Una pasada da p95 de 24 ms y la siguiente 19 ms en el mismo cruce. Calcula el ahorro y contrástalo con la meta de 60 fps.
 
@@ -130,7 +130,7 @@ Copia el mensaje de la especialidad que te interese. Sustituye las medidas por l
 
 ## 16 · Sistemas de juego en Luau
 
-[luau-sistemas](luau-sistemas.zip?raw=true)
+[luau-sistemas](https://github.com/kelvinbm2009-code/GAME-ART-SKILLS/releases/latest/download/luau-sistemas.zip)
 
 > Revisa una compra en una tienda de metro. Dos pulsaciones llegan seguidas. Conserva el remoto actual y añade pruebas para una misma operación repetida.
 
@@ -138,7 +138,7 @@ Copia el mensaje de la especialidad que te interese. Sustituye las medidas por l
 
 ## 17 · Lua, Luau y pruebas
 
-[lua-pruebas](lua-pruebas.zip?raw=true)
+[lua-pruebas](https://github.com/kelvinbm2009-code/GAME-ART-SKILLS/releases/latest/download/lua-pruebas.zip)
 
 > Corrige una recarga de 4 s que falla al cumplirse el cuarto segundo. Usa reloj simulado y compara Lua y Luau.
 
@@ -146,7 +146,7 @@ Copia el mensaje de la especialidad que te interese. Sustituye las medidas por l
 
 ## 18 · Calidad de vida y accesibilidad
 
-[qol-jugador](qol-jugador.zip?raw=true)
+[qol-jugador](https://github.com/kelvinbm2009-code/GAME-ART-SKILLS/releases/latest/download/qol-jugador.zip)
 
 > Reduce de cinco a tres acciones el cambio de habilidad favorita sin perder el control de mando al cerrar.
 
@@ -154,7 +154,7 @@ Copia el mensaje de la especialidad que te interese. Sustituye las medidas por l
 
 ## 19 · HUD de rutas y objetivos
 
-[hud-navegacion](hud-navegacion.zip?raw=true)
+[hud-navegacion](https://github.com/kelvinbm2009-code/GAME-ART-SKILLS/releases/latest/download/hud-navegacion.zip)
 
 > La estación está debajo del avatar, pero la entrada queda detrás a la derecha. Diseña los cambios del indicador al girar y bajar.
 
@@ -162,7 +162,7 @@ Copia el mensaje de la especialidad que te interese. Sustituye las medidas por l
 
 ## 20 · Lluvia, vapor y ambiente
 
-[vfx-ambiente](vfx-ambiente.zip?raw=true)
+[vfx-ambiente](https://github.com/kelvinbm2009-code/GAME-ART-SKILLS/releases/latest/download/vfx-ambiente.zip)
 
 > Haz que la lluvia se apague al entrar al metro. Estima la población de un emisor continuo de 60 partículas/s con vida media de 0,5 s.
 

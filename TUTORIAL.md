@@ -18,9 +18,9 @@ El objetivo es diseñar una habilidad que cargue durante **180 ms**, golpee en e
 
 ## 1. Descarga las dos skills
 
-Descarga [vfx-impacto.zip](vfx-impacto.zip?raw=true) y [hud-combate.zip](hud-combate.zip?raw=true). Si GitHub abre la ficha de un ZIP, pulsa **Download raw file**. Puedes revisar [el contenido en texto](SKILLS.md) antes de instalarlas.
+Descarga [vfx-impacto.zip](https://github.com/kelvinbm2009-code/GAME-ART-SKILLS/releases/latest/download/vfx-impacto.zip) y [hud-combate.zip](https://github.com/kelvinbm2009-code/GAME-ART-SKILLS/releases/latest/download/hud-combate.zip). Puedes revisar [el contenido en texto](SKILLS.md) antes de instalarlas.
 
-Cada ZIP individual contiene una carpeta con un `SKILL.md`. Si has descargado [el paquete completo](game-art-pack.zip?raw=true), descomprímelo y busca la carpeta `skills`. Evita anidar dos veces la carpeta de la misma skill.
+Cada ZIP individual contiene una carpeta con un `SKILL.md`. Si has descargado [el paquete completo](https://github.com/kelvinbm2009-code/GAME-ART-SKILLS/releases/latest/download/game-art-pack.zip), descomprímelo y busca la carpeta `skills`. Evita anidar dos veces la carpeta de la misma skill.
 
 ## 2. Elige tu asistente
 

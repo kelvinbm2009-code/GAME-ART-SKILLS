@@ -6,7 +6,19 @@
 
 **Del plano a una calle jugable.** Empieza con el cruce nocturno o elige una colección para modelar, animar y probar una experiencia. Cada una de las 20 skills propias incluye un ejemplo y un criterio de prueba.
 
-[**20 skills propias ↓**](https://github.com/kelvinbm2009-code/GAME-ART-SKILLS/raw/refs/heads/main/game-art-pack.zip) &nbsp; · &nbsp; [Instalación](#setup) &nbsp; · &nbsp; [Tutorial del metro](#metro) &nbsp; · &nbsp; [Catálogo](#skills) &nbsp; · &nbsp; [Selección externa](#market)
+<a name="descargas"></a>
+
+[![Descargas totales](https://img.shields.io/github/downloads/kelvinbm2009-code/GAME-ART-SKILLS/total.svg?style=flat-square&logo=github&label=Descargas%20totales&color=036b6b)](https://github.com/kelvinbm2009-code/GAME-ART-SKILLS/releases) &nbsp; [Ver la release](https://github.com/kelvinbm2009-code/GAME-ART-SKILLS/releases/latest)
+
+| Paquete | ZIP ↓ | Descargas |
+| --- | --- | ---: |
+| 20 skills propias | [game-art-pack.zip](https://github.com/kelvinbm2009-code/GAME-ART-SKILLS/releases/latest/download/game-art-pack.zip) | ![Descargas · game-art-pack.zip](https://img.shields.io/github/downloads/kelvinbm2009-code/GAME-ART-SKILLS/game-art-pack.zip.svg?displayAssetName=false&label=%E2%86%93&style=flat-square&color=036b6b) |
+| 95 skills de Blender | [blender-skills.zip](https://github.com/kelvinbm2009-code/GAME-ART-SKILLS/releases/latest/download/blender-skills.zip) | ![Descargas · blender-skills.zip](https://img.shields.io/github/downloads/kelvinbm2009-code/GAME-ART-SKILLS/blender-skills.zip.svg?displayAssetName=false&label=%E2%86%93&style=flat-square&color=036b6b) |
+| 18 skills de Roblox y 7 agentes | [roblox-ai-skills.zip](https://github.com/kelvinbm2009-code/GAME-ART-SKILLS/releases/latest/download/roblox-ai-skills.zip) | ![Descargas · roblox-ai-skills.zip](https://img.shields.io/github/downloads/kelvinbm2009-code/GAME-ART-SKILLS/roblox-ai-skills.zip.svg?displayAssetName=false&label=%E2%86%93&style=flat-square&color=036b6b) |
+
+Los contadores suman las descargas de los 23 ZIP publicados en GitHub Releases desde la versión 1.0.0. Una persona puede descargar varios archivos. Las cifras pueden tardar en actualizarse.
+
+[Instalación](#setup) &nbsp; · &nbsp; [Tutorial del metro](#metro) &nbsp; · &nbsp; [Catálogo](#skills) &nbsp; · &nbsp; [Selección externa](#market)
 
 [**95 de Blender**](COLECCIONES.md#blender) · [**18 de Roblox**](COLECCIONES.md#roblox) · [**29 de diseño visual**](COLECCIONES.md#astra)
 
@@ -18,7 +30,7 @@
 
 ## Instalación
 
-Empieza con [mapa-rutas](mapa-rutas.zip?raw=true) y [acceso-metro](acceso-metro.zip?raw=true). Los ZIP individuales contienen una carpeta con un archivo `SKILL.md`. El paquete completo se descomprime primero. Entra en `game-art-skills/skills` y elige las carpetas que necesites. Los nombres de las carpetas son iguales en los cinco idiomas.
+Empieza con [mapa-rutas](https://github.com/kelvinbm2009-code/GAME-ART-SKILLS/releases/latest/download/mapa-rutas.zip) y [acceso-metro](https://github.com/kelvinbm2009-code/GAME-ART-SKILLS/releases/latest/download/acceso-metro.zip). Los ZIP individuales contienen una carpeta con un archivo `SKILL.md`. El paquete completo se descomprime primero. Entra en `game-art-skills/skills` y elige las carpetas que necesites. Los nombres de las carpetas son iguales en los cinco idiomas.
 
 **Sin instalar** · Copia la petición del tutorial junto con la fila de la skill que te interese. Si el asistente solo tiene acceso al chat, pide el plano o un script revisable. Una skill proporciona instrucciones. Modificar una escena abierta requiere una conexión como [Roblox Studio](https://github.com/Roblox/roblox-studio-agent-plugin) o [MCP for Blender](https://github.com/ahujasid/mcp-for-blender).
 
@@ -67,43 +79,43 @@ Cada enlace descarga una skill. Dentro hay una guía breve en cinco idiomas y un
 
 ### Modelado y mapas
 
-| ZIP ↓ | Qué pedir y cómo comprobarlo |
-| --- | --- |
-| [mapa-rutas](mapa-rutas.zip?raw=true) | Trazar una arena PvP. Compara dos accesos por longitud, tiempo y exposición. Comprueba si una sola habilidad bloquea ambos. |
-| [kit-arquitectura](kit-arquitectura.zip?raw=true) | Modelar fachadas en Blender. Repite tres módulos de 8 studs y gira una esquina 90°. Revisa pivotes y juntas. |
-| [acceso-metro](acceso-metro.zip?raw=true) | Modelar la escalera. Divide el desnivel en contrahuellas y revisa cámara y colisión bajo el techo. |
-| [relieve-natural](relieve-natural.zip?raw=true) | Plantar una ladera. Fija la semilla, filtra la pendiente y protege el camino con el tamaño real de cada huella. |
-| [mapa-materiales](mapa-materiales.zip?raw=true) | Unir pavimento y fachada. Iguala la densidad UV y observa la costura bajo luz rasante. |
-| [luz-nocturna](luz-nocturna.zip?raw=true) | Iluminar el acceso. Compara la silueta desde la misma cámara en gris y sin brillo. |
-| [mapa-rendimiento](mapa-rendimiento.zip?raw=true) | Medir tirones. Repite el recorrido y compara la mediana y el p95 al cambiar una sola capa. |
-| [roblox-entornos](roblox-entornos.zip?raw=true) | Montar MeshParts sobre Terrain. Verifica escala, pendiente, colisiones y regeneración sin duplicados. |
-| [blender-props](blender-props.zip?raw=true) | Modelar un objeto. Conserva los modificadores y mide la pieza reimportada y su pivote. |
+| ZIP ↓ | Qué pedir y cómo comprobarlo | Descargas |
+| --- | --- | ---: |
+| [mapa-rutas](https://github.com/kelvinbm2009-code/GAME-ART-SKILLS/releases/latest/download/mapa-rutas.zip) | Trazar una arena PvP. Compara dos accesos por longitud, tiempo y exposición. Comprueba si una sola habilidad bloquea ambos. | ![Descargas · mapa-rutas.zip](https://img.shields.io/github/downloads/kelvinbm2009-code/GAME-ART-SKILLS/mapa-rutas.zip.svg?displayAssetName=false&label=%E2%86%93&style=flat-square&color=036b6b) |
+| [kit-arquitectura](https://github.com/kelvinbm2009-code/GAME-ART-SKILLS/releases/latest/download/kit-arquitectura.zip) | Modelar fachadas en Blender. Repite tres módulos de 8 studs y gira una esquina 90°. Revisa pivotes y juntas. | ![Descargas · kit-arquitectura.zip](https://img.shields.io/github/downloads/kelvinbm2009-code/GAME-ART-SKILLS/kit-arquitectura.zip.svg?displayAssetName=false&label=%E2%86%93&style=flat-square&color=036b6b) |
+| [acceso-metro](https://github.com/kelvinbm2009-code/GAME-ART-SKILLS/releases/latest/download/acceso-metro.zip) | Modelar la escalera. Divide el desnivel en contrahuellas y revisa cámara y colisión bajo el techo. | ![Descargas · acceso-metro.zip](https://img.shields.io/github/downloads/kelvinbm2009-code/GAME-ART-SKILLS/acceso-metro.zip.svg?displayAssetName=false&label=%E2%86%93&style=flat-square&color=036b6b) |
+| [relieve-natural](https://github.com/kelvinbm2009-code/GAME-ART-SKILLS/releases/latest/download/relieve-natural.zip) | Plantar una ladera. Fija la semilla, filtra la pendiente y protege el camino con el tamaño real de cada huella. | ![Descargas · relieve-natural.zip](https://img.shields.io/github/downloads/kelvinbm2009-code/GAME-ART-SKILLS/relieve-natural.zip.svg?displayAssetName=false&label=%E2%86%93&style=flat-square&color=036b6b) |
+| [mapa-materiales](https://github.com/kelvinbm2009-code/GAME-ART-SKILLS/releases/latest/download/mapa-materiales.zip) | Unir pavimento y fachada. Iguala la densidad UV y observa la costura bajo luz rasante. | ![Descargas · mapa-materiales.zip](https://img.shields.io/github/downloads/kelvinbm2009-code/GAME-ART-SKILLS/mapa-materiales.zip.svg?displayAssetName=false&label=%E2%86%93&style=flat-square&color=036b6b) |
+| [luz-nocturna](https://github.com/kelvinbm2009-code/GAME-ART-SKILLS/releases/latest/download/luz-nocturna.zip) | Iluminar el acceso. Compara la silueta desde la misma cámara en gris y sin brillo. | ![Descargas · luz-nocturna.zip](https://img.shields.io/github/downloads/kelvinbm2009-code/GAME-ART-SKILLS/luz-nocturna.zip.svg?displayAssetName=false&label=%E2%86%93&style=flat-square&color=036b6b) |
+| [mapa-rendimiento](https://github.com/kelvinbm2009-code/GAME-ART-SKILLS/releases/latest/download/mapa-rendimiento.zip) | Medir tirones. Repite el recorrido y compara la mediana y el p95 al cambiar una sola capa. | ![Descargas · mapa-rendimiento.zip](https://img.shields.io/github/downloads/kelvinbm2009-code/GAME-ART-SKILLS/mapa-rendimiento.zip.svg?displayAssetName=false&label=%E2%86%93&style=flat-square&color=036b6b) |
+| [roblox-entornos](https://github.com/kelvinbm2009-code/GAME-ART-SKILLS/releases/latest/download/roblox-entornos.zip) | Montar MeshParts sobre Terrain. Verifica escala, pendiente, colisiones y regeneración sin duplicados. | ![Descargas · roblox-entornos.zip](https://img.shields.io/github/downloads/kelvinbm2009-code/GAME-ART-SKILLS/roblox-entornos.zip.svg?displayAssetName=false&label=%E2%86%93&style=flat-square&color=036b6b) |
+| [blender-props](https://github.com/kelvinbm2009-code/GAME-ART-SKILLS/releases/latest/download/blender-props.zip) | Modelar un objeto. Conserva los modificadores y mide la pieza reimportada y su pivote. | ![Descargas · blender-props.zip](https://img.shields.io/github/downloads/kelvinbm2009-code/GAME-ART-SKILLS/blender-props.zip.svg?displayAssetName=false&label=%E2%86%93&style=flat-square&color=036b6b) |
 
 ### VFX, animación y GFX
 
-| ZIP ↓ | Qué pedir y cómo comprobarlo |
-| --- | --- |
-| [vfx-impacto](vfx-impacto.zip?raw=true) | Sincronizar un impacto. Fija el contacto en 0 ms y comprueba la silueta con dos ataques simultáneos. |
-| [vfx-ambiente](vfx-ambiente.zip?raw=true) | Crear lluvia bajo marquesinas. Limita la emisión en interiores y comprueba el cruce al entrar y salir. |
-| [flipbook-vfx](flipbook-vfx.zip?raw=true) | Animar humo en una hoja de sprites. Fija el registro, el margen y el orden. Revisa el bucle a tamaño real. |
-| [animacion-acciones](animacion-acciones.zip?raw=true) | Pulir una esquiva. Revisa los apoyos en el mundo y evita aplicar dos veces el movimiento de raíz. |
-| [gfx-portadas](gfx-portadas.zip?raw=true) | Diseñar una miniatura. Define el foco y reduce la imagen para probar contorno y título. |
+| ZIP ↓ | Qué pedir y cómo comprobarlo | Descargas |
+| --- | --- | ---: |
+| [vfx-impacto](https://github.com/kelvinbm2009-code/GAME-ART-SKILLS/releases/latest/download/vfx-impacto.zip) | Sincronizar un impacto. Fija el contacto en 0 ms y comprueba la silueta con dos ataques simultáneos. | ![Descargas · vfx-impacto.zip](https://img.shields.io/github/downloads/kelvinbm2009-code/GAME-ART-SKILLS/vfx-impacto.zip.svg?displayAssetName=false&label=%E2%86%93&style=flat-square&color=036b6b) |
+| [vfx-ambiente](https://github.com/kelvinbm2009-code/GAME-ART-SKILLS/releases/latest/download/vfx-ambiente.zip) | Crear lluvia bajo marquesinas. Limita la emisión en interiores y comprueba el cruce al entrar y salir. | ![Descargas · vfx-ambiente.zip](https://img.shields.io/github/downloads/kelvinbm2009-code/GAME-ART-SKILLS/vfx-ambiente.zip.svg?displayAssetName=false&label=%E2%86%93&style=flat-square&color=036b6b) |
+| [flipbook-vfx](https://github.com/kelvinbm2009-code/GAME-ART-SKILLS/releases/latest/download/flipbook-vfx.zip) | Animar humo en una hoja de sprites. Fija el registro, el margen y el orden. Revisa el bucle a tamaño real. | ![Descargas · flipbook-vfx.zip](https://img.shields.io/github/downloads/kelvinbm2009-code/GAME-ART-SKILLS/flipbook-vfx.zip.svg?displayAssetName=false&label=%E2%86%93&style=flat-square&color=036b6b) |
+| [animacion-acciones](https://github.com/kelvinbm2009-code/GAME-ART-SKILLS/releases/latest/download/animacion-acciones.zip) | Pulir una esquiva. Revisa los apoyos en el mundo y evita aplicar dos veces el movimiento de raíz. | ![Descargas · animacion-acciones.zip](https://img.shields.io/github/downloads/kelvinbm2009-code/GAME-ART-SKILLS/animacion-acciones.zip.svg?displayAssetName=false&label=%E2%86%93&style=flat-square&color=036b6b) |
+| [gfx-portadas](https://github.com/kelvinbm2009-code/GAME-ART-SKILLS/releases/latest/download/gfx-portadas.zip) | Diseñar una miniatura. Define el foco y reduce la imagen para probar contorno y título. | ![Descargas · gfx-portadas.zip](https://img.shields.io/github/downloads/kelvinbm2009-code/GAME-ART-SKILLS/gfx-portadas.zip.svg?displayAssetName=false&label=%E2%86%93&style=flat-square&color=036b6b) |
 
 ### UI, HUD y calidad de vida
 
-| ZIP ↓ | Qué pedir y cómo comprobarlo |
-| --- | --- |
-| [ui-inventario](ui-inventario.zip?raw=true) | Diseñar un inventario. Compara objetos y devuelve el foco tras cancelar con mando o toque. |
-| [hud-combate](hud-combate.zip?raw=true) | Organizar salud y recargas. Prueba los botones táctiles con rivales y VFX en pantalla. |
-| [hud-navegacion](hud-navegacion.zip?raw=true) | Guiar entre plantas. Señala primero la escalera y comprueba el indicador al girar 180°. |
-| [qol-jugador](qol-jugador.zip?raw=true) | Reducir pasos repetitivos. Mide acciones antes y después y prueba cancelación, latencia y reaparición. |
+| ZIP ↓ | Qué pedir y cómo comprobarlo | Descargas |
+| --- | --- | ---: |
+| [ui-inventario](https://github.com/kelvinbm2009-code/GAME-ART-SKILLS/releases/latest/download/ui-inventario.zip) | Diseñar un inventario. Compara objetos y devuelve el foco tras cancelar con mando o toque. | ![Descargas · ui-inventario.zip](https://img.shields.io/github/downloads/kelvinbm2009-code/GAME-ART-SKILLS/ui-inventario.zip.svg?displayAssetName=false&label=%E2%86%93&style=flat-square&color=036b6b) |
+| [hud-combate](https://github.com/kelvinbm2009-code/GAME-ART-SKILLS/releases/latest/download/hud-combate.zip) | Organizar salud y recargas. Prueba los botones táctiles con rivales y VFX en pantalla. | ![Descargas · hud-combate.zip](https://img.shields.io/github/downloads/kelvinbm2009-code/GAME-ART-SKILLS/hud-combate.zip.svg?displayAssetName=false&label=%E2%86%93&style=flat-square&color=036b6b) |
+| [hud-navegacion](https://github.com/kelvinbm2009-code/GAME-ART-SKILLS/releases/latest/download/hud-navegacion.zip) | Guiar entre plantas. Señala primero la escalera y comprueba el indicador al girar 180°. | ![Descargas · hud-navegacion.zip](https://img.shields.io/github/downloads/kelvinbm2009-code/GAME-ART-SKILLS/hud-navegacion.zip.svg?displayAssetName=false&label=%E2%86%93&style=flat-square&color=036b6b) |
+| [qol-jugador](https://github.com/kelvinbm2009-code/GAME-ART-SKILLS/releases/latest/download/qol-jugador.zip) | Reducir pasos repetitivos. Mide acciones antes y después y prueba cancelación, latencia y reaparición. | ![Descargas · qol-jugador.zip](https://img.shields.io/github/downloads/kelvinbm2009-code/GAME-ART-SKILLS/qol-jugador.zip.svg?displayAssetName=false&label=%E2%86%93&style=flat-square&color=036b6b) |
 
 ### Lua y Luau
 
-| ZIP ↓ | Qué pedir y cómo comprobarlo |
-| --- | --- |
-| [luau-sistemas](luau-sistemas.zip?raw=true) | Revisar sistemas de Roblox. Mantén los remotos. Valida en servidor y prueba una compra duplicada. |
-| [lua-pruebas](lua-pruebas.zip?raw=true) | Depurar Lua y Luau. Aísla una función y prueba los dos lados de un límite con reloj simulado. |
+| ZIP ↓ | Qué pedir y cómo comprobarlo | Descargas |
+| --- | --- | ---: |
+| [luau-sistemas](https://github.com/kelvinbm2009-code/GAME-ART-SKILLS/releases/latest/download/luau-sistemas.zip) | Revisar sistemas de Roblox. Mantén los remotos. Valida en servidor y prueba una compra duplicada. | ![Descargas · luau-sistemas.zip](https://img.shields.io/github/downloads/kelvinbm2009-code/GAME-ART-SKILLS/luau-sistemas.zip.svg?displayAssetName=false&label=%E2%86%93&style=flat-square&color=036b6b) |
+| [lua-pruebas](https://github.com/kelvinbm2009-code/GAME-ART-SKILLS/releases/latest/download/lua-pruebas.zip) | Depurar Lua y Luau. Aísla una función y prueba los dos lados de un límite con reloj simulado. | ![Descargas · lua-pruebas.zip](https://img.shields.io/github/downloads/kelvinbm2009-code/GAME-ART-SKILLS/lua-pruebas.zip.svg?displayAssetName=false&label=%E2%86%93&style=flat-square&color=036b6b) |
 
 [Lua 5.4](https://www.lua.org/manual/5.4/) · [Luau](https://luau.org/types/) · [Roblox · Client / Server](https://create.roblox.com/docs/scripting/security/client-server-boundary)
 
@@ -145,4 +157,4 @@ Para probar una externa, abre su enlace, sube a la carpeta de la skill y consult
 
 [Abre una propuesta](https://github.com/kelvinbm2009-code/GAME-ART-SKILLS/issues/new) con el enlace a la herramienta, su autor, el cliente que probaste y un ejemplo. Explica qué permisos y pagos necesita.
 
-[↑ GAME-ART-SKILLS](README.md) · [**Descargar las 20 ↓**](https://github.com/kelvinbm2009-code/GAME-ART-SKILLS/raw/refs/heads/main/game-art-pack.zip)
+[↑ GAME-ART-SKILLS](README.md) · [**Descargar las 20 ↓**](https://github.com/kelvinbm2009-code/GAME-ART-SKILLS/releases/latest/download/game-art-pack.zip)

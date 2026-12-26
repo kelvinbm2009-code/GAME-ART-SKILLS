@@ -12,7 +12,7 @@ Cada ZIP individual contiene un archivo `SKILL.md` con su nombre, descripción, 
 
 ## Trazado y combate
 
-[Descargar mapa-rutas.zip](mapa-rutas.zip?raw=true) · `mapa-rutas`
+[Descargar mapa-rutas.zip](https://github.com/kelvinbm2009-code/GAME-ART-SKILLS/releases/latest/download/mapa-rutas.zip) · `mapa-rutas`
 
 Diseñar recorridos, coberturas y líneas de visión para un mapa PvP de Roblox con varios accesos y desniveles. Úsala antes de colocar detalle.
 
@@ -32,7 +32,7 @@ Devuelve planta acotada, tabla de distancia, tiempo y exposición por sentido, y
 
 ## Kit modular en Blender
 
-[Descargar kit-arquitectura.zip](kit-arquitectura.zip?raw=true) · `kit-arquitectura`
+[Descargar kit-arquitectura.zip](https://github.com/kelvinbm2009-code/GAME-ART-SKILLS/releases/latest/download/kit-arquitectura.zip) · `kit-arquitectura`
 
 Modelar fachadas, cornisas, tiendas y esquinas modulares en Blender para encajar y exportar a Roblox como mallas.
 
@@ -52,7 +52,7 @@ Entrega una tabla de piezas con medidas, pivote, orientación y número de usos.
 
 ## Escaleras y acceso al metro
 
-[Descargar acceso-metro.zip](acceso-metro.zip?raw=true) · `acceso-metro`
+[Descargar acceso-metro.zip](https://github.com/kelvinbm2009-code/GAME-ART-SKILLS/releases/latest/download/acceso-metro.zip) · `acceso-metro`
 
 Resolver cambios de nivel en Blender y Roblox con escaleras, barandillas, descansillos, huecos, cámara y colisión transitables.
 
@@ -72,7 +72,7 @@ Entrega un corte con cotas y una lista de pruebas para bajar, subir, cambiar de 
 
 ## Terreno y vegetación
 
-[Descargar relieve-natural.zip](relieve-natural.zip?raw=true) · `relieve-natural`
+[Descargar relieve-natural.zip](https://github.com/kelvinbm2009-code/GAME-ART-SKILLS/releases/latest/download/relieve-natural.zip) · `relieve-natural`
 
 Esculpir laderas y taludes con distribución de mallas por pendiente, exclusión y semilla reproducible en Roblox o Blender.
 
@@ -92,7 +92,7 @@ Devuelve semilla, densidad, máscara y conteos de aceptados y descartados. Repit
 
 ## UV y materiales urbanos
 
-[Descargar mapa-materiales.zip](mapa-materiales.zip?raw=true) · `mapa-materiales`
+[Descargar mapa-materiales.zip](https://github.com/kelvinbm2009-code/GAME-ART-SKILLS/releases/latest/download/mapa-materiales.zip) · `mapa-materiales`
 
 Preparar un atlas, una banda de molduras y materiales PBR repetibles para calles y fachadas de Blender destinadas a Roblox.
 
@@ -112,7 +112,7 @@ Entrega distribución del atlas, densidades previstas y prueba bajo luz neutra y
 
 ## Iluminación nocturna
 
-[Descargar luz-nocturna.zip](luz-nocturna.zip?raw=true) · `luz-nocturna`
+[Descargar luz-nocturna.zip](https://github.com/kelvinbm2009-code/GAME-ART-SKILLS/releases/latest/download/luz-nocturna.zip) · `luz-nocturna`
 
 Iluminar mapas de noche en Blender o Roblox Studio manteniendo visibles rutas, señales y siluetas durante combate.
 
@@ -132,7 +132,7 @@ Entrega tres tomas comparables con parámetros, un plan de reversión y el prime
 
 ## Rendimiento de escenarios
 
-[Descargar mapa-rendimiento.zip](mapa-rendimiento.zip?raw=true) · `mapa-rendimiento`
+[Descargar mapa-rendimiento.zip](https://github.com/kelvinbm2009-code/GAME-ART-SKILLS/releases/latest/download/mapa-rendimiento.zip) · `mapa-rendimiento`
 
 Diagnosticar tirones, carga de mallas, colisiones y coste visual de un mapa grande de Roblox en dispositivos modestos.
 
@@ -152,7 +152,7 @@ Entrega tabla antes y después, coste visual de cada cambio y cómo revertirlo. 
 
 ## Mapas y entornos
 
-[Descargar roblox-entornos.zip](roblox-entornos.zip?raw=true) · `roblox-entornos`
+[Descargar roblox-entornos.zip](https://github.com/kelvinbm2009-code/GAME-ART-SKILLS/releases/latest/download/roblox-entornos.zip) · `roblox-entornos`
 
 Diseñar o revisar zonas jugables de Roblox Studio ensambladas con MeshParts y Terrain. Úsala para circulación, cobertura, colocación modular y rendimiento de escenarios.
 
@@ -174,7 +174,7 @@ Devuelve una planta con medidas, un inventario de piezas y una prueba desde la c
 
 ## Modelado 3D
 
-[Descargar blender-props.zip](blender-props.zip?raw=true) · `blender-props`
+[Descargar blender-props.zip](https://github.com/kelvinbm2009-code/GAME-ART-SKILLS/releases/latest/download/blender-props.zip) · `blender-props`
 
 Modelar o corregir una pieza de juego en Blender, con proporciones, uniones, pivote y exportación comprobables. Úsala cuando se pida un objeto o kit de piezas, no para distribuir un escenario completo.
 
@@ -195,7 +195,7 @@ Entrega el modelo o el procedimiento reproducible, una vista en contexto y el re
 
 ## VFX de combate
 
-[Descargar vfx-impacto.zip](vfx-impacto.zip?raw=true) · `vfx-impacto`
+[Descargar vfx-impacto.zip](https://github.com/kelvinbm2009-code/GAME-ART-SKILLS/releases/latest/download/vfx-impacto.zip) · `vfx-impacto`
 
 Diseñar efectos de combate con anticipación, impacto y disipación en Roblox u otro motor. Úsala para golpes, explosiones, estelas y ataques de área con una variante ligera.
 
@@ -222,7 +222,7 @@ Entrega una tabla de tiempos y el plan de limpieza. Prueba el efecto en fondo cl
 
 ## Lluvia, vapor y ambiente
 
-[Descargar vfx-ambiente.zip](vfx-ambiente.zip?raw=true) · `vfx-ambiente`
+[Descargar vfx-ambiente.zip](https://github.com/kelvinbm2009-code/GAME-ART-SKILLS/releases/latest/download/vfx-ambiente.zip) · `vfx-ambiente`
 
 Crear VFX ambientales de lluvia, vapor o polvo en escenarios de Roblox con zonas cubiertas, transiciones y un modo de bajo coste.
 
@@ -242,7 +242,7 @@ Entrega tabla por capa, desencadenante, transición y limpieza. Prueba cruce de 
 
 ## Sprites y flipbooks
 
-[Descargar flipbook-vfx.zip](flipbook-vfx.zip?raw=true) · `flipbook-vfx`
+[Descargar flipbook-vfx.zip](https://github.com/kelvinbm2009-code/GAME-ART-SKILLS/releases/latest/download/flipbook-vfx.zip) · `flipbook-vfx`
 
 Preparar o diagnosticar una hoja de sprites animada para partículas, humo, impactos o energía. Úsala cuando se necesiten fotogramas, transparencia, continuidad o una cuadrícula de texturas.
 
@@ -264,7 +264,7 @@ Entrega la hoja o su especificación, una tabla de fotogramas con el intervalo d
 
 ## Animación de personajes
 
-[Descargar animacion-acciones.zip](animacion-acciones.zip?raw=true) · `animacion-acciones`
+[Descargar animacion-acciones.zip](https://github.com/kelvinbm2009-code/GAME-ART-SKILLS/releases/latest/download/animacion-acciones.zip) · `animacion-acciones`
 
 Planificar o revisar ataques, esquivas y locomoción de personajes en Blender o Roblox Studio. Úsala para poses, contactos, arcos y sincronización de animación con eventos de juego.
 
@@ -286,7 +286,7 @@ Entrega una tabla con fotograma, tiempo, apoyo, pose y evento. Expón la convenc
 
 ## GFX y miniaturas
 
-[Descargar gfx-portadas.zip](gfx-portadas.zip?raw=true) · `gfx-portadas`
+[Descargar gfx-portadas.zip](https://github.com/kelvinbm2009-code/GAME-ART-SKILLS/releases/latest/download/gfx-portadas.zip) · `gfx-portadas`
 
 Dirigir renders promocionales, iconos y miniaturas de videojuegos. Úsala para composición de cámara, iluminación, materiales y lectura en tamaños pequeños.
 
@@ -308,7 +308,7 @@ Incluye una miniatura de control y explica cuál de las dos variantes mantiene m
 
 ## Interfaces de juego
 
-[Descargar ui-inventario.zip](ui-inventario.zip?raw=true) · `ui-inventario`
+[Descargar ui-inventario.zip](https://github.com/kelvinbm2009-code/GAME-ART-SKILLS/releases/latest/download/ui-inventario.zip) · `ui-inventario`
 
 Crear o auditar interfaces de inventario, tienda, equipo y menús en Figma, web o Roblox. Úsala para navegación, componentes, estados y adaptación al dispositivo.
 
@@ -330,7 +330,7 @@ Entrega un esquema de componentes, una transición de estados y dos composicione
 
 ## HUD en combate
 
-[Descargar hud-combate.zip](hud-combate.zip?raw=true) · `hud-combate`
+[Descargar hud-combate.zip](https://github.com/kelvinbm2009-code/GAME-ART-SKILLS/releases/latest/download/hud-combate.zip) · `hud-combate`
 
 Reorganizar la información visible durante la partida. Úsala para salud, energía, objetivo, habilidades, recargas y controles táctiles que deben convivir con combate y VFX.
 
@@ -352,7 +352,7 @@ Devuelve el mapa de anclajes y prioridades, una propuesta para pantalla estrecha
 
 ## HUD de rutas y objetivos
 
-[Descargar hud-navegacion.zip](hud-navegacion.zip?raw=true) · `hud-navegacion`
+[Descargar hud-navegacion.zip](https://github.com/kelvinbm2009-code/GAME-ART-SKILLS/releases/latest/download/hud-navegacion.zip) · `hud-navegacion`
 
 Diseñar un indicador de objetivo o minimapa para navegar entre niveles, incluidos accesos de metro, objetivos fuera de cámara y controles móviles.
 
@@ -372,7 +372,7 @@ Devuelve un esquema de anclajes y pruebas al girar 180°, bajar un tramo y reapa
 
 ## Calidad de vida y accesibilidad
 
-[Descargar qol-jugador.zip](qol-jugador.zip?raw=true) · `qol-jugador`
+[Descargar qol-jugador.zip](https://github.com/kelvinbm2009-code/GAME-ART-SKILLS/releases/latest/download/qol-jugador.zip) · `qol-jugador`
 
 Reducir fricción de uso en controles, ajustes, diálogos y reapariciones de juegos de Roblox para teclado, mando y pantalla táctil.
 
@@ -392,7 +392,7 @@ Entrega comparativa de acciones antes y después. Prueba retroceso, cambio de di
 
 ## Sistemas de juego en Luau
 
-[Descargar luau-sistemas.zip](luau-sistemas.zip?raw=true) · `luau-sistemas`
+[Descargar luau-sistemas.zip](https://github.com/kelvinbm2009-code/GAME-ART-SKILLS/releases/latest/download/luau-sistemas.zip) · `luau-sistemas`
 
 Implementar y revisar servicios o controladores de Roblox en Luau respetando el framework, tipos, remotos y autoridad del servidor.
 
@@ -412,7 +412,7 @@ Entrega el cambio mínimo con rutas, prueba de la regla y ensayo cliente/servido
 
 ## Lua, Luau y pruebas
 
-[Descargar lua-pruebas.zip](lua-pruebas.zip?raw=true) · `lua-pruebas`
+[Descargar lua-pruebas.zip](https://github.com/kelvinbm2009-code/GAME-ART-SKILLS/releases/latest/download/lua-pruebas.zip) · `lua-pruebas`
 
 Depurar módulos de Lua o Luau y aislar regresiones mediante un ejemplo mínimo reproducible y pruebas de borde.
 

@@ -4,11 +4,11 @@
 
 Las [20 skills propias](README.md#skills) siguen en su paquete original. Estas tres colecciones se descargan por separado. Los enlaces de cada tabla abren la versión del autor que corresponde a la descarga.
 
-| Colección | Descarga | Primera prueba |
-| --- | --- | --- |
-| [Blender · 95](#blender) | [Plugin ZIP](plugins/blender-skills.zip?raw=true) | Revisa la silueta y los pivotes de la puerta del patio. |
-| [Roblox · 18](#roblox) | [Plugin ZIP](plugins/roblox-ai-skills.zip?raw=true) | Comprueba si hay dos rutas jugables hasta la escalera. |
-| [Astra · 29](#astra) | [ZIP del autor](https://codeload.github.com/nikunjkothiya/gpt-6-astra-skills/zip/c9e2b62c00be395c96c93979193b020c92e763b4) | Compara el contraste del HUD sobre piedra clara y sombra. |
+| Colección | Archivo | Descargas | Primera prueba |
+| --- | --- | ---: | --- |
+| [Blender · 95](#blender) | [Plugin ZIP](https://github.com/kelvinbm2009-code/GAME-ART-SKILLS/releases/latest/download/blender-skills.zip) | ![Descargas · blender-skills.zip](https://img.shields.io/github/downloads/kelvinbm2009-code/GAME-ART-SKILLS/blender-skills.zip.svg?displayAssetName=false&label=%E2%86%93&style=flat-square&color=036b6b) | Revisa la silueta y los pivotes de la puerta del patio. |
+| [Roblox · 18](#roblox) | [Plugin ZIP](https://github.com/kelvinbm2009-code/GAME-ART-SKILLS/releases/latest/download/roblox-ai-skills.zip) | ![Descargas · roblox-ai-skills.zip](https://img.shields.io/github/downloads/kelvinbm2009-code/GAME-ART-SKILLS/roblox-ai-skills.zip.svg?displayAssetName=false&label=%E2%86%93&style=flat-square&color=036b6b) | Comprueba si hay dos rutas jugables hasta la escalera. |
+| [Astra · 29](#astra) | [ZIP del autor](https://codeload.github.com/nikunjkothiya/gpt-6-astra-skills/zip/c9e2b62c00be395c96c93979193b020c92e763b4) | Externo | Compara el contraste del HUD sobre piedra clara y sombra. |
 
 **Instalación.** En Claude, usa la opción de cargar un plugin para los dos primeros ZIP si tu cliente la ofrece. En Claude Code o Codex puedes descomprimirlos y copiar las carpetas necesarias desde `skills/` a `.claude/skills/` o `.agents/skills/` del proyecto. Conserva los archivos de apoyo y las carpetas hermanas que use cada flujo. Para las tareas que necesitan agentes de Roblox, conserva también `agents/` y sigue la guía de SyphoDev. En ChatGPT revisa las [opciones de importación](https://help.openai.com/en/articles/20001066-skills-in-chatgpt) de tu espacio.
 
@@ -20,7 +20,7 @@ Antes de activar una colección, revisa sus dependencias. Los dos ZIP de plugins
 
 ## Blender · 95 skills
 
-[arjun988 · Blender Skills 1.3.0](https://github.com/arjun988/blender-skills/tree/7b6c2b12b00c9774d4e504f785db32ce9761f250) · [Licencia MIT](https://github.com/arjun988/blender-skills/blob/7b6c2b12b00c9774d4e504f785db32ce9761f250/LICENSE) · [Descargar plugin](plugins/blender-skills.zip?raw=true)
+[arjun988 · Blender Skills 1.3.0](https://github.com/arjun988/blender-skills/tree/7b6c2b12b00c9774d4e504f785db32ce9761f250) · [Licencia MIT](https://github.com/arjun988/blender-skills/blob/7b6c2b12b00c9774d4e504f785db32ce9761f250/LICENSE) · [Descargar plugin](https://github.com/kelvinbm2009-code/GAME-ART-SKILLS/releases/latest/download/blender-skills.zip)
 
 Para la portada prueba `environment-artist` y `lighting`. Pide identificar el camino desde la plaza hacia el portón y comprobar si la escalera se distingue al pasar la captura a escala de grises.
 
@@ -153,7 +153,7 @@ Para la portada prueba `environment-artist` y `lighting`. Pide identificar el ca
 
 ## Roblox · 18 skills
 
-[Canal de SyphoDev](https://www.youtube.com/@SyphoDev) · [Proyecto y requisitos](https://github.com/SyphoDev-yt/roblox-ai-skills/tree/cf6891a952c9dff7c6d102fc4fcedac8947bb90c) · [Licencia de distribución gratuita](https://github.com/SyphoDev-yt/roblox-ai-skills/blob/cf6891a952c9dff7c6d102fc4fcedac8947bb90c/LICENSE.txt) · [Descargar plugin](plugins/roblox-ai-skills.zip?raw=true)
+[Canal de SyphoDev](https://www.youtube.com/@SyphoDev) · [Proyecto y requisitos](https://github.com/SyphoDev-yt/roblox-ai-skills/tree/cf6891a952c9dff7c6d102fc4fcedac8947bb90c) · [Licencia de distribución gratuita](https://github.com/SyphoDev-yt/roblox-ai-skills/blob/cf6891a952c9dff7c6d102fc4fcedac8947bb90c/LICENSE.txt) · [Descargar plugin](https://github.com/kelvinbm2009-code/GAME-ART-SKILLS/releases/latest/download/roblox-ai-skills.zip)
 
 Este plugin incluye siete agentes, scripts y recursos. Algunas instrucciones contemplan instalar herramientas, modificar archivos, usar servicios externos o publicar. Revisa cada operación y define su alcance antes de ejecutarla. Conserva el framework, los remotos y la persistencia del proyecto. El servidor debe validar las acciones que afectan al progreso.
 
